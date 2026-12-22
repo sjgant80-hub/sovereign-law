@@ -1,8 +1,8 @@
 {
  "note": "sha256 of each Defensible kernel file, vendored byte-for-byte from the committed live product",
  "source": "sjgant80-hub/defensible-review",
- "commit": "055c3fbbcb8cba9fd7bdd73b366b405400e8ca4f",
- "count": 20,
+ "commit": "9363786180d3c87b5dc65571576d800737606cef",
+ "count": 25,
  "files": {
   "src/claims.mjs": "e3c7144fc95ef44cf970bfb3f1628bd66f33ac253eaed1d632e53ab8642876e0",
   "src/inflate.mjs": "c8bdc18b3dd2583635a7e050c00ba1a246fbf2adeba49783b3a37e393c71e36b",

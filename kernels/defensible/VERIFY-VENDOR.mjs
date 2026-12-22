@@ -9,20 +9,20 @@ import { join, relative } from 'node:path';
 
 const SL = 'kernels/defensible';
 const DR = 'C:/Users/sjgan/defensible-review';
+// PINNED commit: the exact version of Defensible that was vendored, sealed and gated here, and whose sealed-run numbers
+// this page cites. defensible-review keeps advancing; this pin does not move, so byte-identity is stable and checkable.
+const PIN = '9363786180d3c87b5dc65571576d800737606cef';
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const walk = (d, out = []) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p, out); else out.push(p); } return out; };
 
-let head = 'unknown';
-try { head = execFileSync('git', ['-C', DR, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { /* no git */ }
-
 const vfiles = walk(SL).filter((p) => !/VERIFY-VENDOR|VENDOR-HASHES/.test(p));
-let ok = 0; const bad = []; const hashes = {};
+let ok = 0; const bad = []; const hashes = {}; let head = PIN;
 for (const vp of vfiles) {
   const rel = relative(SL, vp).split('\\').join('/');          // e.g. src/review.mjs, vendor/light/sha256.mjs
   const vb = readFileSync(vp); hashes[rel] = sha(vb);
-  let sb; try { sb = execFileSync('git', ['-C', DR, 'show', `HEAD:${rel}`], { maxBuffer: 64 << 20 }); }
-  catch { bad.push(rel + ' (not in the committed product)'); continue; }
-  if (sha(vb) === sha(sb)) ok++; else bad.push(rel + ' (DIFFERS from the committed product)');
+  let sb; try { sb = execFileSync('git', ['-C', DR, 'show', `${PIN}:${rel}`], { maxBuffer: 64 << 20 }); }
+  catch { bad.push(rel + ' (not in the pinned product)'); continue; }
+  if (sha(vb) === sha(sb)) ok++; else bad.push(rel + ' (DIFFERS from the pinned product)');
 }
 writeFileSync(join(SL, 'VENDOR-HASHES.json'), JSON.stringify({
   note: 'sha256 of each Defensible kernel file, vendored byte-for-byte from the committed live product',
