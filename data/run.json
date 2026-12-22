@@ -8,11 +8,11 @@
   "citeOrRefuseSeen": true,
   "offOriginDataCalls": 0,
   "measuredIn": "headless Chrome, scripts/walk.mjs (record in data/walk.json)",
-  "walkSteps": "16/16"
+  "walkSteps": "18/18"
  },
  "s2": {
-  "numbers": 16,
-  "sourced": 16,
+  "numbers": 48,
+  "sourced": 48,
   "invented": 0
  },
  "s3": {
@@ -41,7 +41,18 @@
   "credits": 2,
   "hedging": 0,
   "pricing": 0,
-  "demo": 0
+  "demo": 0,
+  "design": 0,
+  "creditFaults": 0,
+  "measuredOn": "https://sjgant80-hub.github.io/sovereign-law/"
+ },
+ "s6": {
+  "rows": 16,
+  "shown": 16,
+  "withheld": 0,
+  "proven": 16,
+  "unbacked": 0,
+  "regimes": 4
  },
  "kernel": {
   "files": 25,
@@ -53,12 +64,13 @@
   "reviewed": 54,
   "citations": 70,
   "invented": 0,
+  "reviewMs": 104,
   "by": {
-   "privileged": 4,
-   "key": 1,
-   "responsive": 12,
-   "abstain": 7,
-   "not-relevant": 30
+   "Privileged": 4,
+   "Key document": 1,
+   "Responsive": 12,
+   "For a person": 7,
+   "Not relevant": 30
   }
  }
 }
