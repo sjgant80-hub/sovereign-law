@@ -511,6 +511,159 @@
     "bytes": 81084,
     "sha256": "6763f1fd5d0e8cf30a5613567b845f6a6740671b698e3b45e4865acd7e0bab8f"
    }
+  },
+  "soc2-what": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "via": "fetch",
+   "quotes": [
+    "SOC for Service Organizations: Trust Services Criteria",
+    "presents control criteria established by the AICPA's Assurance Services Executive Committee",
+    "With Revised Points of Focus",
+    "create a free account"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 298047,
+    "sha256": "11bf3b33c04f561523b20a727fe7193c3bcaaa421e0a8bfaade8d43fd49828e9"
+   }
+  },
+  "soc2-cc6-1": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://web.archive.org/web/20220901034236id_/https://us.aicpa.org/content/dam/aicpa/interestareas/frc/assuranceadvisoryservices/downloadabledocuments/trust-services-criteria.pdf",
+   "via": "curl",
+   "quotes": [
+    "logical access security software, infrastructure, and architectures over protected information assets",
+    "Includes March 2020 updates"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 602116,
+    "sha256": "1f6b5798d77d8521846db321af262cf049988889928c1e6c5e3e832de54e1c8d",
+    "pages": 63
+   }
+  },
+  "soc2-cc6-7": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://web.archive.org/web/20220901034236id_/https://us.aicpa.org/content/dam/aicpa/interestareas/frc/assuranceadvisoryservices/downloadabledocuments/trust-services-criteria.pdf",
+   "via": "curl",
+   "quotes": [
+    "restricts the transmission, movement, and removal of information"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 602116,
+    "sha256": "1f6b5798d77d8521846db321af262cf049988889928c1e6c5e3e832de54e1c8d",
+    "pages": 63
+   }
+  },
+  "soc2-cc8-1": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://web.archive.org/web/20220901034236id_/https://us.aicpa.org/content/dam/aicpa/interestareas/frc/assuranceadvisoryservices/downloadabledocuments/trust-services-criteria.pdf",
+   "via": "curl",
+   "quotes": [
+    "tests, approves, and implements changes to infrastructure, data, software, and procedures"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 602116,
+    "sha256": "1f6b5798d77d8521846db321af262cf049988889928c1e6c5e3e832de54e1c8d",
+    "pages": 63
+   }
+  },
+  "soc2-cc9-2": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://web.archive.org/web/20220901034236id_/https://us.aicpa.org/content/dam/aicpa/interestareas/frc/assuranceadvisoryservices/downloadabledocuments/trust-services-criteria.pdf",
+   "via": "curl",
+   "quotes": [
+    "assesses and manages risks associated with vendors and business partners"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 602116,
+    "sha256": "1f6b5798d77d8521846db321af262cf049988889928c1e6c5e3e832de54e1c8d",
+    "pages": 63
+   }
+  },
+  "soc2-pi1-2": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://web.archive.org/web/20220901034236id_/https://us.aicpa.org/content/dam/aicpa/interestareas/frc/assuranceadvisoryservices/downloadabledocuments/trust-services-criteria.pdf",
+   "via": "curl",
+   "quotes": [
+    "system inputs, including controls over completeness and accuracy"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 602116,
+    "sha256": "1f6b5798d77d8521846db321af262cf049988889928c1e6c5e3e832de54e1c8d",
+    "pages": 63
+   }
+  },
+  "soc2-pi1-3": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://web.archive.org/web/20220901034236id_/https://us.aicpa.org/content/dam/aicpa/interestareas/frc/assuranceadvisoryservices/downloadabledocuments/trust-services-criteria.pdf",
+   "via": "curl",
+   "quotes": [
+    "policies and procedures over system processing"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 602116,
+    "sha256": "1f6b5798d77d8521846db321af262cf049988889928c1e6c5e3e832de54e1c8d",
+    "pages": 63
+   }
+  },
+  "soc2-pi1-4": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://web.archive.org/web/20220901034236id_/https://us.aicpa.org/content/dam/aicpa/interestareas/frc/assuranceadvisoryservices/downloadabledocuments/trust-services-criteria.pdf",
+   "via": "curl",
+   "quotes": [
+    "deliver output completely, accurately, and timely in accordance with specifications"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 602116,
+    "sha256": "1f6b5798d77d8521846db321af262cf049988889928c1e6c5e3e832de54e1c8d",
+    "pages": 63
+   }
+  },
+  "soc2-c1-1": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://web.archive.org/web/20220901034236id_/https://us.aicpa.org/content/dam/aicpa/interestareas/frc/assuranceadvisoryservices/downloadabledocuments/trust-services-criteria.pdf",
+   "via": "curl",
+   "quotes": [
+    "identifies and maintains confidential information"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 602116,
+    "sha256": "1f6b5798d77d8521846db321af262cf049988889928c1e6c5e3e832de54e1c8d",
+    "pages": 63
+   }
+  },
+  "soc2-c1-2": {
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "read": "https://web.archive.org/web/20220901034236id_/https://us.aicpa.org/content/dam/aicpa/interestareas/frc/assuranceadvisoryservices/downloadabledocuments/trust-services-criteria.pdf",
+   "via": "curl",
+   "quotes": [
+    "disposes of confidential information"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 602116,
+    "sha256": "1f6b5798d77d8521846db321af262cf049988889928c1e6c5e3e832de54e1c8d",
+    "pages": 63
+   }
   }
  }
 }

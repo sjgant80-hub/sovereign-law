@@ -39,7 +39,7 @@ Two rules are in the code:
   (the live headless-Chrome walk), `data/gates.json` or the kernel hashes. A check the record does
   not meet shows the row as not proven.
 
-Shipped now, two obligation sets:
+Shipped now, three obligation sets:
 
 - `legal` — GDPR, the EU AI Act, the Connecticut and Florida court rules on AI-produced citations
   and evidence, and the SRA / legal professional privilege (16 obligations).
@@ -47,7 +47,11 @@ Shipped now, two obligation sets:
   44A replaced Article 44 on 5 February 2026) and the ICO's guidance (11 obligations). **Added as a
   data file only: `src/matrix.mjs` was not touched.**
 
-**A new regime (ISO/IEC 42001, ISO/IEC 27001, SOC 2) is a new data file named in
+- `soc2` — the AICPA trust services criteria (10 rows). **No SOC 2 report is claimed**: the rows show
+  how the console answers criteria a report would test. The criteria are the AICPA's copyrighted
+  text, so each row quotes only a short identifying fragment. Also added as a data file only.
+
+**A new regime (ISO/IEC 42001, ISO/IEC 27001) is a new data file named in
 `data/regimes/index.json`: the engine is not touched.**
 
 ## The six sealed claims (S1–S6)

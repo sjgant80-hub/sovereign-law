@@ -24,11 +24,12 @@ export const norm = (s) => String(s ?? '')
   .replace(/\ufb01/g, 'fi').replace(/\ufb02/g, 'fl').replace(/\ufb00/g, 'ff').replace(/\ufb03/g, 'ffi').replace(/\ufb04/g, 'ffl')
   .replace(/-\s*\n\s*/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
 
-/** holds(text, quote) → the folded quote is in the folded text (also tried with line-break hyphenation removed) */
+/** holds(text, quote) → the folded quote is in the folded text. A PDF breaks words at line ends ("archi-" / "tectures"), so the
+ *  text is also tried with a hyphen at a line end dropped; a true compound ("data-" / "protection") is covered by the first form. */
 export function holds(text, quote) {
   const q = norm(quote); if (!q) return false;
-  const t = norm(text);
-  return t.includes(q) || t.replace(/- /g, '').includes(q.replace(/- /g, '')) || t.replace(/(\w)- (\w)/g, '$1$2').includes(q);
+  const raw = String(text ?? ''), t = norm(raw), joined = norm(raw.replace(/(\w)-[ \t]*\r?\n\s*(\w)/g, '$1$2'));
+  return t.includes(q) || joined.includes(q) || t.replace(/- /g, '').includes(q.replace(/- /g, '')) || t.replace(/(\w)- (\w)/g, '$1$2').includes(q);
 }
 
 // bytes → text: a PDF through the estate's reader, anything else as HTML
