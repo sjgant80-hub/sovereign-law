@@ -1,0 +1,94 @@
+{
+ "format": "compliance-regime/1",
+ "id": "iso-42001",
+ "title": "ISO/IEC 42001:2023: the AI management system standard, and the record the console gives you for each clause",
+ "note": "The fourth obligation set on the matrix engine, added as data only: src/matrix.mjs is not touched. No certificate is claimed. ISO sells the standard, so its wording is not copied here: each row quotes only a clause number and title, read back by scripts/verify-cites.mjs from the publisher's public preview (cover, contents, foreword, introduction, scope; the PDF as served by VDE Verlag, because iso.org answers a script with a bot check), and states the duty in our own words, paraphrased from that public clause structure pending the licensed standard. cite.url on a clause row is ISO's catalogue page for the standard; cite.read is the preview the title was read from. The first row links the preview itself. Annex A's individual control titles are not in the public preview, so no control is named.",
+ "regimes": [
+  { "id": "iso42001", "name": "ISO/IEC 42001:2023 — AI management system (no certificate claimed)" }
+ ],
+ "rows": [
+  {
+   "id": "iso42001-what", "regime": "iso42001",
+   "obligation": "What ISO/IEC 42001 is: the international standard for an AI management system, written for any organisation that provides or uses products or services built on AI.",
+   "cite": { "label": "ISO/IEC 42001:2023 — the publisher's public preview (contents, foreword, introduction, scope)", "quote": ["establishing, implementing, maintaining and continually improving an AI management system", "applicable to any organization, regardless of size, type and nature"], "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "No ISO/IEC 42001 certificate is claimed. The standard is written for an organisation's own management system; the console is a tool that organisation uses. The rows below take clauses your auditor will ask about and show the record the console gives you for each.",
+   "scope": "clause numbers and titles are read from the standard's public preview; each duty is paraphrased from that public clause structure, in our own words, pending the licensed standard",
+   "proof": { "text": "ISO's own scope and contents, read back from the public preview", "checks": [{ "cite": true }] }
+  },
+  {
+   "id": "iso42001-5-3", "regime": "iso42001",
+   "obligation": "Clause 5.3 (Leadership) — assign roles, responsibilities and authorities.",
+   "cite": { "label": "ISO/IEC 42001:2023, clause 5.3", "quote": ["5 Leadership", "5.3 Roles, responsibilities and authorities"], "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "The person with authority over a call is named. A reviewer agrees with, overturns or defers each call under their own name, and that decision is chained onto the receipt.",
+   "scope": "the reviewer's decision inside the console; how your firm assigns its wider AI roles stays in your own management system",
+   "proof": { "text": "reviewer decisions signed onto the receipt chain on the live walk: {walk.signoff.signoffs}", "href": "data/walk.json", "checks": [{ "artifact": "walk", "step": "a reviewer overturns a call and it is signed onto the receipt chain" }, { "artifact": "walk", "path": "signoff.chained", "expect": true }] }
+  },
+  {
+   "id": "iso42001-6-1-2", "regime": "iso42001",
+   "obligation": "Clause 6.1.2 (Planning) — assess AI risk.",
+   "cite": { "label": "ISO/IEC 42001:2023, clause 6.1.2", "quote": ["6 Planning", "6.1.2 AI risk assessment"], "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "Your assessment gets measured facts. Every review counts its own calls: how many it made, how many it refused, and how many it sent to a person.",
+   "scope": "the assessment is yours; these are facts it can cite",
+   "proof": { "text": "{walk.findings} documents reviewed on the live walk; a call with nothing to cite was refused and an ambiguous document went to a person", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "findings", "min": 1 }, { "artifact": "walk", "step": "a not-relevant document is refused, not invented" }, { "artifact": "walk", "step": "a document is sent to a person (the ambiguous case is deferred)" }] }
+  },
+  {
+   "id": "iso42001-6-1-3", "regime": "iso42001",
+   "obligation": "Clause 6.1.3 (Planning) — treat AI risk.",
+   "cite": { "label": "ISO/IEC 42001:2023, clause 6.1.3", "quote": ["6 Planning", "6.1.3 AI risk treatment"], "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "Three treatments are built in. A call with no line to cite is refused. An ambiguous document goes to a person. And a reviewer can overturn any call, with the decision kept on the record.",
+   "proof": { "text": "{walk.receiptCheck.citations} citations read back word for word; an ambiguous document went to a person; a reviewer's overturn was chained", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptCheck.clean", "expect": true }, { "artifact": "walk", "step": "a document is sent to a person (the ambiguous case is deferred)" }, { "artifact": "walk", "step": "a reviewer overturns a call and it is signed onto the receipt chain" }] }
+  },
+  {
+   "id": "iso42001-6-1-4", "regime": "iso42001",
+   "obligation": "Clause 6.1.4 (Planning) — assess the impact of the AI system.",
+   "cite": { "label": "ISO/IEC 42001:2023, clause 6.1.4", "quote": ["6 Planning", "6.1.4 AI system impact assessment"], "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "Two facts for your impact assessment. The files a person appears in stay on your device. And every call shows the page and line it rests on, so it can be explained to the person it affects.",
+   "scope": "the assessment is yours; the console supplies facts for it",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies; a finding quoted its exact page and line", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }, { "artifact": "walk", "step": "a finding quotes the exact page and line (cite-or-refuse: the cite)" }] }
+  },
+  {
+   "id": "iso42001-7-5-3", "regime": "iso42001",
+   "obligation": "Clause 7.5.3 (Support) — control documented information.",
+   "cite": { "label": "ISO/IEC 42001:2023, clause 7.5.3", "quote": ["7 Support", "7.5.3 Control of documented information"], "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "The record of a review cannot be quietly edited. Each receipt entry carries the hash of the one before it, so a changed, removed or reordered entry breaks every hash after it, and anyone can re-run the receipt to check.",
+   "proof": { "text": "a {walk.receiptExport.entries}-entry chained receipt re-ran clean in the tab on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptExport.entries", "min": 1 }, { "artifact": "walk", "step": "re-run the receipt in the tab: the chain is whole and every citation reads back" }] }
+  },
+  {
+   "id": "iso42001-8-1", "regime": "iso42001",
+   "obligation": "Clause 8.1 (Operation) — plan and control operations.",
+   "cite": { "label": "ISO/IEC 42001:2023, clause 8.1", "quote": ["8 Operation", "8.1 Operational planning and control"], "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "The code that makes the calls is controlled before it reaches you. Every change to the console's own kernels must survive a mutation gate, where faults are planted in the code and the tests have to catch each one. The review kernel is pinned byte for byte to the product it was gated in.",
+   "proof": { "text": "{gates.killed} of {gates.total} planted faults caught; {vendor.count} kernel files byte-identical to the gated product", "href": "data/gates.json", "checks": [{ "artifact": "gates", "path": "clean", "expect": true }, { "artifact": "vendor", "path": "count", "min": 1 }] }
+  },
+  {
+   "id": "iso42001-9-1", "regime": "iso42001",
+   "obligation": "Clause 9.1 (Performance evaluation) — monitor, measure, analyse and evaluate.",
+   "cite": { "label": "ISO/IEC 42001:2023, clause 9.1", "quote": ["9 Performance evaluation", "9.1 Monitoring, measurement, analysis and evaluation"], "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "Every review measures itself. Each citation is read back from your files word for word, and the receipt check states how many were read and whether every one held.",
+   "proof": { "text": "{walk.receiptCheck.citations} of {walk.receiptCheck.citations} citations read back word for word on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptCheck.clean", "expect": true }, { "artifact": "walk", "path": "receiptCheck.citations", "min": 1 }] }
+  },
+  {
+   "id": "iso42001-9-2", "regime": "iso42001",
+   "obligation": "Clause 9.2 (Performance evaluation) — audit internally.",
+   "cite": { "label": "ISO/IEC 42001:2023, clause 9.2", "quote": ["9 Performance evaluation", "9.2 Internal audit"], "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "Your auditor does not need our word. They load the receipt and the files, re-run it in their own browser, and see for themselves whether the chain is whole and every citation still reads back.",
+   "proof": { "text": "the receipt re-ran clean in the tab on the live walk: the chain whole, {walk.receiptCheck.citations} citations read back", "href": "data/walk.json", "checks": [{ "artifact": "walk", "step": "re-run the receipt in the tab: the chain is whole and every citation reads back" }, { "artifact": "walk", "path": "receiptExport.entries", "min": 1 }] }
+  },
+  {
+   "id": "iso42001-10-2", "regime": "iso42001",
+   "obligation": "Clause 10.2 (Improvement) — deal with nonconformity and take corrective action.",
+   "cite": { "label": "ISO/IEC 42001:2023, clause 10.2", "quote": ["10 Improvement", "10.2 Nonconformity and corrective action"], "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "When a reviewer finds a call is wrong, the correction is not an overwrite. The reviewer's name, the overturned call and the new call are added to the chain, so the error and its correction both stay on the record.",
+   "proof": { "text": "a reviewer's {walk.signoff.action} was signed onto the receipt chain on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "signoff.chained", "expect": true }, { "artifact": "walk", "step": "a reviewer overturns a call and it is signed onto the receipt chain" }] }
+  },
+  {
+   "id": "iso42001-annex-a", "regime": "iso42001",
+   "obligation": "Annex A (normative) — the standard's reference control objectives and controls.",
+   "cite": { "label": "ISO/IEC 42001:2023, Annex A", "quote": "Annex A (normative) Reference control objectives and controls", "url": "https://www.iso.org/standard/42001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf" },
+   "feature": "The console's own controls are few, and each leaves a record: cite or refuse, send the ambiguous case to a person, a named reviewer's decision, a chained receipt, gated kernels, nothing leaving the device. When you map your controls to Annex A, these are the records to point at.",
+   "scope": "the public preview names the annex but lists none of its controls, so no control is named here",
+   "proof": { "text": "{walk.passed} of {walk.total} steps passed on the live walk; {gates.killed} of {gates.total} planted faults caught", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "pass", "expect": true }, { "artifact": "gates", "path": "clean", "expect": true }, { "artifact": "walk", "path": "offOrigin.length", "expect": 0 }] }
+  }
+ ],
+ "exposure": []
+}

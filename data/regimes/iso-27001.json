@@ -1,0 +1,107 @@
+{
+ "format": "compliance-regime/1",
+ "id": "iso-27001",
+ "title": "ISO/IEC 27001:2022: the information security management system standard, and the record the console gives you for it",
+ "note": "The fifth obligation set on the matrix engine, added as data only: src/matrix.mjs is not touched. No certificate is claimed. ISO sells the standards, so their wording is not copied here: each row quotes only a clause or control number and title, read back by scripts/verify-cites.mjs from the publisher's public previews (ISO/IEC 27001:2022 and ISO/IEC 27002:2022: cover, contents, foreword, introduction, scope; the PDFs as served by VDE Verlag, because iso.org answers a script with a bot check), and states the duty in our own words, paraphrased from that public clause structure pending the licensed standard. Control rows are labelled as ISO/IEC 27002:2022 controls, because that is where ISO publishes their titles; the row iso27001-annex-a carries the statement, from the journal of the committee that writes both standards, that those controls are included as Annex A of ISO/IEC 27001. Two clause titles the PDF text extraction garbles (5.2 and 6.3) are not quoted. cite.url on a clause or control row is ISO's catalogue page; cite.read is the preview the title was read from.",
+ "regimes": [
+  { "id": "iso27001", "name": "ISO/IEC 27001:2022 — information security management system (no certificate claimed)" }
+ ],
+ "rows": [
+  {
+   "id": "iso27001-what", "regime": "iso27001",
+   "obligation": "What ISO/IEC 27001 is: the international standard for an information security management system. Its Annex A is the information security controls reference, and its text is aligned with ISO/IEC 27002:2022.",
+   "cite": { "label": "ISO/IEC 27001:2022 — the publisher's public preview (contents, foreword, introduction, scope)", "quote": ["preserves the confidentiality, integrity and availability of information", "Annex A (normative) Information security controls reference", "aligned with the harmonized structure for management system standards and ISO/IEC 27002:2022"], "url": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27001%7Bed3.0%7Den.pdf" },
+   "feature": "No ISO/IEC 27001 certificate is claimed. The standard is written for an organisation's own management system; the console is a tool that runs on your device, and the supplier holds none of your information. The rows below show what your own system can record about it.",
+   "scope": "clause and control numbers and titles are read from the public previews of ISO/IEC 27001:2022 and ISO/IEC 27002:2022; each duty is paraphrased from that public clause structure, in our own words, pending the licensed standard",
+   "proof": { "text": "ISO's own scope, contents and foreword, read back from the public preview", "checks": [{ "cite": true }] }
+  },
+  {
+   "id": "iso27001-6-1-2", "regime": "iso27001",
+   "obligation": "Clause 6.1.2 (Planning) — assess information security risk.",
+   "cite": { "label": "ISO/IEC 27001:2022, clause 6.1.2", "quote": ["6 Planning", "6.1.2 Information security risk assessment"], "url": "https://www.iso.org/standard/27001", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27001%7Bed3.0%7Den.pdf" },
+   "feature": "For your assessment of this tool, the main fact is measured: during load, review and export the page made no call outside its own origin and sent no request body. There is no supplier-side copy of your files to assess.",
+   "scope": "the assessment is yours; these are facts it can cite",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }, { "artifact": "walk", "step": "S1 · zero off-origin calls during load, review and export" }] }
+  },
+  {
+   "id": "iso27001-annex-a", "regime": "iso27001",
+   "obligation": "Annex A and its controls. The journal of the committee that writes both standards states that the controls of ISO/IEC 27002 are included as Annex A of ISO/IEC 27001. The control rows below use the numbers and titles ISO publishes in ISO/IEC 27002:2022.",
+   "cite": { "label": "ISO/IEC JTC 1/SC 27 — SC27 Journal, Vol 2 Issue 2", "quote": "The controls in ISO/IEC 27002 are included as Annex A in ISO/IEC 27001", "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IEC%20JTC%201-SC%2027_N22755_SC27%20Journal%20Vol%202%20Issue%202%20(update%20Dec%202022).pdf" },
+   "feature": "Each control row below gives the console's answer and the record behind it. Controls over your own premises, people and devices stay with you and are left out.",
+   "proof": { "text": "the committee journal's own sentence, read back from its PDF", "checks": [{ "cite": true }] }
+  },
+  {
+   "id": "iso27001-ctl-5-14", "regime": "iso27001",
+   "obligation": "Control 5.14 (organizational) — transferring information.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 5.14", "quote": ["5 Organizational controls", "5.14 Information transfer"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "The console transfers nothing. Your files are read, reviewed and exported inside the tab; the only transfer is the export you choose to save and send yourself.",
+   "proof": { "text": "{walk.bodyCalls.length} request bodies left the page on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }, { "artifact": "walk", "step": "S1 · zero requests carried a body (nothing was uploaded)" }] }
+  },
+  {
+   "id": "iso27001-ctl-5-19", "regime": "iso27001",
+   "obligation": "Control 5.19 (organizational) — information security in your dealings with suppliers.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 5.19", "quote": ["5 Organizational controls", "5.19 Information security in supplier relationships"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "As a supplier we are a short entry in your register: no file reaches us, the code is open under the MIT licence, and the review kernel you run is pinned by hash to the product it was gated in.",
+   "scope": "what you record about this supplier",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies; {vendor.count} kernel files pinned by hash", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }, { "artifact": "vendor", "path": "count", "min": 1 }] }
+  },
+  {
+   "id": "iso27001-ctl-5-23", "regime": "iso27001",
+   "obligation": "Control 5.23 (organizational) — information security when cloud services are used.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 5.23", "quote": ["5 Organizational controls", "5.23 Information security for use of cloud services"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "No cloud service receives or processes your files. The page is a static file that you can host yourself, and the review runs in your browser, on your device.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls during load, review and export on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "step": "S1 · zero off-origin calls during load, review and export" }] }
+  },
+  {
+   "id": "iso27001-ctl-5-33", "regime": "iso27001",
+   "obligation": "Control 5.33 (organizational) — protecting records.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 5.33", "quote": ["5 Organizational controls", "5.33 Protection of records"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "The record of a review protects itself. Each receipt entry carries the hash of the one before it, so a changed or missing entry is caught the moment the receipt is re-run.",
+   "proof": { "text": "{walk.receiptExport.entries} chained entries; the receipt re-ran clean on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptExport.entries", "min": 1 }, { "artifact": "walk", "step": "re-run the receipt in the tab: the chain is whole and every citation reads back" }] }
+  },
+  {
+   "id": "iso27001-ctl-8-10", "regime": "iso27001",
+   "obligation": "Control 8.10 (technological) — deleting information.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 8.10", "quote": ["8 Technological controls", "8.10 Information deletion"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "The supplier has nothing to delete, because it never receives a file. Your own copies follow your own retention rules.",
+   "scope": "the supplier side; deletion on your own systems stays with you",
+   "proof": { "text": "{walk.bodyCalls.length} request bodies on the live walk: nothing was ever received", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "iso27001-ctl-8-12", "regime": "iso27001",
+   "obligation": "Control 8.12 (technological) — preventing data leaks.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 8.12", "quote": ["8 Technological controls", "8.12 Data leakage prevention"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "The leak path through an AI supplier is closed by design: the review makes no network call with your content in it, and the live walk counts every call to prove it.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }, { "artifact": "walk", "step": "S1 · zero requests carried a body (nothing was uploaded)" }] }
+  },
+  {
+   "id": "iso27001-ctl-8-15", "regime": "iso27001",
+   "obligation": "Control 8.15 (technological) — logging.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 8.15", "quote": ["8 Technological controls", "8.15 Logging"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "Every document the console reviews is an entry in the receipt, in order, with any reviewer decision signed on after it. The log is the receipt, and it is chained.",
+   "proof": { "text": "{walk.receiptExport.entries} chained entries on the live receipt for {walk.findings} documents", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptExport.entries", "min": 1 }, { "artifact": "walk", "path": "receiptExport.head", "expect": true }] }
+  },
+  {
+   "id": "iso27001-ctl-8-24", "regime": "iso27001",
+   "obligation": "Control 8.24 (technological) — using cryptography.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 8.24", "quote": ["8 Technological controls", "8.24 Use of cryptography"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "SHA-256 does the work. Your bundle is named by a hash of every file, each receipt entry is chained to the last by hash, and the kernel files you run are pinned by hash.",
+   "proof": { "text": "the live receipt names its bundle by hash; {vendor.count} kernel files pinned by hash", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptExport.bundleHash", "expect": true }, { "artifact": "vendor", "path": "count", "min": 1 }] }
+  },
+  {
+   "id": "iso27001-ctl-8-29", "regime": "iso27001",
+   "obligation": "Control 8.29 (technological) — security testing in development and at acceptance.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 8.29", "quote": ["8 Technological controls", "8.29 Security testing in development and acceptance"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "The property that matters most here, that nothing leaves the device, is tested on the live page: a scripted browser loads a bundle, reviews it, exports it and counts every network call.",
+   "proof": { "text": "{walk.passed} of {walk.total} steps passed on the live walk, with {walk.offOrigin.length} off-origin calls and {walk.bodyCalls.length} request bodies", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "pass", "expect": true }, { "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "iso27001-ctl-8-32", "regime": "iso27001",
+   "obligation": "Control 8.32 (technological) — managing change.",
+   "cite": { "label": "ISO/IEC 27002:2022, control 8.32", "quote": ["8 Technological controls", "8.32 Change management"], "url": "https://www.iso.org/standard/75652.html", "read": "https://www.vde-verlag.de/iec-normen/preview-pdf/info_isoiec27002%7Bed3.0%7Den.pdf" },
+   "feature": "No change reaches the console's kernels untested: each must survive the mutation gate. The review kernel is pinned byte for byte to the product it was gated in, so an unreviewed change shows up as a hash mismatch.",
+   "proof": { "text": "{gates.killed} of {gates.total} planted faults caught; {vendor.count} kernel files byte-identical to the gated product", "href": "data/gates.json", "checks": [{ "artifact": "gates", "path": "clean", "expect": true }, { "artifact": "vendor", "path": "count", "min": 1 }] }
+  }
+ ],
+ "exposure": []
+}

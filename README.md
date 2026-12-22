@@ -39,7 +39,7 @@ Two rules are in the code:
   (the live headless-Chrome walk), `data/gates.json` or the kernel hashes. A check the record does
   not meet shows the row as not proven.
 
-Shipped now, three obligation sets:
+Shipped now, five obligation sets:
 
 - `legal` — GDPR, the EU AI Act, the Connecticut and Florida court rules on AI-produced citations
   and evidence, and the SRA / legal professional privilege (16 obligations).
@@ -51,8 +51,19 @@ Shipped now, three obligation sets:
   how the console answers criteria a report would test. The criteria are the AICPA's copyrighted
   text, so each row quotes only a short identifying fragment. Also added as a data file only.
 
-**A new regime (ISO/IEC 42001, ISO/IEC 27001) is a new data file named in
-`data/regimes/index.json`: the engine is not touched.**
+- `iso-42001` — ISO/IEC 42001:2023, the AI management system standard (11 rows). **No certificate is
+  claimed**: the rows show the record the console gives a firm for each clause. ISO sells the
+  standard, so each row quotes only a clause number and title, read back from the publisher's
+  public preview, and states the duty in our own words, paraphrased from that public clause
+  structure pending the licensed standard. Annex A is cited by its heading only: its individual
+  control titles are not in the public preview. Added as a data file only.
+- `iso-27001` — ISO/IEC 27001:2022, the information security management system standard (13 rows).
+  **No certificate is claimed.** Control rows are labelled as ISO/IEC 27002:2022 controls, where ISO
+  publishes their titles; one row carries the statement, from the journal of the committee that
+  writes both standards, that those controls are included as Annex A of ISO/IEC 27001. Added as a
+  data file only.
+
+**A new regime is a new data file named in `data/regimes/index.json`: the engine is not touched.**
 
 ## The six sealed claims (S1–S6)
 

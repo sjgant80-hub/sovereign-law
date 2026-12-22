@@ -3,6 +3,8 @@
  "sets": [
   "legal",
   "uk-data-protection",
-  "soc2"
+  "soc2",
+  "iso-42001",
+  "iso-27001"
  ]
 }
