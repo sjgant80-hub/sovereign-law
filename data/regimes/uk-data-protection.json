@@ -1,0 +1,101 @@
+{
+ "format": "compliance-regime/1",
+ "id": "uk-data-protection",
+ "title": "UK data protection: the UK GDPR as it stands after the Data (Use and Access) Act 2025, and the ICO's guidance",
+ "note": "The second obligation set on the matrix engine, added as data only: src/matrix.mjs is not touched. Every quote is read from legislation.gov.uk (the revised UK GDPR text, article by article) or ico.org.uk by scripts/verify-cites.mjs. UK Article 44 was omitted on 5 February 2026 and replaced by Article 44A: the transfers row quotes 44A, and the amendment note itself.",
+ "regimes": [
+  { "id": "ukgdpr", "name": "UK GDPR — as amended by the Data (Use and Access) Act 2025" },
+  { "id": "ico", "name": "ICO guidance — the UK data protection regulator" }
+ ],
+ "rows": [
+  {
+   "id": "ukdp-5-1-f", "regime": "ukgdpr",
+   "obligation": "The security principle: personal data is processed securely, shut to anyone unauthorised.",
+   "cite": { "label": "UK GDPR Article 5(1)(f) — integrity and confidentiality", "quote": "processed in a manner that ensures appropriate security of the personal data, including protection against unauthorised or unlawful processing", "url": "https://www.legislation.gov.uk/eur/2016/679/article/5" },
+   "feature": "Nothing travels and no supplier holds a copy. The bundle is reviewed on the firm's own device, behind the firm's own controls.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }] }
+  },
+  {
+   "id": "ukdp-5-2", "regime": "ukgdpr",
+   "obligation": "Accountability: be able to demonstrate that you comply, not only comply.",
+   "cite": { "label": "UK GDPR Article 5(2) — accountability", "quote": "The controller shall be responsible for, and be able to demonstrate compliance with, paragraph 1", "url": "https://www.legislation.gov.uk/eur/2016/679/article/5" },
+   "feature": "Every review leaves evidence you can put on the table: a record of what the page sent, which is nothing, and a receipt of every decision that anyone holding the files can run again.",
+   "scope": "the tool's part of your accountability record",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, and a {walk.receiptExport.entries}-entry receipt that re-ran clean, on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "receiptExport.entries", "min": 1 }, { "artifact": "walk", "step": "re-run the receipt in the tab: the chain is whole and every citation reads back" }] }
+  },
+  {
+   "id": "ukdp-25-1", "regime": "ukgdpr",
+   "obligation": "Data protection by design: build minimisation into the means of processing, from the start.",
+   "cite": { "label": "UK GDPR Article 25(1) — data protection by design and by default", "quote": "implement appropriate technical and organisational measures, such as pseudonymisation, which are designed to implement data-protection principles, such as data minimisation, in an effective manner", "url": "https://www.legislation.gov.uk/eur/2016/679/article/25" },
+   "feature": "Minimisation is the architecture here, not a setting. The engine runs where the files already are; it takes no account and sends nothing.",
+   "proof": { "text": "{walk.bodyCalls.length} request bodies left the page on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "ukdp-28-1", "regime": "ukgdpr",
+   "obligation": "Hand personal data only to processors that give sufficient guarantees.",
+   "cite": { "label": "UK GDPR Article 28(1) — processor", "quote": "the controller shall use only processors providing sufficient guarantees to implement appropriate technical and organisational measures", "url": "https://www.legislation.gov.uk/eur/2016/679/article/28" },
+   "feature": "No one processes your files for you. The kernel runs on your device and no document ever reaches us, so the review engages no processor.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies: no third party received a file", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "ukdp-32-1", "regime": "ukgdpr",
+   "obligation": "Security of processing: technical measures that match the risk.",
+   "cite": { "label": "UK GDPR Article 32(1) — security of processing", "quote": "the controller and the processor shall implement appropriate technical and organisational measures to ensure a level of security appropriate to the risk", "url": "https://www.legislation.gov.uk/eur/2016/679/article/32" },
+   "feature": "Two measures, built in: processing that never leaves the device, and a hash-chained receipt in which a changed entry breaks every hash after it.",
+   "proof": { "text": "the receipt's hash chain was re-verified in the tab on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "step": "re-run the receipt in the tab: the chain is whole and every citation reads back" }] }
+  },
+  {
+   "id": "ukdp-35-1", "regime": "ukgdpr",
+   "obligation": "Assess high-risk processing before it starts: the data protection impact assessment.",
+   "cite": { "label": "UK GDPR Article 35(1) — data protection impact assessment", "quote": "the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data", "url": "https://www.legislation.gov.uk/eur/2016/679/article/35" },
+   "feature": "The assessment is yours. The facts for it are on file, measured rather than asserted: the record of every request the page made, and the receipt of every decision.",
+   "scope": "the measured facts for your assessment; the assessment itself is yours to make",
+   "proof": { "text": "{walk.passed} of {walk.total} live checks pass; {walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "pass", "expect": true }, { "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "ukdp-44a", "regime": "ukgdpr",
+   "obligation": "Since 5 February 2026 the UK's transfer rule is Article 44A: personal data may go to a third country only if a transfer condition is met.",
+   "cite": { "label": "UK GDPR Article 44A — general principles for transfers", "quote": ["A controller or processor may transfer personal data to a third country or an international organisation only if", "Art. 44A inserted (5.2.2026) by Data (Use and Access) Act 2025"], "url": "https://www.legislation.gov.uk/eur/2016/679/article/44A" },
+   "feature": "No transfer happens. The data stays on the device it is already on, so the review never reaches the transfer rules.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls: nothing left the device", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }] }
+  },
+  {
+   "id": "ukdp-ico-local", "regime": "ico",
+   "obligation": "The ICO names a way to cut the personal data an AI system exposes: run it on the device that already holds the data, not on a cloud server.",
+   "cite": { "label": "ICO, Guidance on AI and data protection: security and data minimisation", "quote": ["host the ML model on the device from which the query is generated and which already collects and stores the individual's personal data", "rather than being hosted on a cloud server", "Due to changes made by the Data (Use and Access) Act, this guidance is under review and may be subject to change."], "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/" },
+   "feature": "That is this console's design. The engine runs in your browser, on the machine that already holds the files. Nothing is hosted on a cloud server.",
+   "scope": "the ICO's AI guidance as published; the ICO has it under review after the Data (Use and Access) Act",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "ukdp-ico-dpia", "regime": "ico",
+   "obligation": "The ICO expects a data protection impact assessment for almost any use of AI on personal data.",
+   "cite": { "label": "ICO, Guidance on AI and data protection: accountability and governance", "quote": "In the vast majority of cases, the use of AI will involve a type of processing likely to result in a high risk to individuals' rights and freedoms, and will therefore trigger the legal requirement for you to undertake a DPIA.", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" },
+   "feature": "The data-flow answers are already measured: no third party receives the files, nothing is transferred, and nothing is kept by anyone else.",
+   "scope": "the ICO's AI guidance as published, under ICO review; the assessment itself is yours to make",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "ukdp-ico-supply", "regime": "ico",
+   "obligation": "The ICO warns that AI systems lean heavily on third-party code and suppliers, and asks for security across that whole chain.",
+   "cite": { "label": "ICO, Guidance on AI and data protection: security and data minimisation", "quote": "your use of AI systems is also likely to rely heavily on third party code relationships with suppliers", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/" },
+   "feature": "The code is not a black box you rent. It is open under the MIT licence, the review kernel is pinned byte for byte to the gated product, and every kernel is mutation-gated before it ships.",
+   "scope": "the ICO's AI guidance as published, under ICO review",
+   "proof": { "text": "{vendor.count} kernel files byte-identical to the gated product; mutation gate {gates.killed}/{gates.total}", "href": "data/gates.json", "checks": [{ "artifact": "gates", "path": "clean", "expect": true }, { "artifact": "vendor", "path": "count", "min": 1 }] }
+  },
+  {
+   "id": "ukdp-ico-transfers", "regime": "ico",
+   "obligation": "The ICO: the transfer rules bite when you send personal information, or make it accessible, to a separate organisation outside the UK.",
+   "cite": { "label": "ICO, International transfers: a guide", "quote": ["The transfer rules apply when you send (or make accessible) personal information", "Every restricted transfer must be covered by one of the following transfer mechanisms"], "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/international-transfers-a-guide/" },
+   "feature": "The console sends nothing and makes nothing accessible to anyone. There is no restricted transfer to cover.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  }
+ ],
+ "exposure": [
+  {
+   "id": "x-ukgdpr-fine",
+   "claim": "The UK GDPR's ceiling for breaching its basic processing principles: £17,500,000 or, for an undertaking, 4% of worldwide annual turnover, whichever is higher.",
+   "cite": { "label": "UK GDPR Article 83(5)", "quote": ["£17,500,000", "or in the case of an undertaking, up to 4 % of the total worldwide annual turnover of the preceding financial year, whichever is higher", "the basic principles for processing"], "url": "https://www.legislation.gov.uk/eur/2016/679/article/83" }
+  }
+ ]
+}

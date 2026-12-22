@@ -39,9 +39,15 @@ Two rules are in the code:
   (the live headless-Chrome walk), `data/gates.json` or the kernel hashes. A check the record does
   not meet shows the row as not proven.
 
-Shipped now: the legal set — GDPR, the EU AI Act, the Connecticut and Florida court rules on
-AI-produced citations and evidence, and the SRA / legal professional privilege. **A new regime
-(ISO/IEC 42001, ISO/IEC 27001, UK GDPR with ICO guidance, SOC 2) is a new data file named in
+Shipped now, two obligation sets:
+
+- `legal` — GDPR, the EU AI Act, the Connecticut and Florida court rules on AI-produced citations
+  and evidence, and the SRA / legal professional privilege (16 obligations).
+- `uk-data-protection` — the UK GDPR as it stands after the Data (Use and Access) Act 2025 (Article
+  44A replaced Article 44 on 5 February 2026) and the ICO's guidance (11 obligations). **Added as a
+  data file only: `src/matrix.mjs` was not touched.**
+
+**A new regime (ISO/IEC 42001, ISO/IEC 27001, SOC 2) is a new data file named in
 `data/regimes/index.json`: the engine is not touched.**
 
 ## The six sealed claims (S1–S6)

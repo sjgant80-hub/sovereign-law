@@ -337,6 +337,180 @@
     "sha256": "4548dc0d089c65934f01270e230a9e3643edad528174514512db4fb834515df5",
     "pages": 6
    }
+  },
+  "ukdp-5-1-f": {
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/5",
+   "read": "https://www.legislation.gov.uk/eur/2016/679/article/5",
+   "via": "fetch",
+   "quotes": [
+    "processed in a manner that ensures appropriate security of the personal data, including protection against unauthorised or unlawful processing"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 44851,
+    "sha256": "7d5c4f793405e1b31067d671ffee497a6b80b9e2561ed9d633a8e286fdc4fd83"
+   }
+  },
+  "ukdp-5-2": {
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/5",
+   "read": "https://www.legislation.gov.uk/eur/2016/679/article/5",
+   "via": "fetch",
+   "quotes": [
+    "The controller shall be responsible for, and be able to demonstrate compliance with, paragraph 1"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 44851,
+    "sha256": "7d5c4f793405e1b31067d671ffee497a6b80b9e2561ed9d633a8e286fdc4fd83"
+   }
+  },
+  "ukdp-25-1": {
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/25",
+   "read": "https://www.legislation.gov.uk/eur/2016/679/article/25",
+   "via": "fetch",
+   "quotes": [
+    "implement appropriate technical and organisational measures, such as pseudonymisation, which are designed to implement data-protection principles, such as data minimisation, in an effective manner"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 45212,
+    "sha256": "98ae105d27bba180318d681758ca17e6ce2dd73896ab064805535922c96ca4c2"
+   }
+  },
+  "ukdp-28-1": {
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/28",
+   "read": "https://www.legislation.gov.uk/eur/2016/679/article/28",
+   "via": "fetch",
+   "quotes": [
+    "the controller shall use only processors providing sufficient guarantees to implement appropriate technical and organisational measures"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 62669,
+    "sha256": "45f5c7232fae977f76210c2622a7793da5d55fd66dc49a23796f4140def68a77"
+   }
+  },
+  "ukdp-32-1": {
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/32",
+   "read": "https://www.legislation.gov.uk/eur/2016/679/article/32",
+   "via": "fetch",
+   "quotes": [
+    "the controller and the processor shall implement appropriate technical and organisational measures to ensure a level of security appropriate to the risk"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 39896,
+    "sha256": "2d4b5b62a1e604cbac601818d92519fdf6e24d11996af40269b5d1e10bb77597"
+   }
+  },
+  "ukdp-35-1": {
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/35",
+   "read": "https://www.legislation.gov.uk/eur/2016/679/article/35",
+   "via": "fetch",
+   "quotes": [
+    "the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 54102,
+    "sha256": "d2acc688e3c041d462d82769a704ec6913eaa1b41442ee6d911eaedde1b1fe5d"
+   }
+  },
+  "ukdp-44a": {
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/44A",
+   "read": "https://www.legislation.gov.uk/eur/2016/679/article/44A",
+   "via": "fetch",
+   "quotes": [
+    "A controller or processor may transfer personal data to a third country or an international organisation only if",
+    "Art. 44A inserted (5.2.2026) by Data (Use and Access) Act 2025"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 36751,
+    "sha256": "72a44d708192984c65777395ecd5f6da55ee3bc4112665628558d5d5184f0525"
+   }
+  },
+  "ukdp-ico-local": {
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/",
+   "read": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/",
+   "via": "fetch",
+   "quotes": [
+    "host the ML model on the device from which the query is generated and which already collects and stores the individual's personal data",
+    "rather than being hosted on a cloud server",
+    "Due to changes made by the Data (Use and Access) Act, this guidance is under review and may be subject to change."
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 97511,
+    "sha256": "71156fd244bfbf008f9996664eff0e72880ee10d91c7a4823eaab6ebc0981071"
+   }
+  },
+  "ukdp-ico-dpia": {
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/",
+   "read": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/",
+   "via": "fetch",
+   "quotes": [
+    "In the vast majority of cases, the use of AI will involve a type of processing likely to result in a high risk to individuals' rights and freedoms, and will therefore trigger the legal requirement for you to undertake a DPIA."
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 98764,
+    "sha256": "e47e69f14aa268a5be88a5fd5608f30be2058789db12a6d0f7ede5234122ad65"
+   }
+  },
+  "ukdp-ico-supply": {
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/",
+   "read": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/",
+   "via": "fetch",
+   "quotes": [
+    "your use of AI systems is also likely to rely heavily on third party code relationships with suppliers"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 97511,
+    "sha256": "71156fd244bfbf008f9996664eff0e72880ee10d91c7a4823eaab6ebc0981071"
+   }
+  },
+  "ukdp-ico-transfers": {
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/international-transfers-a-guide/",
+   "read": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/international-transfers-a-guide/",
+   "via": "fetch",
+   "quotes": [
+    "The transfer rules apply when you send (or make accessible) personal information",
+    "Every restricted transfer must be covered by one of the following transfer mechanisms"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 45016,
+    "sha256": "3b34dacf54d57ab583ff73b7032f84b4b7cfeb04e806e5bad63ebb92e2c08ea4"
+   }
+  },
+  "x-ukgdpr-fine": {
+   "url": "https://www.legislation.gov.uk/eur/2016/679/article/83",
+   "read": "https://www.legislation.gov.uk/eur/2016/679/article/83",
+   "via": "fetch",
+   "quotes": [
+    "£17,500,000",
+    "or in the case of an undertaking, up to 4 % of the total worldwide annual turnover of the preceding financial year, whichever is higher",
+    "the basic principles for processing"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 81084,
+    "sha256": "6763f1fd5d0e8cf30a5613567b845f6a6740671b698e3b45e4865acd7e0bab8f"
+   }
   }
  }
 }
