@@ -1,0 +1,183 @@
+{
+ "format": "defensible-protocol/1",
+ "matter": "Westbrook Marine Engineering Ltd v Corvane Offshore plc",
+ "ourSide": {
+  "name": "Corvane Offshore plc",
+  "domains": [
+   "corvane.example"
+  ],
+  "people": [
+   "Helena Voss",
+   "Marcus Lindqvist",
+   "Priya Raman",
+   "Owen Ashworth",
+   "Sian Pritchard"
+  ]
+ },
+ "counsel": {
+  "firms": [
+   "Marlowe & Pryce LLP",
+   "Marlowe and Pryce"
+  ],
+  "domains": [
+   "marlowepryce.example"
+  ],
+  "people": [
+   "Imogen Pryce",
+   "Daniel Okafor",
+   "Tomas Grieve"
+  ]
+ },
+ "entities": [
+  "Calder Star",
+  "RC-2021-044",
+  "Westbrook"
+ ],
+ "issues": [
+  {
+   "id": "I1",
+   "name": "Late completion and liquidated damages",
+   "anchors": [
+    "liquidated damages",
+    "late completion",
+    "delayed completion",
+    "delay in completion",
+    "completion date",
+    "handover date",
+    "extension of time",
+    "delay to handover",
+    "revised programme",
+    "programme slippage",
+    "weeks late"
+   ],
+   "support": [
+    "delay",
+    "late",
+    "programme",
+    "berth",
+    "slipped",
+    "overrun"
+   ]
+  },
+  {
+   "id": "I2",
+   "name": "The propeller shaft alignment defect",
+   "anchors": [
+    "shaft alignment",
+    "shaft misalignment",
+    "propeller shaft",
+    "tailshaft",
+    "tail shaft",
+    "stern tube",
+    "alignment survey",
+    "alignment report",
+    "shaft bearing",
+    "shaft vibration",
+    "vibration readings",
+    "vibration limit"
+   ],
+   "support": [
+    "shaft",
+    "vibration",
+    "bearing",
+    "misaligned",
+    "tolerance",
+    "wear"
+   ]
+  },
+  {
+   "id": "I3",
+   "name": "Variations, invoices and the final account",
+   "anchors": [
+    "variation order",
+    "variation request",
+    "change order",
+    "unpaid invoice",
+    "overdue invoice",
+    "payment certificate",
+    "interim payment",
+    "final account",
+    "additional works",
+    "extra works",
+    "retention"
+   ],
+   "support": [
+    "invoice",
+    "payment",
+    "valuation",
+    "overdue",
+    "claim",
+    "cost"
+   ]
+  },
+  {
+   "id": "I4",
+   "name": "Completion, sea trials and class certification",
+   "anchors": [
+    "completion certificate",
+    "certificate of completion",
+    "acceptance certificate",
+    "class certificate",
+    "classification society",
+    "class survey",
+    "sea trial",
+    "sea trials",
+    "survey report"
+   ],
+   "support": [
+    "certificate",
+    "survey",
+    "inspection",
+    "trial",
+    "class",
+    "handover"
+   ]
+  }
+ ],
+ "key": [
+  {
+   "id": "K1",
+   "name": "Concealment of the shaft defect (the counterclaim)",
+   "cues": [
+    "aware of the shaft",
+    "known to the yard",
+    "before the vessel was released"
+   ],
+   "near": [
+    "handover",
+    "completion certificate",
+    "sea trial"
+   ]
+  },
+  {
+   "id": "K2",
+   "name": "Dates altered or papers removed",
+   "cues": [
+    "re-date"
+   ],
+   "near": [
+    "completion certificate",
+    "class certificate",
+    "acceptance certificate",
+    "variation order"
+   ]
+  },
+  {
+   "id": "K3",
+   "name": "Fault admitted on delay or cost (the yard's claim)",
+   "cues": [
+    "our fault",
+    "we accept responsibility"
+   ],
+   "near": [
+    "extension of time",
+    "final account",
+    "variation"
+   ]
+  }
+ ],
+ "privilege": {
+  "labels": [],
+  "advice": []
+ }
+}

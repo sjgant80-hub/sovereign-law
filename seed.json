@@ -1,0 +1,188 @@
+{
+ "genome": "1",
+ "name": "sovereign-law",
+ "kind": "repo",
+ "purpose": "The AI a law firm can actually use on real client files — sovereign, provable, never invents. Built from the house standard: its claims are registered before the run, its page re-derives every number, and a failed claim stays on the page.",
+ "lane": {
+  "id": "sovereign-law-claims",
+  "accepts": "a recorded run of the console: the measured result for each of the five claims (S1-S5)",
+  "refuses": "anything that is not a sovereign-law run"
+ },
+ "interface": {
+  "in": "{\"planned\":2,\"records\":[{\"before\":false,\"after\":true},{\"before\":true,\"after\":true}]}",
+  "out": "verified when every claim passes on the run; unverified when any fails; refused when what is given is not a run"
+ },
+ "judge": {
+  "what": "a run is verified only when every one of the five claims (S1-S5) passes on it",
+  "run": "node genome/judge.mjs",
+  "cases": {
+   "good": {
+    "format": "sovereign-law-run/1",
+    "s1": {
+     "toolLoaded": true,
+     "sampleReviewed": true,
+     "citeOrRefuseSeen": true,
+     "offOriginDataCalls": 0
+    },
+    "s2": {
+     "numbers": 12,
+     "sourced": 12,
+     "invented": 0
+    },
+    "s3": {
+     "shownOnPage": true,
+     "reds": [
+      {
+       "id": "privilege-P1"
+      },
+      {
+       "id": "defensible-key"
+      }
+     ]
+    },
+    "s4": {
+     "contactFields": [
+      "name",
+      "firm",
+      "email"
+     ],
+     "clientDataFields": 0
+    },
+    "s5": {
+     "pageLaw": "pass",
+     "credits": 2,
+     "hedging": 0,
+     "pricing": 0,
+     "demo": 0
+    },
+    "kernel": {
+     "files": 26,
+     "byteIdentical": 26
+    },
+    "sample": {
+     "docs": 54,
+     "citations": 9,
+     "invented": 0
+    }
+   },
+   "bad": {
+    "format": "sovereign-law-run/1",
+    "s1": {
+     "toolLoaded": true,
+     "sampleReviewed": true,
+     "citeOrRefuseSeen": true,
+     "offOriginDataCalls": 1
+    },
+    "s2": {
+     "numbers": 12,
+     "sourced": 12,
+     "invented": 0
+    },
+    "s3": {
+     "shownOnPage": true,
+     "reds": [
+      {
+       "id": "privilege-P1"
+      },
+      {
+       "id": "defensible-key"
+      }
+     ]
+    },
+    "s4": {
+     "contactFields": [
+      "name",
+      "firm",
+      "email"
+     ],
+     "clientDataFields": 0
+    },
+    "s5": {
+     "pageLaw": "pass",
+     "credits": 2,
+     "hedging": 0,
+     "pricing": 0,
+     "demo": 0
+    },
+    "kernel": {
+     "files": 26,
+     "byteIdentical": 26
+    },
+    "sample": {
+     "docs": 54,
+     "citations": 9,
+     "invented": 0
+    }
+   }
+  }
+ },
+ "boundary": {
+  "run": "node genome/lane.mjs",
+  "inLane": {
+   "format": "sovereign-law-run/1",
+   "s1": {
+    "toolLoaded": true,
+    "sampleReviewed": true,
+    "citeOrRefuseSeen": true,
+    "offOriginDataCalls": 0
+   },
+   "s2": {
+    "numbers": 12,
+    "sourced": 12,
+    "invented": 0
+   },
+   "s3": {
+    "shownOnPage": true,
+    "reds": [
+     {
+      "id": "privilege-P1"
+     },
+     {
+      "id": "defensible-key"
+     }
+    ]
+   },
+   "s4": {
+    "contactFields": [
+     "name",
+     "firm",
+     "email"
+    ],
+    "clientDataFields": 0
+   },
+   "s5": {
+    "pageLaw": "pass",
+    "credits": 2,
+    "hedging": 0,
+    "pricing": 0,
+    "demo": 0
+   },
+   "kernel": {
+    "files": 26,
+    "byteIdentical": 26
+   },
+   "sample": {
+    "docs": 54,
+    "citations": 9,
+    "invented": 0
+   }
+  },
+  "outOfLane": {
+   "topping": "cheese"
+  },
+  "escalate": "kar"
+ },
+ "health": {
+  "run": "node genome/health.mjs"
+ },
+ "tombstone": {
+  "apply": "node genome/tombstone.mjs apply",
+  "restore": "node genome/tombstone.mjs restore"
+ },
+ "provenance": {
+  "repo": "sjgant80-hub/sovereign-law",
+  "by": "Kar, for Simon Gant",
+  "born": "2026-12-22",
+  "grownFrom": "sjgant80-hub/house-standard"
+ }
+}

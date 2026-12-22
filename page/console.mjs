@@ -1,0 +1,208 @@
+// console.mjs — the working console. It runs the live, gated Defensible kernel in this tab, on the solicitor's own files,
+// and embeds the gated privilege matter-reader. Nothing is uploaded: every file is read, reviewed and exported here.
+//   bundle workflow   the solicitor's own files -> readDoc -> buildBundle -> reviewBundle(bundle, brief) -> cite-or-refuse
+//                     findings -> export the cited result and the re-runnable defensibility receipt (download / copy / save)
+//   matter workflow   the gated privilege reader, embedded live from the same origin (sjgant80-hub.github.io/privilege/)
+// The kernel here is vendored BYTE-FOR-BYTE from the live product (kernels/defensible, hash-pinned in VENDOR-HASHES.json);
+// it is imported, not reimplemented. This module is loaded as its own ES module and is never part of the baked page script.
+import { readDoc, buildBundle } from '../kernels/defensible/src/read.mjs';
+import { reviewBundle } from '../kernels/defensible/src/review.mjs';
+import { makeReceipt, verifyReceipt, verifyAgainst } from '../kernels/defensible/src/receipt.mjs';
+import { normalize } from '../kernels/defensible/src/protocol.mjs';
+import { sha256, hex } from '../kernels/defensible/vendor/light/sha256.mjs';
+
+const $ = (id) => document.getElementById(id);
+const te = new TextEncoder();
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CALL = {
+  privileged: { lab: 'Privileged', cls: 'rd' }, key: { lab: 'Key document', cls: 'gd' },
+  responsive: { lab: 'Responsive', cls: 'cy' }, 'not-relevant': { lab: 'Not relevant', cls: 'off' },
+  abstain: { lab: 'For a person', cls: 'gd' },
+};
+const PAGES_NOTE = 'quoted to the page and line below, or refused';
+
+const S = { docs: [], bundle: null, result: null, receipt: null, engine: null, matterLoaded: false };
+
+// ---- engine identity: the hash of the vendored kernel, so a receipt names the exact code that ran ----
+async function engineId() {
+  if (S.engine) return S.engine;
+  try { const r = await fetch('kernels/defensible/VENDOR-HASHES.json'); const j = await r.json(); S.engine = { kernels: hex(sha256(te.encode(JSON.stringify(j.files || j)))).slice(0, 32) }; }
+  catch { S.engine = { kernels: 'defensible-vendored' }; }
+  return S.engine;
+}
+
+// ---- the brief (review protocol): validate and show problems, never throw ----
+function readBrief() {
+  const raw = $('sl-brief') ? $('sl-brief').value : '';
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch (e) { return { ok: false, why: 'the brief is not valid JSON: ' + e.message, protocol: null }; }
+  const n = normalize(parsed);
+  return { ok: n.ok, why: n.problems.join('; '), protocol: parsed, matter: n.protocol.matter, problems: n.problems };
+}
+function showBrief() {
+  const b = readBrief(), out = $('sl-brief-status');
+  if (!out) return b;
+  if (b.ok) out.innerHTML = `<span class="pass">Brief ready</span> — ${esc(b.matter)}${b.problems && b.problems.length ? ' <span class="hint">(' + esc(b.problems.join('; ')) + ')</span>' : ''}`;
+  else out.innerHTML = `<span class="fail">Brief not ready</span> — ${esc(b.why)}`;
+  return b;
+}
+
+// ---- files ----
+function renderFileList() {
+  const el = $('sl-filelist'); if (!el) return;
+  if (!S.docs.length) { el.innerHTML = '<span class="hint">No files chosen yet. Drop a disclosure bundle here, choose files, or load the sample.</span>'; return; }
+  const read = S.docs.filter((d) => d.state === 'read').length, part = S.docs.filter((d) => d.state === 'partial').length, un = S.docs.filter((d) => d.state === 'unread').length;
+  el.innerHTML = `<b>${S.docs.length}</b> file${S.docs.length === 1 ? '' : 's'} read on this device · ${read} read, ${part} part-read, ${un} a person must open` +
+    `<div class="sl-chips">${S.docs.slice(0, 40).map((d) => `<span class="sl-chip ${d.state}">${esc((d.name || '').split('/').pop())}</span>`).join('')}${S.docs.length > 40 ? `<span class="sl-chip">+${S.docs.length - 40} more</span>` : ''}</div>`;
+}
+async function addFiles(fileList) {
+  const files = [...fileList].filter((f) => f && f.name);
+  if (!files.length) return;
+  setBusy(`Reading ${files.length} file${files.length === 1 ? '' : 's'} on this device…`);
+  for (const f of files) {
+    try { const bytes = new Uint8Array(await f.arrayBuffer()); const name = f.webkitRelativePath || f.name; S.docs.push(readDoc(name, bytes)); }
+    catch { /* a file that cannot be read is simply not added; nothing is uploaded to find out */ }
+  }
+  S.bundle = buildBundle(S.docs); S.result = null; S.receipt = null;
+  renderFileList(); setBusy(''); setExportState();
+}
+function resetFiles() { S.docs = []; S.bundle = null; S.result = null; S.receipt = null; renderFileList(); if ($('sl-findings')) $('sl-findings').innerHTML = ''; if ($('sl-summary')) $('sl-summary').innerHTML = ''; setExportState(); }
+
+// ---- the review ----
+function setBusy(msg) { const el = $('sl-summary'); if (el && msg) el.innerHTML = `<span class="hint">${esc(msg)}</span>`; }
+function runReview() {
+  const b = showBrief();
+  if (!S.bundle || !S.docs.length) { if ($('sl-summary')) $('sl-summary').innerHTML = '<span class="fail">Choose some files (or load the sample) first.</span>'; return; }
+  if (!b.ok) { if ($('sl-summary')) $('sl-summary').innerHTML = `<span class="fail">The brief must be ready before a review: ${esc(b.why)}</span>`; return; }
+  const r = reviewBundle(S.bundle, b.protocol);
+  if (!r.ok) { if ($('sl-summary')) $('sl-summary').innerHTML = `<span class="fail">${esc(r.why)}</span>`; return; }
+  S.result = r; S.receipt = null;
+  renderFindings(r); setExportState();
+}
+function citeHTML(c) {
+  return `<div class="sl-cite"><span class="sl-at">${esc(c.doc)} · p${c.page} · line ${c.from}${c.to !== c.from ? '–' + c.to : ''}</span><blockquote>${esc(c.text)}</blockquote><span class="hint">stands on: ${esc(c.rule)}${c.term ? ' — “' + esc(c.term) + '”' : ''}</span></div>`;
+}
+function findingHTML(f) {
+  const call = CALL[f.call] || { lab: f.call, cls: '' };
+  const basis = (f.basis || []).map(citeHTML).join('');
+  const doubt = (f.doubt || []).map((d) => `<div class="sl-doubt"><b>For a person:</b> ${esc(d.reason)}${(d.cites || []).map(citeHTML).join('')}</div>`).join('');
+  const refused = f.call === 'not-relevant' ? `<p class="hint">A whole read of this document found nothing of the brief — it is not quoted because there is nothing to quote.</p>` : '';
+  return `<div class="sl-find ${call.cls}"><div class="sl-find-head"><span class="tag ${call.cls}">${esc(call.lab)}</span><b>${esc((f.name || f.doc).split('/').pop())}</b><span class="hint">${f.pages || 0} page${f.pages === 1 ? '' : 's'}${f.issues && f.issues.length ? ' · issues ' + esc(f.issues.join(', ')) : ''}</span></div>${basis}${doubt}${refused}</div>`;
+}
+function renderFindings(r) {
+  const by = r.summary.by || {};
+  const order = ['privileged', 'key', 'responsive', 'abstain', 'not-relevant'];
+  if ($('sl-summary')) $('sl-summary').innerHTML = `<b>${r.findings.length}</b> document${r.findings.length === 1 ? '' : 's'} reviewed · ` +
+    order.filter((k) => by[k]).map((k) => `${by[k]} ${esc((CALL[k] || { lab: k }).lab.toLowerCase())}`).join(' · ') +
+    (r.summary.unreadPages || r.summary.unreadFiles ? ` · <span class="fail">${(r.summary.unreadFiles || 0)} file${r.summary.unreadFiles === 1 ? '' : 's'} and ${(r.summary.unreadPages || 0)} page${r.summary.unreadPages === 1 ? '' : 's'} a person must open</span>` : '') +
+    ` — every call ${PAGES_NOTE}.`;
+  const show = r.findings.slice().sort((a, bb) => order.indexOf(a.call) - order.indexOf(bb.call));
+  if ($('sl-findings')) $('sl-findings').innerHTML = show.map(findingHTML).join('');
+}
+
+// ---- export: the cited result and the re-runnable receipt; nothing leaves the device unless the solicitor saves it ----
+function download(name, text, type) {
+  try { const blob = new Blob([text], { type: type || 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); return true; } catch { return false; }
+}
+function setExportState() {
+  const on = !!(S.result && S.result.ok);
+  for (const id of ['sl-export-results', 'sl-export-receipt', 'sl-copy', 'sl-verify', 'sl-save']) { const el = $(id); if (el) el.disabled = !on; }
+}
+async function buildReceipt() {
+  if (S.receipt) return S.receipt;
+  const b = readBrief(); if (!b.ok || !S.result) return null;
+  S.receipt = makeReceipt({ bundle: S.bundle, protocol: b.protocol, findings: S.result.findings, engine: await engineId() });
+  return S.receipt;
+}
+function exportStatus(msg, bad) { const el = $('sl-export-status'); if (el) el.innerHTML = bad ? `<span class="fail">${esc(msg)}</span>` : `<span class="pass">${esc(msg)}</span>`; }
+async function exportResults() {
+  if (!S.result) return;
+  const b = readBrief();
+  const out = { format: 'sovereign-law-result/1', matter: b.matter, bundleHash: S.bundle.hash, summary: S.result.summary, findings: S.result.findings };
+  download('defensible-result.json', JSON.stringify(out, null, 1)) ? exportStatus('Saved defensible-result.json to your device.') : exportStatus('Your browser blocked the download.', true);
+}
+async function exportReceipt() {
+  const r = await buildReceipt(); if (!r) return;
+  download('defensibility-receipt.json', JSON.stringify(r, null, 1)) ? exportStatus('Saved the re-runnable defensibility receipt to your device.') : exportStatus('Your browser blocked the download.', true);
+}
+async function copySummary() {
+  if (!S.result) return; const s = S.result.summary;
+  const text = `Defensible review — ${readBrief().matter}\n${S.result.findings.length} documents reviewed.\n` + Object.entries(s.by).filter(([, n]) => n).map(([k, n]) => `  ${k}: ${n}`).join('\n') + `\nPages a person must still read: ${s.toRead}. Nothing was uploaded.`;
+  try { await navigator.clipboard.writeText(text); exportStatus('Summary copied to the clipboard.'); } catch { exportStatus('Copy is blocked here — use the downloads instead.', true); }
+}
+async function verifyHere() {
+  const r = await buildReceipt(); if (!r) return;
+  const whole = verifyReceipt(r), against = verifyAgainst(r, S.bundle);
+  exportStatus(whole.ok && against.ok ? `Receipt re-runs clean on this device: the hash chain is whole and all ${against.checked} citations read back word for word from your bundle.` : `Receipt check failed: ${esc((whole.ok ? against.bad[0] && against.bad[0].why : whole.why) || 'unknown')}`, !(whole.ok && against.ok));
+}
+function saveLocal() {
+  if (!S.result) return;
+  try { localStorage.setItem('sovereign-law:last', JSON.stringify({ at: Date.now(), matter: readBrief().matter, summary: S.result.summary })); exportStatus('Saved a record of this review in this browser only.'); } catch { exportStatus('This browser would not save locally.', true); }
+}
+
+// ---- the sample: one click, the real kernel on a real (synthetic) bundle, so a cold visitor sees it work ----
+async function loadSample() {
+  try {
+    setBusy('Loading the sample disclosure bundle on this device…');
+    const man = await (await fetch('sample/manifest.json')).json();
+    const brief = await (await fetch('sample/protocol.json')).text();
+    if ($('sl-brief')) $('sl-brief').value = brief;
+    resetFiles();
+    for (const rel of man.files) {
+      try { const bytes = new Uint8Array(await (await fetch('sample/bundle/' + rel)).arrayBuffer()); S.docs.push(readDoc(rel, bytes)); } catch { /* skip */ }
+    }
+    S.bundle = buildBundle(S.docs); renderFileList(); showBrief();
+    runReview();
+  } catch (e) { if ($('sl-summary')) $('sl-summary').innerHTML = `<span class="fail">The sample could not be loaded: ${esc(e.message)}</span>`; }
+}
+
+// ---- workflow switch + the embedded gated privilege reader ----
+function showTab(which) {
+  for (const t of ['bundle', 'matter']) {
+    const tab = $('sl-tab-' + t), panel = $('sl-panel-' + t);
+    if (tab) tab.setAttribute('aria-selected', String(t === which));
+    if (panel) panel.hidden = t !== which;
+  }
+  if (which === 'matter' && !S.matterLoaded) {
+    const holder = $('sl-matter-frame');
+    if (holder) { const f = document.createElement('iframe'); f.src = 'https://sjgant80-hub.github.io/privilege/'; f.title = 'The gated privilege matter-reader, embedded live from the same origin'; f.loading = 'lazy'; f.setAttribute('referrerpolicy', 'no-referrer'); holder.appendChild(f); S.matterLoaded = true; }
+  }
+}
+
+// ---- contact: opens the solicitor's own email app with name, firm and email filled in; nothing is sent from this page ----
+function prepareEmail() {
+  const v = (id) => ($(id) && $(id).value ? $(id).value.replace(/[\r\n]+/g, ' ').trim() : '');
+  const name = v('c-name'), firm = v('c-firm'), email = v('c-email'), st = $('c-status');
+  if (!name || !firm || !email) { if (st) st.innerHTML = '<span class="fail">Please add your name, firm and email.</span>'; return; }
+  const subject = encodeURIComponent('Sovereign Law — pilot enquiry');
+  const body = encodeURIComponent(`Name: ${name}\nFirm: ${firm}\nEmail: ${email}\n\nWe would like to talk about a Sovereign Law pilot.\n\n(No client or matter detail here — that stays on our own machine.)`);
+  try { window.location.href = `mailto:hello@ai-nativesolutions.com?subject=${subject}&body=${body}`; if (st) st.innerHTML = '<span class="pass">Your email app is opening with the message ready — nothing was sent from this page.</span>'; }
+  catch { if (st) st.innerHTML = '<span class="fail">Could not open an email app — write to hello@ai-nativesolutions.com.</span>'; }
+}
+
+// ---- wire it up ----
+function init() {
+  const drop = $('sl-drop');
+  if (drop) {
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+  }
+  if ($('sl-files')) $('sl-files').addEventListener('change', (e) => addFiles(e.target.files));
+  if ($('sl-folder')) $('sl-folder').addEventListener('change', (e) => addFiles(e.target.files));
+  if ($('sl-review')) $('sl-review').addEventListener('click', runReview);
+  if ($('sl-reset')) $('sl-reset').addEventListener('click', resetFiles);
+  if ($('sl-sample')) $('sl-sample').addEventListener('click', loadSample);
+  if ($('sl-brief')) $('sl-brief').addEventListener('input', () => { clearTimeout(S.t); S.t = setTimeout(showBrief, 300); });
+  if ($('sl-export-results')) $('sl-export-results').addEventListener('click', exportResults);
+  if ($('sl-export-receipt')) $('sl-export-receipt').addEventListener('click', exportReceipt);
+  if ($('sl-copy')) $('sl-copy').addEventListener('click', copySummary);
+  if ($('sl-verify')) $('sl-verify').addEventListener('click', verifyHere);
+  if ($('sl-save')) $('sl-save').addEventListener('click', saveLocal);
+  if ($('sl-tab-bundle')) $('sl-tab-bundle').addEventListener('click', () => showTab('bundle'));
+  if ($('sl-tab-matter')) $('sl-tab-matter').addEventListener('click', () => showTab('matter'));
+  if ($('c-send')) $('c-send').addEventListener('click', prepareEmail);
+  renderFileList(); setExportState(); showBrief();
+  window.__console = { S, runReview, loadSample, showTab, readBrief };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

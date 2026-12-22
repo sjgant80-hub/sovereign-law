@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sovereign Law</title>
+<meta name="description" content="The AI a law firm can actually use on real client files — sovereign, provable, never invents. Review your own disclosure bundle or matter in the browser, offline; every finding is quoted to the page and line or refused; export the cited result and a receipt a court can re-run. Nothing leaves your device.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+</style>
+<style>
+/* the working console — built on the house tokens */
+.sl-wrap{max-width:var(--fit);margin:0 auto}
+.sl-lead{color:var(--muted);max-width:62ch}
+.sl-tabs{display:flex;gap:.5rem;margin:1.2rem 0 1rem;flex-wrap:wrap}
+.sl-tab{font:600 .95rem/1 var(--sans);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:.7rem 1.1rem;cursor:pointer}
+.sl-tab[aria-selected="true"]{color:var(--ink);border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.sl-panel{border:1px solid var(--line);border-radius:1rem;background:linear-gradient(180deg,var(--panel),var(--bg2));padding:1.2rem}
+.sl-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:760px){.sl-grid{grid-template-columns:1fr}}
+.sl-box{border:1px solid var(--line);border-radius:.8rem;background:var(--bg2);padding:1rem}
+.sl-box h3{margin:0 0 .5rem;font:600 1rem/1.2 var(--sans)}
+.sl-drop{border:1.5px dashed var(--line2);border-radius:.8rem;padding:1.4rem;text-align:center;color:var(--muted);transition:border-color .15s,background .15s}
+.sl-drop.over{border-color:var(--cyan);background:rgba(73,232,200,.06)}
+.sl-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}
+.sl-brief{width:100%;min-height:7.5rem;resize:vertical;font:0.82rem/1.45 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.7rem}
+.sl-file-btn{position:relative;overflow:hidden}
+.sl-file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.sl-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.sl-chip{font:500 .72rem/1 var(--mono);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:.4rem;padding:.3rem .45rem}
+.sl-chip.read{border-color:rgba(73,232,200,.5)}.sl-chip.partial{border-color:var(--gold)}.sl-chip.unread{border-color:var(--red)}
+.sl-summary{margin:1rem 0;color:var(--ink)}
+.sl-find{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:.6rem;background:var(--bg2);padding:.9rem 1rem;margin:.7rem 0}
+.sl-find.rd{border-left-color:var(--red)}.sl-find.gd{border-left-color:var(--gold)}.sl-find.cy{border-left-color:var(--cyan)}.sl-find.off{border-left-color:var(--line2);opacity:.78}
+.sl-find-head{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}
+.sl-cite{margin:.5rem 0;padding-left:.8rem;border-left:2px solid var(--line)}
+.sl-at{font:500 .74rem/1 var(--mono);color:var(--cyan-dim)}
+.sl-cite blockquote{margin:.3rem 0;font:0.9rem/1.5 var(--sans);color:var(--ink)}
+.sl-doubt{margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--gold);border-radius:.5rem;background:rgba(255,207,106,.05);font-size:.9rem}
+.sl-matter-frame{border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--bg);min-height:72vh}
+.sl-matter-frame iframe{width:100%;height:78vh;border:0;display:block}
+.sl-note{color:var(--muted);font-size:.86rem}
+.sl-form{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;max-width:40rem}
+@media(max-width:620px){.sl-form{grid-template-columns:1fr}}
+.sl-form label{display:block;font:600 .82rem/1.4 var(--sans);color:var(--muted)}
+.sl-form input,.sl-form textarea{width:100%;font:0.95rem/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.6rem;margin-top:.3rem}
+.sl-form .wide{grid-column:1/-1}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's sealed claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Sovereign Law</p>
+    <h1>The AI a law firm can <em>actually use</em> on real client files.</h1>
+    <p class="sub">Review your own disclosure bundle or your own matter in this tab — offline, on your own machine. Every finding is quoted to the page and line, or refused. Nothing leaves your device.</p>
+    <div class="cta"><a class="btn primary" href="#console">Review your files →</a><a class="btn ghost" href="#result">See the sealed proof</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad" id="console">
+  <div class="wrap sl-wrap">
+    <p class="kline reveal">The working console</p>
+    <h2 class="claim reveal">Your files. Your machine. <b>Quoted or refused.</b></h2>
+    <p class="sl-lead reveal">Pick a workflow, load your own files, and the gated kernel reviews them here in the browser — it quotes the exact source for every call, or refuses when the words are not there.</p>
+    <p class="sl-lead reveal">Anything genuinely in doubt goes to a person. Then it exports the cited result and a receipt a court can re-run.</p>
+
+    <div class="sl-tabs reveal" role="tablist" aria-label="Choose a workflow">
+      <button class="sl-tab" id="sl-tab-bundle" role="tab" aria-selected="true" type="button">Review a disclosure bundle</button>
+      <button class="sl-tab" id="sl-tab-matter" role="tab" aria-selected="false" type="button">Review a matter (privilege)</button>
+    </div>
+
+    <div class="sl-panel reveal" id="sl-panel-bundle" role="tabpanel" aria-labelledby="sl-tab-bundle">
+      <div class="sl-grid">
+        <div class="sl-box">
+          <h3>1 · Load your bundle</h3>
+          <div class="sl-drop" id="sl-drop">Drop files here (PDF, text, email, HTML, CSV), or:
+            <div class="sl-row" style="justify-content:center">
+              <span class="btn ghost sl-file-btn" role="button">Choose files<input id="sl-files" type="file" multiple aria-label="Choose files to review"></span>
+              <span class="btn ghost sl-file-btn" role="button">Choose a folder<input id="sl-folder" type="file" webkitdirectory aria-label="Choose a folder to review"></span>
+            </div>
+          </div>
+          <div class="sl-row"><button class="btn primary" id="sl-sample" type="button">Load a sample bundle</button><button class="btn ghost" id="sl-reset" type="button">Clear</button></div>
+          <p class="sl-note" id="sl-filelist"></p>
+        </div>
+        <div class="sl-box">
+          <h3>2 · Your review brief</h3>
+          <p class="sl-note">What the matter is about and what you look for: parties and references, the issues and their words, your side's email domains and your lawyers'.</p>
+          <p class="sl-note">It never leaves the page and is hashed into the receipt. Paste your own, or load the sample to see one.</p>
+          <textarea class="sl-brief" id="sl-brief" spellcheck="false" placeholder='{ "matter": "…", "entities": ["a party or reference"], "issues": [{ "name": "…", "anchors": ["a term to look for"] }], "ourSide": { "domains": ["yourfirm.example"] }, "counsel": { "domains": ["yourcounsel.example"] } }' aria-label="Your review brief, as JSON"></textarea>
+          <p class="sl-note" id="sl-brief-status"></p>
+        </div>
+      </div>
+      <div class="sl-row" style="margin-top:1rem"><button class="btn primary" id="sl-review" type="button">Review on this device →</button></div>
+      <p class="sl-summary" id="sl-summary"></p>
+      <div id="sl-findings"></div>
+      <div class="sl-box" style="margin-top:1rem">
+        <h3>3 · Export</h3>
+        <div class="sl-row">
+          <button class="btn primary" id="sl-export-results" type="button" disabled>Download cited result</button>
+          <button class="btn primary" id="sl-export-receipt" type="button" disabled>Download defensibility receipt</button>
+          <button class="btn ghost" id="sl-verify" type="button" disabled>Re-run the receipt here</button>
+          <button class="btn ghost" id="sl-copy" type="button" disabled>Copy summary</button>
+          <button class="btn ghost" id="sl-save" type="button" disabled>Save in this browser</button>
+        </div>
+        <p class="sl-note" id="sl-export-status">The receipt is clock-free: the same files and brief give the byte-identical receipt, so anyone holding the bundle can run the review again and compare.</p>
+      </div>
+    </div>
+
+    <div class="sl-panel reveal" id="sl-panel-matter" role="tabpanel" aria-labelledby="sl-tab-matter" hidden>
+      <p class="sl-note">The gated privilege matter-reader, embedded live from the same origin. Load your own matter (PDF or Word), ask a question, and it quotes the exact clause or refuses — in your tab, nothing uploaded. <a href="https://sjgant80-hub.github.io/privilege/" target="_blank" rel="noopener">Open it full-screen ↗</a></p>
+      <div class="sl-matter-frame" id="sl-matter-frame"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result, sealed</p>
+    <h2 class="claim reveal">One sealed run. <b>Every number re-derived in your browser.</b></h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">Five claims, their pass marks fixed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad alt" id="reds">
+  <div class="wrap">
+    <p class="kline reveal">Where it is weak, in the open</p>
+    <h2 class="hl reveal"><span class="a">We show the reds.</span><br><span class="b">We don't hide them.</span></h2>
+    <p class="reveal">On 98 fresh questions the privilege reader answered 48 correctly against a 50 bar — a RED we keep on the page, not hide; the rule-based reader ships today, and it quotes the clause or refuses rather than guess.</p>
+    <p class="reveal">On Defensible's planted key documents, 25 of 35 reached a person but only 3 of 35 were named "key" — the key-document class is the weak one, shown here in red while a meaning reader is built for it.</p>
+    <p class="sl-note reveal">Everything else in the sealed runs passed: 591 of 591 citations read back word for word, 0 invented, and the defensibility receipt re-ran byte-for-byte across 1, 4 and 8 workers.</p>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge the run again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run and rules on every one of the five claims with the same gated code that sealed them.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
+      <p><b>One sealed run is one sealed run.</b> It is measured on a sample bundle and on fresh questions; it says nothing about bundles it has not seen.</p>
+      <p><b>Nothing is claimed early.</b> A claim with no run behind it reads "sealing now", never a pass.</p>
+      <p><b>A failed claim stays.</b> The two reds above are kept on this page, in red, run after run.</p>
+      <p><b>The solicitor makes every call.</b> The console shows its working so a qualified solicitor can check each citation and overrule it; the receipt records who signed off.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="about">
+  <div class="wrap">
+    <p class="kline reveal">The case, for the people who have to buy it</p>
+    <h2 class="claim reveal">Everything a buyer needs is <b>one click away.</b></h2>
+    <p class="reveal sl-lead">The working tool is above. The brochure, the sovereign-versus-cloud numbers, the branch map, the security answers and the board case are here — opened when you want them, never a wall of text in front of the tool.</p>
+
+    <details class="honest reveal"><summary>What it does, and the benefit for each role</summary><div class="in">
+      <p><b>What it is.</b> One console over the AI-lawyer suite. A solicitor loads a disclosure bundle or a matter, the gated kernel calls each document — privileged, key, responsive, not relevant, or one for a person — and quotes the exact page and line, or refuses. The result and a re-runnable receipt export to the solicitor's own machine.</p>
+      <p><b>The partner.</b> First-pass review of a bundle in minutes, with every call quoted to the source, so the fee-earner checks and signs rather than reads cold.</p>
+      <p><b>The COLP and risk partner.</b> A receipt a court, a regulator or the other side can re-run without trusting the firm — the brief, the bundle and the engine are all hashed in, and a tampered entry breaks the chain.</p>
+      <p><b>The CFO.</b> The work runs on hardware the firm already owns; there is no per-seat cloud bill and no per-matter metering.</p>
+      <p><b>The CTO and CISO.</b> No upload, no off-origin call carrying client data, no model to leak into — the kernel runs in the browser and the page proves it.</p>
+      <p><b>The disclosure team.</b> The documents a person must still open — scans, undecodable pages, privilege in doubt — are listed, never passed over quietly.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>Sovereign, versus the cloud tools you pay for now</summary><div class="in">
+      <p>Cloud review tools charge per seat and per matter, and your client's files sit on someone else's machine. Here the kernel runs on the firm's own device: nothing is uploaded, so there is no per-seat subscription to pay and no cloud processing bill to meter against each matter.</p>
+      <p>Where a hosted service bills every gigabyte you send it, this sends nothing — the comparison is a one-off against hardware you already own, instead of a recurring charge that grows with every bundle.</p>
+      <p>Provable, not promised: a cloud vendor asks you to trust its logs; the defensibility receipt lets anyone holding the files re-run the review and get the byte-identical answer.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>The suite and its branches</summary><div class="in">
+      <p><b>Defensible</b> — disclosure-bundle review, running live in the console above: cite-or-refuse over your own PDFs and emails, with the re-runnable receipt.</p>
+      <p><b>Privilege</b> — the matter-reader, embedded live in the matter workflow: ask a question of your own matter and get the exact clause, or a refusal.</p>
+      <p><b>The trust rail</b> — witness and proof-of-play: the mutation gate that proves each kernel's code before it ships, so a green here is earned, not asserted.</p>
+      <p><b>On the way, shown as such:</b> a meaning reader for the weak key-document class, OCR for scanned pages, and Word and spreadsheet readers — each named here so nothing shipped is dressed up as more than it is.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>Security, compliance and data protection</summary><div class="in">
+      <p><b>Where the data is.</b> On the solicitor's machine. The files are read, reviewed and exported in the browser tab; the page makes zero off-origin calls that carry a client's file, and this is measured in headless Chrome before each release.</p>
+      <p><b>What the firm keeps.</b> The cited result and the defensibility receipt, saved to the firm's own storage. The firm owns the code (MIT licence) and can host the page itself.</p>
+      <p><b>What a court gets.</b> A receipt that names the bundle, the brief and the engine by hash, chains every decision, and re-runs to the byte — evidence of how the review was done that needs no trust in the firm or its supplier.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>The case for the board</summary><div class="in">
+      <p>The firm can put AI on real client files without putting those files on anyone else's machine — the one thing that has kept disclosure and privilege work off the cloud tools.</p>
+      <p>Every number this product states is a sealed receipt the board can re-derive, and the two open reds are on the page. The decision is not "do we trust the vendor's demo" but "do we run the gate ourselves" — and the firm can.</p>
+      <p>It owns the result: MIT-licensed code, self-hostable, no lock-in, no per-seat meter. The pilot is one matter, run start to finish on the firm's own machine, with the receipt handed to the client.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>The blueprint — how it is built, organ by organ</summary><div class="in">
+      <p><b>The console</b> wires two gated products into one surface. It reimplements neither; it imports them.</p>
+      <p><b>Defensible</b> (the disclosure kernel) is vendored into this repository byte-for-byte and runs in your tab: its PDF reader (docdec), its review seam (the estate's exact 16-part number system, where only doubt means abstain), and its receipt chain. Every vendored file is hash-pinned and checked identical to the live product.</p>
+      <p><b>Privilege</b> (the matter-reader) is embedded live from the same origin, on the-weave / vertex-7 in-browser runtime, with LIGHT / Konomi compression for its indexes.</p>
+      <p><b>The gate</b> is witness / claudedidy: every kernel's code is mutation-gated and sealed before it ships, and this page is held to the house standard and the page law.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
+      <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="contact">
+  <div class="wrap">
+    <p class="kline reveal">Start a conversation</p>
+    <h2 class="claim reveal">Talk to us about a pilot.</h2>
+    <p class="reveal sl-lead">This form takes only your name, your firm and your email, to start a conversation. Never send a client's file or matter detail here — the whole point of the product is that client files stay on your own machine.</p>
+    <form class="sl-form reveal" id="sl-contact" onsubmit="return false">
+      <div><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name"></div>
+      <div><label for="c-firm">Your firm</label><input id="c-firm" name="firm" type="text" autocomplete="organization"></div>
+      <div class="wide"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+      <div class="wide"><button class="btn primary" id="c-send" type="button">Prepare the email</button> <span class="sl-note" id="c-status">It opens your own email app with the message ready — nothing is sent from this page.</span></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Sovereign Law</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Quoted to the line, or refused.</div>
+  </div>
+</footer>
+<script type="module" src="./page/console.mjs"></script>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

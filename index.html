@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sovereign Law</title>
+<meta name="description" content="The AI a law firm can actually use on real client files — sovereign, provable, never invents. Review your own disclosure bundle or matter in the browser, offline; every finding is quoted to the page and line or refused; export the cited result and a receipt a court can re-run. Nothing leaves your device.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+</style>
+<style>
+/* the working console — built on the house tokens */
+.sl-wrap{max-width:var(--fit);margin:0 auto}
+.sl-lead{color:var(--muted);max-width:62ch}
+.sl-tabs{display:flex;gap:.5rem;margin:1.2rem 0 1rem;flex-wrap:wrap}
+.sl-tab{font:600 .95rem/1 var(--sans);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:.7rem 1.1rem;cursor:pointer}
+.sl-tab[aria-selected="true"]{color:var(--ink);border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.sl-panel{border:1px solid var(--line);border-radius:1rem;background:linear-gradient(180deg,var(--panel),var(--bg2));padding:1.2rem}
+.sl-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:760px){.sl-grid{grid-template-columns:1fr}}
+.sl-box{border:1px solid var(--line);border-radius:.8rem;background:var(--bg2);padding:1rem}
+.sl-box h3{margin:0 0 .5rem;font:600 1rem/1.2 var(--sans)}
+.sl-drop{border:1.5px dashed var(--line2);border-radius:.8rem;padding:1.4rem;text-align:center;color:var(--muted);transition:border-color .15s,background .15s}
+.sl-drop.over{border-color:var(--cyan);background:rgba(73,232,200,.06)}
+.sl-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}
+.sl-brief{width:100%;min-height:7.5rem;resize:vertical;font:0.82rem/1.45 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.7rem}
+.sl-file-btn{position:relative;overflow:hidden}
+.sl-file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.sl-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.sl-chip{font:500 .72rem/1 var(--mono);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:.4rem;padding:.3rem .45rem}
+.sl-chip.read{border-color:rgba(73,232,200,.5)}.sl-chip.partial{border-color:var(--gold)}.sl-chip.unread{border-color:var(--red)}
+.sl-summary{margin:1rem 0;color:var(--ink)}
+.sl-find{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:.6rem;background:var(--bg2);padding:.9rem 1rem;margin:.7rem 0}
+.sl-find.rd{border-left-color:var(--red)}.sl-find.gd{border-left-color:var(--gold)}.sl-find.cy{border-left-color:var(--cyan)}.sl-find.off{border-left-color:var(--line2);opacity:.78}
+.sl-find-head{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}
+.sl-cite{margin:.5rem 0;padding-left:.8rem;border-left:2px solid var(--line)}
+.sl-at{font:500 .74rem/1 var(--mono);color:var(--cyan-dim)}
+.sl-cite blockquote{margin:.3rem 0;font:0.9rem/1.5 var(--sans);color:var(--ink)}
+.sl-doubt{margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--gold);border-radius:.5rem;background:rgba(255,207,106,.05);font-size:.9rem}
+.sl-matter-frame{border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--bg);min-height:72vh}
+.sl-matter-frame iframe{width:100%;height:78vh;border:0;display:block}
+.sl-note{color:var(--muted);font-size:.86rem}
+.sl-form{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;max-width:40rem}
+@media(max-width:620px){.sl-form{grid-template-columns:1fr}}
+.sl-form label{display:block;font:600 .82rem/1.4 var(--sans);color:var(--muted)}
+.sl-form input,.sl-form textarea{width:100%;font:0.95rem/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.6rem;margin-top:.3rem}
+.sl-form .wide{grid-column:1/-1}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's sealed claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Sovereign Law</p>
+    <h1>The AI a law firm can <em>actually use</em> on real client files.</h1>
+    <p class="sub">Review your own disclosure bundle or your own matter in this tab — offline, on your own machine. Every finding is quoted to the page and line, or refused. Nothing leaves your device.</p>
+    <div class="cta"><a class="btn primary" href="#console">Review your files →</a><a class="btn ghost" href="#result">See the sealed proof</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its claims</p>
+</header>
+
+<section class="pad" id="console">
+  <div class="wrap sl-wrap">
+    <p class="kline reveal">The working console</p>
+    <h2 class="claim reveal">Your files. Your machine. <b>Quoted or refused.</b></h2>
+    <p class="sl-lead reveal">Pick a workflow, load your own files, and the gated kernel reviews them here in the browser — it quotes the exact source for every call, or refuses when the words are not there.</p>
+    <p class="sl-lead reveal">Anything genuinely in doubt goes to a person. Then it exports the cited result and a receipt a court can re-run.</p>
+
+    <div class="sl-tabs reveal" role="tablist" aria-label="Choose a workflow">
+      <button class="sl-tab" id="sl-tab-bundle" role="tab" aria-selected="true" type="button">Review a disclosure bundle</button>
+      <button class="sl-tab" id="sl-tab-matter" role="tab" aria-selected="false" type="button">Review a matter (privilege)</button>
+    </div>
+
+    <div class="sl-panel reveal" id="sl-panel-bundle" role="tabpanel" aria-labelledby="sl-tab-bundle">
+      <div class="sl-grid">
+        <div class="sl-box">
+          <h3>1 · Load your bundle</h3>
+          <div class="sl-drop" id="sl-drop">Drop files here (PDF, text, email, HTML, CSV), or:
+            <div class="sl-row" style="justify-content:center">
+              <span class="btn ghost sl-file-btn" role="button">Choose files<input id="sl-files" type="file" multiple aria-label="Choose files to review"></span>
+              <span class="btn ghost sl-file-btn" role="button">Choose a folder<input id="sl-folder" type="file" webkitdirectory aria-label="Choose a folder to review"></span>
+            </div>
+          </div>
+          <div class="sl-row"><button class="btn primary" id="sl-sample" type="button">Load a sample bundle</button><button class="btn ghost" id="sl-reset" type="button">Clear</button></div>
+          <p class="sl-note" id="sl-filelist"></p>
+        </div>
+        <div class="sl-box">
+          <h3>2 · Your review brief</h3>
+          <p class="sl-note">What the matter is about and what you look for: parties and references, the issues and their words, your side's email domains and your lawyers'.</p>
+          <p class="sl-note">It never leaves the page and is hashed into the receipt. Paste your own, or load the sample to see one.</p>
+          <textarea class="sl-brief" id="sl-brief" spellcheck="false" placeholder='{ "matter": "…", "entities": ["a party or reference"], "issues": [{ "name": "…", "anchors": ["a term to look for"] }], "ourSide": { "domains": ["yourfirm.example"] }, "counsel": { "domains": ["yourcounsel.example"] } }' aria-label="Your review brief, as JSON"></textarea>
+          <p class="sl-note" id="sl-brief-status"></p>
+        </div>
+      </div>
+      <div class="sl-row" style="margin-top:1rem"><button class="btn primary" id="sl-review" type="button">Review on this device →</button></div>
+      <p class="sl-summary" id="sl-summary"></p>
+      <div id="sl-findings"></div>
+      <div class="sl-box" style="margin-top:1rem">
+        <h3>3 · Export</h3>
+        <div class="sl-row">
+          <button class="btn primary" id="sl-export-results" type="button" disabled>Download cited result</button>
+          <button class="btn primary" id="sl-export-receipt" type="button" disabled>Download defensibility receipt</button>
+          <button class="btn ghost" id="sl-verify" type="button" disabled>Re-run the receipt here</button>
+          <button class="btn ghost" id="sl-copy" type="button" disabled>Copy summary</button>
+          <button class="btn ghost" id="sl-save" type="button" disabled>Save in this browser</button>
+        </div>
+        <p class="sl-note" id="sl-export-status">The receipt is clock-free: the same files and brief give the byte-identical receipt, so anyone holding the bundle can run the review again and compare.</p>
+      </div>
+    </div>
+
+    <div class="sl-panel reveal" id="sl-panel-matter" role="tabpanel" aria-labelledby="sl-tab-matter" hidden>
+      <p class="sl-note">The gated privilege matter-reader, embedded live from the same origin. Load your own matter (PDF or Word), ask a question, and it quotes the exact clause or refuses — in your tab, nothing uploaded. <a href="https://sjgant80-hub.github.io/privilege/" target="_blank" rel="noopener">Open it full-screen ↗</a></p>
+      <div class="sl-matter-frame" id="sl-matter-frame"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result, sealed</p>
+    <h2 class="claim reveal">One sealed run. <b>Every number re-derived in your browser.</b></h2>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. <span class="tag gd">sealing now</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">Five claims, their pass marks fixed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">S1</div><div class="nm"><b>The working tool is real and sovereign</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S2</div><div class="nm"><b>Every number on the page is sourced</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S3</div><div class="nm"><b>The open reds are shown, not hidden</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S4</div><div class="nm"><b>No client data is captured</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S5</div><div class="nm"><b>The page passes the page law</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="reds">
+  <div class="wrap">
+    <p class="kline reveal">Where it is weak, in the open</p>
+    <h2 class="hl reveal"><span class="a">We show the reds.</span><br><span class="b">We don't hide them.</span></h2>
+    <p class="reveal">On 98 fresh questions the privilege reader answered 48 correctly against a 50 bar — a RED we keep on the page, not hide; the rule-based reader ships today, and it quotes the clause or refuses rather than guess.</p>
+    <p class="reveal">On Defensible's planted key documents, 25 of 35 reached a person but only 3 of 35 were named "key" — the key-document class is the weak one, shown here in red while a meaning reader is built for it.</p>
+    <p class="sl-note reveal">Everything else in the sealed runs passed: 591 of 591 citations read back word for word, 0 invented, and the defensibility receipt re-ran byte-for-byte across 1, 4 and 8 workers.</p>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge the run again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run and rules on every one of the five claims with the same gated code that sealed them.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
+      <p><b>One sealed run is one sealed run.</b> It is measured on a sample bundle and on fresh questions; it says nothing about bundles it has not seen.</p>
+      <p><b>Nothing is claimed early.</b> A claim with no run behind it reads "sealing now", never a pass.</p>
+      <p><b>A failed claim stays.</b> The two reds above are kept on this page, in red, run after run.</p>
+      <p><b>The solicitor makes every call.</b> The console shows its working so a qualified solicitor can check each citation and overrule it; the receipt records who signed off.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="about">
+  <div class="wrap">
+    <p class="kline reveal">The case, for the people who have to buy it</p>
+    <h2 class="claim reveal">Everything a buyer needs is <b>one click away.</b></h2>
+    <p class="reveal sl-lead">The working tool is above. The brochure, the sovereign-versus-cloud numbers, the branch map, the security answers and the board case are here — opened when you want them, never a wall of text in front of the tool.</p>
+
+    <details class="honest reveal"><summary>What it does, and the benefit for each role</summary><div class="in">
+      <p><b>What it is.</b> One console over the AI-lawyer suite. A solicitor loads a disclosure bundle or a matter, the gated kernel calls each document — privileged, key, responsive, not relevant, or one for a person — and quotes the exact page and line, or refuses. The result and a re-runnable receipt export to the solicitor's own machine.</p>
+      <p><b>The partner.</b> First-pass review of a bundle in minutes, with every call quoted to the source, so the fee-earner checks and signs rather than reads cold.</p>
+      <p><b>The COLP and risk partner.</b> A receipt a court, a regulator or the other side can re-run without trusting the firm — the brief, the bundle and the engine are all hashed in, and a tampered entry breaks the chain.</p>
+      <p><b>The CFO.</b> The work runs on hardware the firm already owns; there is no per-seat cloud bill and no per-matter metering.</p>
+      <p><b>The CTO and CISO.</b> No upload, no off-origin call carrying client data, no model to leak into — the kernel runs in the browser and the page proves it.</p>
+      <p><b>The disclosure team.</b> The documents a person must still open — scans, undecodable pages, privilege in doubt — are listed, never passed over quietly.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>Sovereign, versus the cloud tools you pay for now</summary><div class="in">
+      <p>Cloud review tools charge per seat and per matter, and your client's files sit on someone else's machine. Here the kernel runs on the firm's own device: nothing is uploaded, so there is no per-seat subscription to pay and no cloud processing bill to meter against each matter.</p>
+      <p>Where a hosted service bills every gigabyte you send it, this sends nothing — the comparison is a one-off against hardware you already own, instead of a recurring charge that grows with every bundle.</p>
+      <p>Provable, not promised: a cloud vendor asks you to trust its logs; the defensibility receipt lets anyone holding the files re-run the review and get the byte-identical answer.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>The suite and its branches</summary><div class="in">
+      <p><b>Defensible</b> — disclosure-bundle review, running live in the console above: cite-or-refuse over your own PDFs and emails, with the re-runnable receipt.</p>
+      <p><b>Privilege</b> — the matter-reader, embedded live in the matter workflow: ask a question of your own matter and get the exact clause, or a refusal.</p>
+      <p><b>The trust rail</b> — witness and proof-of-play: the mutation gate that proves each kernel's code before it ships, so a green here is earned, not asserted.</p>
+      <p><b>On the way, shown as such:</b> a meaning reader for the weak key-document class, OCR for scanned pages, and Word and spreadsheet readers — each named here so nothing shipped is dressed up as more than it is.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>Security, compliance and data protection</summary><div class="in">
+      <p><b>Where the data is.</b> On the solicitor's machine. The files are read, reviewed and exported in the browser tab; the page makes zero off-origin calls that carry a client's file, and this is measured in headless Chrome before each release.</p>
+      <p><b>What the firm keeps.</b> The cited result and the defensibility receipt, saved to the firm's own storage. The firm owns the code (MIT licence) and can host the page itself.</p>
+      <p><b>What a court gets.</b> A receipt that names the bundle, the brief and the engine by hash, chains every decision, and re-runs to the byte — evidence of how the review was done that needs no trust in the firm or its supplier.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>The case for the board</summary><div class="in">
+      <p>The firm can put AI on real client files without putting those files on anyone else's machine — the one thing that has kept disclosure and privilege work off the cloud tools.</p>
+      <p>Every number this product states is a sealed receipt the board can re-derive, and the two open reds are on the page. The decision is not "do we trust the vendor's demo" but "do we run the gate ourselves" — and the firm can.</p>
+      <p>It owns the result: MIT-licensed code, self-hostable, no lock-in, no per-seat meter. The pilot is one matter, run start to finish on the firm's own machine, with the receipt handed to the client.</p>
+    </div></details>
+
+    <details class="honest reveal"><summary>The blueprint — how it is built, organ by organ</summary><div class="in">
+      <p><b>The console</b> wires two gated products into one surface. It reimplements neither; it imports them.</p>
+      <p><b>Defensible</b> (the disclosure kernel) is vendored into this repository byte-for-byte and runs in your tab: its PDF reader (docdec), its review seam (the estate's exact 16-part number system, where only doubt means abstain), and its receipt chain. Every vendored file is hash-pinned and checked identical to the live product.</p>
+      <p><b>Privilege</b> (the matter-reader) is embedded live from the same origin, on the-weave / vertex-7 in-browser runtime, with LIGHT / Konomi compression for its indexes.</p>
+      <p><b>The gate</b> is witness / claudedidy: every kernel's code is mutation-gated and sealed before it ships, and this page is held to the house standard and the page law.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
+      <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="contact">
+  <div class="wrap">
+    <p class="kline reveal">Start a conversation</p>
+    <h2 class="claim reveal">Talk to us about a pilot.</h2>
+    <p class="reveal sl-lead">This form takes only your name, your firm and your email, to start a conversation. Never send a client's file or matter detail here — the whole point of the product is that client files stay on your own machine.</p>
+    <form class="sl-form reveal" id="sl-contact" onsubmit="return false">
+      <div><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name"></div>
+      <div><label for="c-firm">Your firm</label><input id="c-firm" name="firm" type="text" autocomplete="organization"></div>
+      <div class="wide"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+      <div class="wide"><button class="btn primary" id="c-send" type="button">Prepare the email</button> <span class="sl-note" id="c-status">It opens your own email app with the message ready — nothing is sent from this page.</span></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Sovereign Law</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Quoted to the line, or refused.</div>
+  </div>
+</footer>
+<script type="module" src="./page/console.mjs"></script>
+<script type="module">
+// vendor/house/crystal.js, inlined byte for byte (imports read the scopes above; export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (imports read the scopes above; export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+// src/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CLAIMS = (() => {
+// claims.mjs — Sovereign Law's five claims (S1–S5), each a verdict worked out from the recorded run (data/run.json) and
+// nothing else. A claim with no run behind it is PENDING (pass: null). The bars are written here BEFORE the run and the
+// seal freezes this file. The run records what was MEASURED: the working console driven in headless Chrome (S1), the
+// page's numbers checked against their sources (S2), the open reds read off the page (S3), the contact fields (S4), and
+// the live page held to the page law (S5).
+//   CLAIMS                the five claims, each with its bar in words and the test that rules on a run
+//   verdicts(run)         → [{ id, name, bar, pass, result }]
+//   receipts(run)         → the page's receipts: [{ was, now, label }], or [] while nothing is measured
+// Pure and total: hostile input never throws, nothing is asserted that the run does not carry.
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const isObj = (x) => x != null && typeof x === 'object' && !Array.isArray(x);
+const int = (x) => Number.isInteger(x) && x >= 0;
+const arr = (x) => (Array.isArray(x) ? x : []);
+
+const CLAIMS = [
+  { id: 'S1', name: 'The working tool is real and sovereign',
+    bar: 'in headless Chrome the console loads, a bundle is reviewed to a cite-or-refuse result, and zero off-origin calls carry the visitor\u2019s file',
+    test: (run) => { const s = get(run, 's1'); const calls = get(s, 'offOriginDataCalls');
+      const pass = get(s, 'toolLoaded') === true && get(s, 'sampleReviewed') === true && get(s, 'citeOrRefuseSeen') === true && calls === 0;
+      return { pass, result: `console loaded ${get(s, 'toolLoaded') === true ? 'yes' : 'no'}, bundle reviewed ${get(s, 'sampleReviewed') === true ? 'yes' : 'no'}, cite-or-refuse seen ${get(s, 'citeOrRefuseSeen') === true ? 'yes' : 'no'}, off-origin calls carrying the file ${int(calls) ? calls : '?'}` }; } },
+
+  { id: 'S2', name: 'Every number on the page is sourced',
+    bar: 'each number or claim on the page traces to a product\u2019s gated result or a cited public fact; zero are invented',
+    test: (run) => { const s = get(run, 's2'); const n = get(s, 'numbers'), src = get(s, 'sourced'), inv = get(s, 'invented');
+      const pass = int(n) && int(src) && inv === 0 && src === n && n > 0;
+      return { pass, result: `${int(src) ? src : '?'} of ${int(n) ? n : '?'} numbers carry a source, ${int(inv) ? inv : 0} invented` }; } },
+
+  { id: 'S3', name: 'The open reds are shown, not hidden',
+    bar: 'the products\u2019 open reds (the privilege reader\u2019s P1 miss, Defensible\u2019s key-document class) appear on the page',
+    test: (run) => { const s = get(run, 's3'); const reds = arr(get(s, 'reds'));
+      const pass = get(s, 'shownOnPage') === true && reds.length >= 2;
+      return { pass, result: `${reds.length} open red${reds.length === 1 ? '' : 's'} on the page: ${reds.map((r) => get(r, 'id')).filter(Boolean).join(', ') || 'none recorded'}` }; } },
+
+  { id: 'S4', name: 'No client data is captured',
+    bar: 'the contact path collects only name, firm and email to start a conversation; no field takes client or matter data',
+    test: (run) => { const s = get(run, 's4'); const fields = arr(get(s, 'contactFields')).map(String), client = get(s, 'clientDataFields');
+      const only = fields.length > 0 && fields.every((f) => ['name', 'firm', 'email'].includes(f.toLowerCase()));
+      const pass = only && client === 0;
+      return { pass, result: `contact fields: ${fields.join(', ') || 'none'}; fields taking client data: ${int(client) ? client : '?'}` }; } },
+
+  { id: 'S5', name: 'The page passes the page law',
+    bar: 'the live page passes preflight --page: both credits verbatim, no pricing, no hedging, no demo framing, the working tool is the first screen',
+    test: (run) => { const s = get(run, 's5'); const credits = get(s, 'credits');
+      const pass = get(s, 'pageLaw') === 'pass' && credits === 2 && get(s, 'hedging') === 0 && get(s, 'pricing') === 0 && get(s, 'demo') === 0;
+      return { pass, result: `page law ${get(s, 'pageLaw') || 'not run'}; credits ${credits === 2 ? 'both verbatim' : credits}, hedging ${get(s, 'hedging')}, pricing ${get(s, 'pricing')}, demo ${get(s, 'demo')}` }; } },
+];
+
+const whole = (run) => isObj(run) && run.format === 'sovereign-law-run/1' && isObj(run.s1) && isObj(run.s5);
+
+function verdicts(run) {
+  return CLAIMS.map((c) => {
+    let r;
+    try { r = whole(run) ? c.test(run) : { pass: null, result: 'the run has not been made' }; }
+    catch { r = { pass: null, result: 'the run could not be read' }; }
+    return { id: c.id, name: c.name, bar: c.bar, pass: r.pass === true ? true : r.pass === false ? false : null, result: String(r.result ?? '') };
+  });
+}
+
+function receipts(run) {
+  if (!whole(run)) return [];
+  const s1 = get(run, 's1'), s2 = get(run, 's2'), k = get(run, 'kernel'), sm = get(run, 'sample');
+  const out = [];
+  const off = get(s1, 'offOriginDataCalls');
+  if (int(off)) out.push({ was: 'off-origin', now: String(off), label: 'calls carrying your file, measured in headless Chrome' });
+  const cites = get(sm, 'citations'), inv = get(sm, 'invented');
+  if (int(cites)) out.push({ was: 'quoted or refused', now: String(cites), label: `citations in the sample review, each read back from the page and line, ${int(inv) ? inv : 0} invented` });
+  const bi = get(k, 'byteIdentical'), kf = get(k, 'files');
+  if (int(bi) && int(kf)) out.push({ was: 'byte-for-byte', now: `${bi}/${kf}`, label: 'Defensible kernel files identical to the live product' });
+  const src = get(s2, 'sourced'), n = get(s2, 'numbers');
+  if (int(src) && int(n)) out.push({ was: 'sourced', now: `${src}/${n}`, label: 'numbers on the page that trace to a gated result or cited fact' });
+  return out;
+}
+return { CLAIMS, verdicts, receipts };
+})();
+
+// app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
+// Every number it writes is worked out here from data/run.json by src/claims.mjs. With no run, it says "sealing now".
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
+const SEALING = '<span class="tag gd">sealing now</span>';
+const S = { run: null, verdicts: [], crystal: null };
+
+function render() {
+  S.verdicts = CLAIMS.verdicts(S.run);
+  const rc = CLAIMS.receipts(S.run);
+  $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
+  $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
+  const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
+  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
+}
+function rejudge() {
+  const again = CLAIMS.verdicts(S.run);
+  $('rejudgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
+}
+const ready = (async () => {
+  const published = await getJSON('data/published.json');
+  S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
+  render();
+  $('rejudge').addEventListener('click', rejudge);
+  S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  HOUSE.reveal(document); HOUSE.light(document);
+})();
+window.__build = { ready, S, render, rejudge };
+</script>
+</body>
+</html>
