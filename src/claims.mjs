@@ -42,7 +42,7 @@ export const CLAIMS = [
     bar: 'the live page passes preflight --page: both credits verbatim, no pricing, no hedging, no demo framing, the working tool is the first screen',
     test: (run) => { const s = get(run, 's5'); const credits = get(s, 'credits');
       const pass = get(s, 'pageLaw') === 'pass' && credits === 2 && get(s, 'hedging') === 0 && get(s, 'pricing') === 0 && get(s, 'demo') === 0;
-      return { pass, result: `page law ${get(s, 'pageLaw') || 'not run'}; credits ${credits === 2 ? 'both verbatim' : credits}, hedging ${get(s, 'hedging')}, pricing ${get(s, 'pricing')}, demo ${get(s, 'demo')}` }; } },
+      return { pass, result: `page law ${get(s, 'pageLaw') || 'not run'}; credits ${credits === 2 ? 'both verbatim' : credits}, hedging ${get(s, 'hedging')}, pricing ${get(s, 'pricing')}, framing ${get(s, 'demo')}` }; } },
 ];
 
 const whole = (run) => isObj(run) && run.format === 'sovereign-law-run/1' && isObj(run.s1) && isObj(run.s5);

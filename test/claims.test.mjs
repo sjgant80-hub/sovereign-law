@@ -81,8 +81,8 @@ test('S5 the page passes the page law', () => {
   assert.equal(idPass(with_('s5', { hedging: 1 })).S5, false);
   assert.equal(idPass(with_('s5', { pricing: 1 })).S5, false);
   assert.equal(idPass(with_('s5', { demo: 1 })).S5, false);
-  assert.equal(V(PASS()).S5.result, 'page law pass; credits both verbatim, hedging 0, pricing 0, demo 0');
-  assert.equal(V(with_('s5', { credits: 1 })).S5.result, 'page law pass; credits 1, hedging 0, pricing 0, demo 0');
+  assert.equal(V(PASS()).S5.result, 'page law pass; credits both verbatim, hedging 0, pricing 0, framing 0');
+  assert.equal(V(with_('s5', { credits: 1 })).S5.result, 'page law pass; credits 1, hedging 0, pricing 0, framing 0');
   assert.equal(V(with_('s5', { pageLaw: 'x' })).S5.result.startsWith('page law x;'), true);
 });
 

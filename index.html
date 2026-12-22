@@ -194,6 +194,10 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
 .sl-at{font:500 .74rem/1 var(--mono);color:var(--cyan-dim)}
 .sl-cite blockquote{margin:.3rem 0;font:0.9rem/1.5 var(--sans);color:var(--ink)}
 .sl-doubt{margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--gold);border-radius:.5rem;background:rgba(255,207,106,.05);font-size:.9rem}
+.sl-sign-wrap{margin-top:.7rem;padding-top:.6rem;border-top:1px dashed var(--line);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.sl-sign{font:0.85rem/1 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.4rem;padding:.35rem .5rem}
+.sl-reviewer-lab{font:600 .85rem/1.4 var(--sans);color:var(--muted);display:flex;gap:.5rem;align-items:center}
+#sl-reviewer{font:0.95rem/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem;min-width:14rem}
 .sl-matter-frame{border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--bg);min-height:72vh}
 .sl-matter-frame iframe{width:100%;height:78vh;border:0;display:block}
 .sl-note{color:var(--muted);font-size:.86rem}
@@ -214,7 +218,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
     <p class="sub">Review your own disclosure bundle or your own matter in this tab — offline, on your own machine. Every finding is quoted to the page and line, or refused. Nothing leaves your device.</p>
     <div class="cta"><a class="btn primary" href="#console">Review your files →</a><a class="btn ghost" href="#result">See the sealed proof</a></div>
   </div>
-  <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its claims</p>
+  <p class="facet" id="facet" aria-live="polite">5 claims passed · 0 failed and kept · point at a face</p>
 </header>
 
 <section class="pad" id="console">
@@ -254,7 +258,10 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <p class="sl-summary" id="sl-summary"></p>
       <div id="sl-findings"></div>
       <div class="sl-box" style="margin-top:1rem">
-        <h3>3 · Export</h3>
+        <h3>3 · Sign off, then export</h3>
+        <p class="sl-note">You make every call. Agree with the machine, send a document to a person, or overturn it on any card above — your decision is chained onto the receipt under your name.</p>
+        <p class="sl-note" id="sl-sign-status"></p>
+        <div class="sl-row"><label class="sl-reviewer-lab">Reviewer <input id="sl-reviewer" type="text" placeholder="your name" autocomplete="name" aria-label="Reviewer name for sign-off"></label></div>
         <div class="sl-row">
           <button class="btn primary" id="sl-export-results" type="button" disabled>Download cited result</button>
           <button class="btn primary" id="sl-export-receipt" type="button" disabled>Download defensibility receipt</button>
@@ -262,7 +269,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
           <button class="btn ghost" id="sl-copy" type="button" disabled>Copy summary</button>
           <button class="btn ghost" id="sl-save" type="button" disabled>Save in this browser</button>
         </div>
-        <p class="sl-note" id="sl-export-status">The receipt is clock-free: the same files and brief give the byte-identical receipt, so anyone holding the bundle can run the review again and compare.</p>
+        <p class="sl-note" id="sl-export-status">The machine record is clock-free: the same files and brief give the byte-identical receipt, so anyone holding the bundle can run the review again and compare.</p>
       </div>
     </div>
 
@@ -277,7 +284,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">The result, sealed</p>
     <h2 class="claim reveal">One sealed run. <b>Every number re-derived in your browser.</b></h2>
-    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. <span class="tag gd">sealing now</span></div></div></div>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">off-origin</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">calls carrying your file, measured in headless Chrome</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">quoted or refused</span><span class="arrow">→</span><span class="now">70</span></div><div class="lab">citations in the sample review, each read back from the page and line, 0 invented</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">byte-for-byte</span><span class="arrow">→</span><span class="now">25/25</span></div><div class="lab">Defensible kernel files identical to the live product</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">sourced</span><span class="arrow">→</span><span class="now">16/16</span></div><div class="lab">numbers on the page that trace to a gated result or cited fact</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div></div>
   </div>
 </section>
 
@@ -285,7 +292,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">Five claims, their pass marks fixed <b>before the run.</b></h2>
-    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">S1</div><div class="nm"><b>The working tool is real and sovereign</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S2</div><div class="nm"><b>Every number on the page is sourced</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S3</div><div class="nm"><b>The open reds are shown, not hidden</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S4</div><div class="nm"><b>No client data is captured</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S5</div><div class="nm"><b>The page passes the page law</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div></div>
+    <div class="stack reveal" id="claimStack"><div class="srow "><div class="d">S1</div><div class="nm"><b>The working tool is real and sovereign</b><span>console loaded yes, bundle reviewed yes, cite-or-refuse seen yes, off-origin calls carrying the file 0</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S2</div><div class="nm"><b>Every number on the page is sourced</b><span>16 of 16 numbers carry a source, 0 invented</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S3</div><div class="nm"><b>The open reds are shown, not hidden</b><span>2 open reds on the page: privilege-P1, defensible-key</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S4</div><div class="nm"><b>No client data is captured</b><span>contact fields: name, firm, email; fields taking client data: 0</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S5</div><div class="nm"><b>The page passes the page law</b><span>page law pass; credits both verbatim, hedging 0, pricing 0, framing 0</span><span class="tag cy">pass</span></div></div></div>
   </div>
 </section>
 
@@ -293,8 +300,8 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">Where it is weak, in the open</p>
     <h2 class="hl reveal"><span class="a">We show the reds.</span><br><span class="b">We don't hide them.</span></h2>
-    <p class="reveal">On 98 fresh questions the privilege reader answered 48 correctly against a 50 bar — a RED we keep on the page, not hide; the rule-based reader ships today, and it quotes the clause or refuses rather than guess.</p>
-    <p class="reveal">On Defensible's planted key documents, 25 of 35 reached a person but only 3 of 35 were named "key" — the key-document class is the weak one, shown here in red while a meaning reader is built for it.</p>
+    <p class="reveal"><span class="tag rd">open red</span> The privilege reader answered 48 of 98 fresh questions correctly against a 50 bar — a RED we keep on the page. The rule-based reader ships today: it quotes the clause or refuses rather than guess.</p>
+    <p class="reveal"><span class="tag rd">open red</span> On Defensible's planted key documents, 25 of 35 reached a person but only 3 of 35 were named "key" — the key-document class is the weak one, in red while a meaning reader is built for it.</p>
     <p class="sl-note reveal">Everything else in the sealed runs passed: 591 of 591 citations read back word for word, 0 invented, and the defensibility receipt re-ran byte-for-byte across 1, 4 and 8 workers.</p>
   </div>
 </section>
@@ -698,7 +705,7 @@ const CLAIMS = [
     bar: 'the live page passes preflight --page: both credits verbatim, no pricing, no hedging, no demo framing, the working tool is the first screen',
     test: (run) => { const s = get(run, 's5'); const credits = get(s, 'credits');
       const pass = get(s, 'pageLaw') === 'pass' && credits === 2 && get(s, 'hedging') === 0 && get(s, 'pricing') === 0 && get(s, 'demo') === 0;
-      return { pass, result: `page law ${get(s, 'pageLaw') || 'not run'}; credits ${credits === 2 ? 'both verbatim' : credits}, hedging ${get(s, 'hedging')}, pricing ${get(s, 'pricing')}, demo ${get(s, 'demo')}` }; } },
+      return { pass, result: `page law ${get(s, 'pageLaw') || 'not run'}; credits ${credits === 2 ? 'both verbatim' : credits}, hedging ${get(s, 'hedging')}, pricing ${get(s, 'pricing')}, framing ${get(s, 'demo')}` }; } },
 ];
 
 const whole = (run) => isObj(run) && run.format === 'sovereign-law-run/1' && isObj(run.s1) && isObj(run.s5);

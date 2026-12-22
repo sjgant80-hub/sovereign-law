@@ -1,0 +1,103 @@
+{
+ "url": "https://sjgant80-hub.github.io/sovereign-law/index.html",
+ "origin": "https://sjgant80-hub.github.io",
+ "at": "2026-12-22",
+ "findings": 54,
+ "summary": "54 documents reviewed · 4 privileged · 1 key document · 12 responsive · 7 for a person · 30 not relevant · 0 files and 1 page a person must open — every call quoted to the page and line below, or refused.",
+ "byCall": {
+  "Privileged": 4,
+  "Key document": 1,
+  "Responsive": 12,
+  "For a person": 7,
+  "Not relevant": 30
+ },
+ "resultExport": {
+  "format": "sovereign-law-result/1",
+  "matter": "Westbrook Marine Engineering Ltd v Corvane Offshore plc",
+  "findings": 54,
+  "hasBundleHash": true
+ },
+ "receiptExport": {
+  "format": "defensible-receipt/1",
+  "entries": 55,
+  "head": true,
+  "bundleHash": true
+ },
+ "exportStatus": "Receipt re-runs clean on this device: the hash chain is whole and all 70 citations read back word for word from your bundle.",
+ "downloads": [
+  "defensible-result.json"
+ ],
+ "bundleRequests": 57,
+ "offOrigin": [],
+ "bodyCalls": [],
+ "matterIframeSrc": "https://sjgant80-hub.github.io/privilege/",
+ "offOriginAll": [],
+ "problems": [],
+ "steps": [
+  {
+   "name": "the page loads with no script error",
+   "ok": true
+  },
+  {
+   "name": "the working console is the first interactive section (#console before #about)",
+   "ok": true
+  },
+  {
+   "name": "the bundle workflow is shown by default",
+   "ok": true
+  },
+  {
+   "name": "load the sample disclosure bundle",
+   "ok": true
+  },
+  {
+   "name": "the brief filled itself from the sample",
+   "ok": true
+  },
+  {
+   "name": "findings are shown (one card per document)",
+   "ok": true
+  },
+  {
+   "name": "a finding quotes the exact page and line (cite-or-refuse: the cite)",
+   "ok": true
+  },
+  {
+   "name": "a document is sent to a person (the ambiguous case is deferred)",
+   "ok": true
+  },
+  {
+   "name": "a not-relevant document is refused, not invented",
+   "ok": true
+  },
+  {
+   "name": "export the cited result (a real defensible-result file)",
+   "ok": true
+  },
+  {
+   "name": "export the re-runnable defensibility receipt (a real receipt file)",
+   "ok": true
+  },
+  {
+   "name": "re-run the receipt in the tab: the chain is whole and every citation reads back",
+   "ok": true
+  },
+  {
+   "name": "S1 · zero off-origin calls during load, review and export",
+   "ok": true
+  },
+  {
+   "name": "S1 · zero requests carried a body (nothing was uploaded)",
+   "ok": true
+  },
+  {
+   "name": "open the matter workflow (the embedded privilege reader)",
+   "ok": true
+  },
+  {
+   "name": "the privilege reader is embedded (an iframe is present)",
+   "ok": true
+  }
+ ],
+ "pass": true
+}

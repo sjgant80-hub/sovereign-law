@@ -7,7 +7,7 @@
 // it is imported, not reimplemented. This module is loaded as its own ES module and is never part of the baked page script.
 import { readDoc, buildBundle } from '../kernels/defensible/src/read.mjs';
 import { reviewBundle } from '../kernels/defensible/src/review.mjs';
-import { makeReceipt, verifyReceipt, verifyAgainst } from '../kernels/defensible/src/receipt.mjs';
+import { makeReceipt, verifyReceipt, verifyAgainst, sign } from '../kernels/defensible/src/receipt.mjs';
 import { normalize } from '../kernels/defensible/src/protocol.mjs';
 import { sha256, hex } from '../kernels/defensible/vendor/light/sha256.mjs';
 
@@ -21,7 +21,7 @@ const CALL = {
 };
 const PAGES_NOTE = 'quoted to the page and line below, or refused';
 
-const S = { docs: [], bundle: null, result: null, receipt: null, engine: null, matterLoaded: false };
+const S = { docs: [], bundle: null, result: null, receipt: null, engine: null, matterLoaded: false, signoffs: {} };
 
 // ---- engine identity: the hash of the vendored kernel, so a receipt names the exact code that ran ----
 async function engineId() {
@@ -76,8 +76,8 @@ function runReview() {
   if (!b.ok) { if ($('sl-summary')) $('sl-summary').innerHTML = `<span class="fail">The brief must be ready before a review: ${esc(b.why)}</span>`; return; }
   const r = reviewBundle(S.bundle, b.protocol);
   if (!r.ok) { if ($('sl-summary')) $('sl-summary').innerHTML = `<span class="fail">${esc(r.why)}</span>`; return; }
-  S.result = r; S.receipt = null;
-  renderFindings(r); setExportState();
+  S.result = r; S.receipt = null; S.signoffs = {};
+  renderFindings(r); setExportState(); signStatus();
 }
 function citeHTML(c) {
   return `<div class="sl-cite"><span class="sl-at">${esc(c.doc)} · p${c.page} · line ${c.from}${c.to !== c.from ? '–' + c.to : ''}</span><blockquote>${esc(c.text)}</blockquote><span class="hint">stands on: ${esc(c.rule)}${c.term ? ' — “' + esc(c.term) + '”' : ''}</span></div>`;
@@ -87,7 +87,8 @@ function findingHTML(f) {
   const basis = (f.basis || []).map(citeHTML).join('');
   const doubt = (f.doubt || []).map((d) => `<div class="sl-doubt"><b>For a person:</b> ${esc(d.reason)}${(d.cites || []).map(citeHTML).join('')}</div>`).join('');
   const refused = f.call === 'not-relevant' ? `<p class="hint">A whole read of this document found nothing of the brief — it is not quoted because there is nothing to quote.</p>` : '';
-  return `<div class="sl-find ${call.cls}"><div class="sl-find-head"><span class="tag ${call.cls}">${esc(call.lab)}</span><b>${esc((f.name || f.doc).split('/').pop())}</b><span class="hint">${f.pages || 0} page${f.pages === 1 ? '' : 's'}${f.issues && f.issues.length ? ' · issues ' + esc(f.issues.join(', ')) : ''}</span></div>${basis}${doubt}${refused}</div>`;
+  const signoff = `<div class="sl-sign-wrap"><span class="hint">Your decision:</span> <select class="sl-sign" data-doc="${esc(f.doc)}" aria-label="Your decision on ${esc(f.doc)}"><option value="">— rely on the machine's call</option><option value="agree">Agree with it</option><option value="defer">Send to a person</option><option value="overturn:privileged">Overturn → privileged</option><option value="overturn:key">Overturn → key document</option><option value="overturn:responsive">Overturn → responsive</option><option value="overturn:not-relevant">Overturn → not relevant</option></select></div>`;
+  return `<div class="sl-find ${call.cls}"><div class="sl-find-head"><span class="tag ${call.cls}">${esc(call.lab)}</span><b>${esc((f.name || f.doc).split('/').pop())}</b><span class="hint">${f.pages || 0} page${f.pages === 1 ? '' : 's'}${f.issues && f.issues.length ? ' · issues ' + esc(f.issues.join(', ')) : ''}</span></div>${basis}${doubt}${refused}${signoff}</div>`;
 }
 function renderFindings(r) {
   const by = r.summary.by || {};
@@ -98,6 +99,33 @@ function renderFindings(r) {
     ` — every call ${PAGES_NOTE}.`;
   const show = r.findings.slice().sort((a, bb) => order.indexOf(a.call) - order.indexOf(bb.call));
   if ($('sl-findings')) $('sl-findings').innerHTML = show.map(findingHTML).join('');
+}
+
+// ---- the reviewer's sign-off: a human agrees, overturns or defers each call, recorded on the receipt's chain ----
+function onSign(e) {
+  const sel = e.target.closest ? e.target.closest('.sl-sign') : null; if (!sel) return;
+  const doc = sel.getAttribute('data-doc'), v = sel.value;
+  if (!v) delete S.signoffs[doc];
+  else { const [action, call] = v.split(':'); S.signoffs[doc] = { action, call: call || null }; }
+  signStatus();
+}
+function signoffList() { return Object.entries(S.signoffs).filter(([, v]) => v && v.action); }
+function signStatus() {
+  const el = $('sl-sign-status'); if (!el) return;
+  const n = signoffList().length, total = S.result ? S.result.findings.length : 0;
+  const reviewer = $('sl-reviewer') && $('sl-reviewer').value.trim();
+  el.innerHTML = n === 0 ? `<span class="hint">Optional: record your own decision on any document above; it is chained onto the receipt.</span>`
+    : reviewer ? `<span class="pass">${n} of ${total} documents have your decision — they will be signed by ${esc(reviewer)} on the receipt.</span>`
+    : `<span class="fail">${n} decision${n === 1 ? '' : 's'} recorded — add your name below to sign them onto the receipt.</span>`;
+}
+// applySignoffs(r) → { receipt, n }: each recorded decision chained on as a reviewer sign-off (needs a reviewer name)
+function applySignoffs(r) {
+  const reviewer = $('sl-reviewer') ? $('sl-reviewer').value.trim() : '';
+  const list = signoffList();
+  if (!list.length || !reviewer) return { receipt: r, n: 0 };
+  let cur = r, n = 0;
+  for (const [doc, v] of list) { const res = sign(cur, { doc, action: v.action, call: v.call, reviewer, at: new Date().toISOString().slice(0, 10) }); if (res.ok) { cur = res.receipt; n++; } }
+  return { receipt: cur, n };
 }
 
 // ---- export: the cited result and the re-runnable receipt; nothing leaves the device unless the solicitor saves it ----
@@ -122,8 +150,10 @@ async function exportResults() {
   download('defensible-result.json', JSON.stringify(out, null, 1)) ? exportStatus('Saved defensible-result.json to your device.') : exportStatus('Your browser blocked the download.', true);
 }
 async function exportReceipt() {
-  const r = await buildReceipt(); if (!r) return;
-  download('defensibility-receipt.json', JSON.stringify(r, null, 1)) ? exportStatus('Saved the re-runnable defensibility receipt to your device.') : exportStatus('Your browser blocked the download.', true);
+  const base = await buildReceipt(); if (!base) return;
+  const { receipt, n } = applySignoffs(base);
+  const msg = `Saved the re-runnable defensibility receipt${n ? ` with ${n} reviewer sign-off${n === 1 ? '' : 's'}` : ''} to your device.`;
+  download('defensibility-receipt.json', JSON.stringify(receipt, null, 1)) ? exportStatus(msg) : exportStatus('Your browser blocked the download.', true);
 }
 async function copySummary() {
   if (!S.result) return; const s = S.result.summary;
@@ -131,9 +161,10 @@ async function copySummary() {
   try { await navigator.clipboard.writeText(text); exportStatus('Summary copied to the clipboard.'); } catch { exportStatus('Copy is blocked here — use the downloads instead.', true); }
 }
 async function verifyHere() {
-  const r = await buildReceipt(); if (!r) return;
+  const base = await buildReceipt(); if (!base) return;
+  const { receipt: r, n } = applySignoffs(base);
   const whole = verifyReceipt(r), against = verifyAgainst(r, S.bundle);
-  exportStatus(whole.ok && against.ok ? `Receipt re-runs clean on this device: the hash chain is whole and all ${against.checked} citations read back word for word from your bundle.` : `Receipt check failed: ${esc((whole.ok ? against.bad[0] && against.bad[0].why : whole.why) || 'unknown')}`, !(whole.ok && against.ok));
+  exportStatus(whole.ok && against.ok ? `Receipt re-runs clean on this device: the hash chain is whole${n ? ` (with ${n} reviewer sign-off${n === 1 ? '' : 's'})` : ''} and all ${against.checked} citations read back word for word from your bundle.` : `Receipt check failed: ${esc((whole.ok ? against.bad[0] && against.bad[0].why : whole.why) || 'unknown')}`, !(whole.ok && against.ok));
 }
 function saveLocal() {
   if (!S.result) return;
@@ -202,6 +233,8 @@ function init() {
   if ($('sl-tab-bundle')) $('sl-tab-bundle').addEventListener('click', () => showTab('bundle'));
   if ($('sl-tab-matter')) $('sl-tab-matter').addEventListener('click', () => showTab('matter'));
   if ($('c-send')) $('c-send').addEventListener('click', prepareEmail);
+  if ($('sl-findings')) $('sl-findings').addEventListener('change', onSign);
+  if ($('sl-reviewer')) $('sl-reviewer').addEventListener('input', signStatus);
   renderFileList(); setExportState(); showBrief();
   window.__console = { S, runReview, loadSample, showTab, readBrief };
 }
