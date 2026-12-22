@@ -203,6 +203,28 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
 .sl-layer{border:1px solid var(--line);border-radius:.8rem;background:linear-gradient(180deg,var(--panel),var(--bg2));padding:1.1rem}
 .sl-layer b{display:block;margin:.55rem 0 .3rem;font:600 1.1rem/1.2 var(--sans);color:var(--ink)}
 .sl-layer p{color:var(--muted);font-size:.92rem;margin:0}
+.chip{display:inline-block;font:500 .74rem/1.2 var(--mono);color:var(--cyan);border:1px solid rgba(73,232,200,.45);border-radius:999px;padding:.22rem .6rem;margin:.15rem .2rem .15rem 0;text-decoration:none;white-space:nowrap;background:rgba(73,232,200,.06)}
+.chip:hover{border-color:var(--cyan)}
+.chip.law{color:var(--gold);border-color:rgba(255,207,106,.5);background:rgba(255,207,106,.06)}
+.lawline{font:600 1.02rem/1.5 var(--mono);color:var(--cyan);margin:.2rem 0 .8rem}
+.mx-group{border:1px solid var(--line);border-radius:.8rem;background:var(--bg2);margin:.7rem 0;overflow:hidden}
+.mx-group summary{cursor:pointer;padding:1rem 1.1rem;display:flex;gap:1rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font:600 1.05rem/1.3 var(--sans);color:var(--ink)}
+.mx-group[open] summary{border-bottom:1px solid var(--line)}
+.mx-count{font:500 .78rem/1 var(--mono);color:var(--cyan)}
+table.mx{width:100%;border-collapse:collapse;font-size:.9rem}
+table.mx th{text-align:left;font:600 .7rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.7rem 1.1rem}
+table.mx td{vertical-align:top;padding:.9rem 1.1rem;border-top:1px solid var(--line);width:33.3%}
+table.mx td p{margin:0 0 .45rem;color:var(--ink)}
+table.mx q{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;margin:.3rem 0}
+.mx-cite,.mx-src{font:500 .74rem/1.4 var(--mono);color:var(--cyan-dim)}
+.mx-scope{display:block;font:500 .74rem/1.4 var(--mono);color:var(--gold);margin-top:.3rem}
+.mx-ok{color:var(--cyan);font-weight:600}
+.mx-wait{color:var(--gold)}
+@media(max-width:760px){table.mx thead{display:none}table.mx tr{display:block;border-top:1px solid var(--line);padding:.5rem 0}table.mx td{display:block;width:auto;border-top:0;padding:.45rem 1.1rem}table.mx td::before{content:attr(data-h);display:block;font:600 .66rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}}
+.mx-exposure{list-style:none;padding:0;margin:.4rem 0 0}
+.mx-exposure li{border-left:3px solid var(--red);padding:.1rem 0 .1rem .9rem;margin:1rem 0}
+.mx-exposure p{margin:0 0 .3rem;color:var(--ink);font-weight:600}
+.mx-exposure q{display:block;color:var(--muted);font-size:.86rem;line-height:1.45;margin:.25rem 0}
 .sl-layer.fire{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,207,106,.35)}
 .sl-matter-frame{border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--bg);min-height:72vh}
 .sl-matter-frame iframe{width:100%;height:78vh;border:0;display:block}
@@ -224,7 +246,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
     <p class="sub">Review your own disclosure bundle or your own matter in this tab — offline, on your own machine. Every finding is quoted to the page and line, or refused. Nothing leaves your device.</p>
     <div class="cta"><a class="btn primary" href="#console">Review your files →</a><a class="btn ghost" href="#result">See the sealed proof</a></div>
   </div>
-  <p class="facet" id="facet" aria-live="polite">5 claims passed · 0 failed and kept · point at a face</p>
+  <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its claims</p>
 </header>
 
 <section class="pad" id="console">
@@ -290,7 +312,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">The result, sealed</p>
     <h2 class="claim reveal">One sealed run. <b>Every number re-derived in your browser.</b></h2>
-    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">off-origin</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">calls carrying your file, measured in headless Chrome</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">quoted or refused</span><span class="arrow">→</span><span class="now">70</span></div><div class="lab">citations in the sample review, each read back from the page and line, 0 invented</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">byte-for-byte</span><span class="arrow">→</span><span class="now">25/25</span></div><div class="lab">Defensible kernel files identical to the live product</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">sourced</span><span class="arrow">→</span><span class="now">16/16</span></div><div class="lab">numbers on the page that trace to a gated result or cited fact</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div></div>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. <span class="tag gd">sealing now</span></div></div></div>
   </div>
 </section>
 
@@ -298,7 +320,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">Five claims, their pass marks fixed <b>before the run.</b></h2>
-    <div class="stack reveal" id="claimStack"><div class="srow "><div class="d">S1</div><div class="nm"><b>The working tool is real and sovereign</b><span>console loaded yes, bundle reviewed yes, cite-or-refuse seen yes, off-origin calls carrying the file 0</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S2</div><div class="nm"><b>Every number on the page is sourced</b><span>16 of 16 numbers carry a source, 0 invented</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S3</div><div class="nm"><b>The open reds are shown, not hidden</b><span>2 open reds on the page: privilege-P1, defensible-key</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S4</div><div class="nm"><b>No client data is captured</b><span>contact fields: name, firm, email; fields taking client data: 0</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">S5</div><div class="nm"><b>The page passes the page law</b><span>page law pass; credits both verbatim, hedging 0, pricing 0, framing 0</span><span class="tag cy">pass</span></div></div></div>
+    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">S1</div><div class="nm"><b>The working tool is real and sovereign</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S2</div><div class="nm"><b>Every number on the page is sourced</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S3</div><div class="nm"><b>The open reds are shown, not hidden</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S4</div><div class="nm"><b>No client data is captured</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S5</div><div class="nm"><b>The page passes the page law</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">S6</div><div class="nm"><b>Every compliance row is proven on the record</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div></div>
   </div>
 </section>
 
@@ -339,43 +361,63 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   </div>
 </section>
 
-<section class="pad alt" id="about">
+<section class="pad alt" id="law">
   <div class="wrap">
-    <p class="kline reveal">The case, for the people who have to buy it</p>
-    <h2 class="claim reveal">Everything a buyer needs is <b>one click away.</b></h2>
-    <p class="reveal sl-lead">The working tool is above. The brochure, the sovereign-versus-cloud numbers, the branch map, the security answers and the board case are here — opened when you want them, never a wall of text in front of the tool.</p>
+    <p class="kline reveal">The law it answers</p>
+    <h2 class="claim reveal">Every obligation. The feature that answers it. <b>The proof you can check.</b></h2>
+    <p class="lawline reveal" id="lawline">16 obligations · 4 regimes · 16 proven on the record · 0 unbacked</p>
+    <p class="sl-lead reveal">GDPR, the EU AI Act, the Connecticut and Florida court rules, the SRA and privilege. Each row quotes its primary source, and a row whose citation fails that check is withheld from this page.</p>
+    <div id="matrix"><details class="mx-group"><summary><b>GDPR — Regulation (EU) 2016/679</b><span class="mx-count">5 of 5 proven on the record</span></summary><table class="mx"><thead><tr><th>Obligation</th><th>How the console answers it</th><th>Proof you can check</th></tr></thead><tbody><tr><td data-h="Obligation"><p>Hold no more personal data than the purpose needs.</p><q>adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed</q> <a class="mx-cite" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">GDPR Art 5(1)(c) — data minimisation ↗</a></td><td data-h="How the console answers it"><p>The console takes nothing. No account, no upload, no telemetry: your files are read in the tab&#39;s memory and never sent.</p></td><td data-h="Proof you can check"><span class="mx-ok">0 request bodies left the page on the live walk</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>Process personal data securely, shut to anyone unauthorised.</p><q>processed in a manner that ensures appropriate security of the personal data, including protection against unauthorised or unlawful processing</q> <a class="mx-cite" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">GDPR Art 5(1)(f) — integrity and confidentiality ↗</a></td><td data-h="How the console answers it"><p>There is no transit and no vendor copy to secure. The bundle is reviewed on the firm&#39;s own device, behind the firm&#39;s own controls.</p></td><td data-h="Proof you can check"><span class="mx-ok">0 off-origin calls on the live walk</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>Hand personal data only to processors that give sufficient guarantees.</p><q>the controller shall use only processors providing sufficient guarantees to implement appropriate technical and organisational measures</q> <a class="mx-cite" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">GDPR Art 28(1) — processor ↗</a></td><td data-h="How the console answers it"><p>No one processes your files for you. The kernel runs on your device and no document ever reaches us, so the review engages no processor.</p></td><td data-h="Proof you can check"><span class="mx-ok">0 off-origin calls, 0 request bodies: no third party received a file</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>Put technical measures in place that match the risk.</p><q>implement appropriate technical and organisational measures to ensure a level of security appropriate to the risk</q> <a class="mx-cite" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">GDPR Art 32(1) — security of processing ↗</a></td><td data-h="How the console answers it"><p>Two measures, built in: processing that never leaves the device, and a hash-chained receipt in which a changed entry breaks every hash after it.</p></td><td data-h="Proof you can check"><span class="mx-ok">the receipt&#39;s hash chain was re-verified in the tab on the live walk</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>Send personal data outside the EU only under Chapter V&#39;s conditions.</p><q>Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if</q> <a class="mx-cite" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">GDPR Art 44 — transfers (Chapter V) ↗</a></td><td data-h="How the console answers it"><p>No transfer happens. The data stays on the device it is already on, so the review never reaches Chapter V.</p></td><td data-h="Proof you can check"><span class="mx-ok">0 off-origin calls: nothing left the device</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr></tbody></table></details><details class="mx-group"><summary><b>EU AI Act — Regulation (EU) 2024/1689</b><span class="mx-count">4 of 4 proven on the record</span></summary><table class="mx"><thead><tr><th>Obligation</th><th>How the console answers it</th><th>Proof you can check</th></tr></thead><tbody><tr><td data-h="Obligation"><p>Know which side of the high-risk line you stand on. In justice, the Act&#39;s list covers AI used by, or on behalf of, a judicial authority.</p><q>AI systems intended to be used by a judicial authority or on their behalf to assist a judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts</q> <a class="mx-cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">AI Act Annex III, point 8(a) ↗</a></td><td data-h="How the console answers it"><p>No certificate is claimed. The quoted line is the test, and you place your own deployment against it. On either side of it, the console already carries the controls the Act asks of high-risk systems: the rows below.</p></td><td data-h="Proof you can check"><span class="mx-ok">the Regulation&#39;s own words, read back from EUR-Lex</span></td></tr><tr><td data-h="Obligation"><p>A high-risk system must record its own events.</p><q>High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system.</q> <a class="mx-cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">AI Act Art 12(1) — record-keeping ↗</a></td><td data-h="How the console answers it"><p>The receipt is that record, and the kernel writes it, not a person: every decision an entry, in order, hash-chained, with the bundle, the brief and the engine named by hash.</p></td><td data-h="Proof you can check"><span class="mx-ok">55 chained entries in the live receipt, and it re-ran clean</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>A high-risk system must be built so that people can oversee it while it runs.</p><q>can be effectively overseen by natural persons during the period in which they are in use</q> <a class="mx-cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">AI Act Art 14(1) — human oversight ↗</a></td><td data-h="How the console answers it"><p>Every call is laid out with the exact lines it stands on. Where the evidence is only doubt, the kernel refuses to make the call and the document goes to a person.</p></td><td data-h="Proof you can check"><span class="mx-ok">live trace: “it is marked privileged, but no lawyer is named in its address lines” — For a person</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>The person overseeing it must be able to disregard, override or reverse its output.</p><q>to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system</q> <a class="mx-cite" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">AI Act Art 14(4)(d) ↗</a></td><td data-h="How the console answers it"><p>Agree, send to a person, or overturn, on every document. The decision is chained onto the receipt under your name.</p></td><td data-h="Proof you can check"><span class="mx-ok">a reviewer&#39;s overturn was signed onto the live receipt, which still re-ran clean</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr></tbody></table></details><details class="mx-group"><summary><b>Court rules on AI-produced citations and evidence — Connecticut and Florida</b><span class="mx-count">2 of 2 proven on the record</span></summary><table class="mx"><thead><tr><th>Obligation</th><th>How the console answers it</th><th>Proof you can check</th></tr></thead><tbody><tr><td data-h="Obligation"><p>Connecticut Superior Court, in force 23 June 2026: whoever uses generative AI in a filed document must independently verify every citation, authority and piece of evidence it produced. The sanction can be nonsuit or default judgment.</p><q>shall independently verify all citations, legal authorities or evidence produced by generative AI</q> <q>may result in court-imposed sanctions, including, without limitation, the entry of a nonsuit or default judgment</q> <q>become effective upon publication in this Connecticut Law Journal on June 23, 2026</q> <a class="mx-cite" href="https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf" target="_blank" rel="noopener">Conn. Practice Book § 4-9(b), Connecticut Law Journal, June 23, 2026 ↗</a> <a class="mx-cite" href="https://web.archive.org/web/20261022120742/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf" target="_blank" rel="noopener">archived copy ↗</a></td><td data-h="How the console answers it"><p>The bundle kernel generates nothing. It quotes lines that exist in your documents, or it refuses. Every citation it shows is read back word for word, and the receipt lets you, or the court, run that check again.</p><span class="mx-scope">Scope: evidence and document citations; legal authorities are checked outside this console</span></td><td data-h="Proof you can check"><span class="mx-ok">70 of 70 citations read back word for word on the live walk</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>Florida&#39;s courts, in force 15 June 2026: whoever signs a filing represents that its authorities exist and are accurately cited. Sanctions follow any filing that breaks that representation.</p><q>the legal authorities identified exist and are accurately cited</q> <q>impose sanctions for any filing inconsistent with this representation</q> <q>The amendments shall become effective June 15, 2026</q> <a class="mx-cite" href="https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf" target="_blank" rel="noopener">Fla. R. Gen. Prac. &amp; Jud. Admin. 2.515(d)(2); In re Amendments, No. SC2026-0673 (Fla. May 28, 2026) ↗</a></td><td data-h="How the console answers it"><p>The same two tests, enforced by code on every citation the console makes: the cited lines must exist in your bundle and must read back exactly, or the call is refused. It quotes your documents and outputs no legal authorities, so nothing it produces can break that representation.</p><span class="mx-scope">Scope: citations to the record; it outputs no legal authorities</span></td><td data-h="Proof you can check"><span class="mx-ok">70 of 70 citations exist in the bundle and read back exactly on the live walk</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr></tbody></table></details><details class="mx-group"><summary><b>UK — the SRA, the courts and legal professional privilege</b><span class="mx-count">5 of 5 proven on the record</span></summary><table class="mx"><thead><tr><th>Obligation</th><th>How the console answers it</th><th>Proof you can check</th></tr></thead><tbody><tr><td data-h="Obligation"><p>The SRA, 17 August 2026: client data put through AI must stay in a secure environment, away from unauthorised third parties and out of model training (Code of Conduct, paragraph 6.3).</p><q>client data remains within a secure environment, is not accessed by unauthorised third parties, is not used to train AI models</q> <a class="mx-cite" href="https://www.sra.org.uk/solicitors/guidance/misuse-ai/" target="_blank" rel="noopener">SRA Warning notice: Misuse of AI (17 August 2026) ↗</a></td><td data-h="How the console answers it"><p>The secure environment is your own machine. No third party receives the files, and nothing is sent that a model could be trained on.</p></td><td data-h="Proof you can check"><span class="mx-ok">0 off-origin calls, 0 request bodies on the live walk</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>The Upper Tribunal: uploading confidential documents to an open AI tool puts them in the public domain, breaching confidentiality and waiving privilege.</p><q>Uploading confidential documents into an open-source AI tool, such as ChatGPT, is to place this information on the internet in the public domain, and thus to breach client confidentiality and waive legal privilege</q> <a class="mx-cite" href="https://caselaw.nationalarchives.gov.uk/ukut/iac/2026/81" target="_blank" rel="noopener">UK v Secretary of State for the Home Department [2026] UKUT 81 (IAC), headnote 4 ↗</a></td><td data-h="How the console answers it"><p>Privileged material is reviewed where it already sits. Nothing is transmitted, so there is no disclosure for privilege to be lost on.</p></td><td data-h="Proof you can check"><span class="mx-ok">0 off-origin calls: the privileged files never left the device</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>You stay accountable for everything delivered to a client, AI or not, with human oversight and professional judgement in the loop.</p><q>You remain accountable for all work and advice delivered to clients, whether or not AI has been used in its preparation.</q> <q>Appropriate human oversight, informed professional judgement</q> <a class="mx-cite" href="https://www.sra.org.uk/solicitors/guidance/misuse-ai/" target="_blank" rel="noopener">SRA Warning notice: Misuse of AI (17 August 2026), summary ↗</a></td><td data-h="How the console answers it"><p>The console decides nothing for you. Each call arrives with its citation for you to check, doubt is sent to a person, and your agree, overturn or defer is recorded under your name.</p></td><td data-h="Proof you can check"><span class="mx-ok">a reviewer&#39;s overturn was signed onto the live receipt under the reviewer&#39;s name</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>Be able to justify your decisions and show your compliance.</p><q>You are able to justify your decisions and actions in order to demonstrate compliance with your obligations under the SRA&#39;s regulatory arrangements.</q> <a class="mx-cite" href="https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/" target="_blank" rel="noopener">SRA Code of Conduct for Solicitors, RELs, RFLs and RSLs, paragraph 7.2 ↗</a></td><td data-h="How the console answers it"><p>The receipt is the justification: which document, which call, which lines, under which brief, by which engine. It is chained, and anyone who holds the files can run it again.</p></td><td data-h="Proof you can check"><span class="mx-ok">55 chained entries in the live receipt, and it re-ran clean</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr><tr><td data-h="Obligation"><p>The Divisional Court: generative tools may quote passages that are not in the source. Whoever relies on them must check, and answers to the court.</p><q>They may purport to quote passages from a genuine source that do not appear in that source.</q> <a class="mx-cite" href="https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383" target="_blank" rel="noopener">R (Ayinde) v London Borough of Haringey [2025] EWHC 1383 (Admin), paragraph 6 ↗</a></td><td data-h="How the console answers it"><p>A quote that is not in the source cannot appear. Every quotation is lifted from your document by its address (document, page, line), and the receipt check reads each one back word for word.</p><span class="mx-scope">Scope: citations to the documents you load</span></td><td data-h="Proof you can check"><span class="mx-ok">70 of 70 citations read back word for word on the live walk</span> <a class="mx-src" href="data/walk.json">the record ↗</a></td></tr></tbody></table></details></div>
+    <p class="sl-note reveal">Every quotation was read back from its source: <a href="data/cites.json">the verification record ↗</a> · <a href="data/regimes/legal.json">the obligation set, as data ↗</a></p>
+  </div>
+</section>
 
-    <details class="honest reveal"><summary>What it does, and the benefit for each role</summary><div class="in">
-      <p><b>What it is.</b> One console over the AI-lawyer suite. A solicitor loads a disclosure bundle or a matter, the gated kernel calls each document — privileged, key, responsive, not relevant, or one for a person — and quotes the exact page and line, or refuses. The result and a re-runnable receipt export to the solicitor's own machine.</p>
-      <p><b>The partner.</b> First-pass review of a bundle in minutes, with every call quoted to the source, so the fee-earner checks and signs rather than reads cold.</p>
-      <p><b>The COLP and risk partner.</b> A receipt a court, a regulator or the other side can re-run without trusting the firm — the brief, the bundle and the engine are all hashed in, and a tampered entry breaks the chain.</p>
-      <p><b>The CFO.</b> The work runs on hardware the firm already owns; there is no per-seat cloud bill and no per-matter metering.</p>
-      <p><b>The CTO and CISO.</b> No upload, no off-origin call carrying client data, no model to leak into — the kernel runs in the browser and the page proves it.</p>
-      <p><b>The disclosure team.</b> The documents a person must still open — scans, undecodable pages, privilege in doubt — are listed, never passed over quietly.</p>
+<section class="pad" id="about">
+  <div class="wrap">
+    <p class="kline reveal">The case — every claim with its proof beside it</p>
+    <h2 class="claim reveal">Their AI can invent a citation and vouch for it. <b>This one cannot quote what is not there.</b></h2>
+    <p class="reveal">In <i>Mata v Avianca</i> the lawyers asked the chatbot whether its cases were real. It answered that they were. The court fined them. <a class="chip law" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_4.pdf" target="_blank" rel="noopener">the court's own findings ↗</a></p>
+    <p class="reveal">Here a call stands only on lines read back from your own files, or it is refused. <a class="chip" href="data/walk.json" data-bind="chip.cites">70 of 70 citations read back</a> <a class="chip" href="data/walk.json" data-bind="chip.receipt">55 chained entries · re-run clean</a></p>
+    <p class="reveal">It can miss: the reds are on this page. It cannot invent, and the court can run every citation again. <a class="chip" href="data/walk.json" data-bind="chip.refusal">live refusal: For a person</a> <a class="chip law" href="#law" data-bind="chip.law">16 of 16 obligations proven</a></p>
+
+    <details class="honest reveal"><summary>What unverified AI already costs — the sanctions, in the courts' own words</summary><div class="in">
+      <p>None of this is a forecast. Each line is a ruling, a court rule or a regulator's notice, quoted from its source and checked against it.</p>
+      <div id="exposure"><ul class="mx-exposure"><li><p>The lawyers asked the chatbot whether its case was real. It told them its authorities were real. The court fined them $5,000.</p><q>Is Varghese a real case</q> <q>ChatGPT responded that it had supplied</q> <q>A penalty of $5,000 is jointly and severally imposed on Respondents</q> <a class="mx-cite" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_4.pdf" target="_blank" rel="noopener">Mata v. Avianca, Inc., No. 22-cv-1461 (S.D.N.Y. June 22, 2023), finding 45 and the order ↗</a></li><li><p>“The AI said so” is no defence. The SRA says it in terms.</p><q>Reliance on an output of AI would not be a suitable defence in this scenario.</q> <a class="mx-cite" href="https://www.sra.org.uk/solicitors/guidance/misuse-ai/" target="_blank" rel="noopener">SRA Warning notice: Misuse of AI (17 August 2026) ↗</a></li><li><p>In England the court&#39;s answer to false material runs from costs orders to contempt proceedings, referral to the regulator, and referral to the police.</p><q>the court&#39;s powers include public admonition of the lawyer, the imposition of a costs order, the imposition of a wasted costs order, striking out a case, referral to a regulator, the initiation of contempt proceedings, and referral to the police</q> <a class="mx-cite" href="https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383" target="_blank" rel="noopener">R (Ayinde) v London Borough of Haringey [2025] EWHC 1383 (Admin), paragraph 23 ↗</a></li><li><p>A file that has been sent cannot be un-sent. The judiciary&#39;s own AI guidance tells judges to treat anything entered into a public AI chatbot as published to all the world.</p><q>Any information that you input into a public AI chatbot should be seen as being published to all the world.</q> <a class="mx-cite" href="https://www.judiciary.uk/wp-content/uploads/2025/10/Artificial-Intelligence-AI-Guidance-for-Judicial-Office-Holders-1.pdf" target="_blank" rel="noopener">Courts and Tribunals Judiciary, AI Guidance for Judicial Office Holders (October 2025) ↗</a></li><li><p>Privilege does not come back. The SRA warns that once client material is shared this way, privilege may be permanently waived.</p><q>legal professional privilege may be permanently waived and unable to be recovered</q> <a class="mx-cite" href="https://www.sra.org.uk/solicitors/guidance/misuse-ai/" target="_blank" rel="noopener">SRA Warning notice: Misuse of AI (17 August 2026) ↗</a></li><li><p>Connecticut: skip the verification and the sanction can be the case itself, by nonsuit or default judgment.</p><q>may result in court-imposed sanctions, including, without limitation, the entry of a nonsuit or default judgment</q> <a class="mx-cite" href="https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf" target="_blank" rel="noopener">Conn. Practice Book § 4-9(b), Connecticut Law Journal, June 23, 2026 ↗</a> <a class="mx-cite" href="https://web.archive.org/web/20261022120742/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf" target="_blank" rel="noopener">archived copy ↗</a></li><li><p>Florida: reprimand, contempt, striking of the document, dismissal, costs and fees, for any filing that breaks the signer&#39;s representation.</p><q>sanctions may include reprimand, contempt, striking of the document, dismissal of proceedings, costs, attorneys&#39; fees, or other sanctions</q> <a class="mx-cite" href="https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf" target="_blank" rel="noopener">In re Amendments to Fla. R. Gen. Prac. &amp; Jud. Admin. 2.515, No. SC2026-0673 (Fla. May 28, 2026) ↗</a></li></ul></div>
+    </div></details>
+
+    <details class="honest reveal"><summary>What it does for each role — each with its proof</summary><div class="in">
+      <p><b>What it is.</b> One console over the AI-lawyer suite. A solicitor loads a disclosure bundle or a matter; the gated kernel calls each document privileged, key, responsive, not relevant, or one for a person, and quotes the exact page and line or refuses. The result and a re-runnable receipt export to the solicitor's own machine.</p>
+      <p><b>The partner.</b> First-pass review at machine speed, every call quoted to the page and line. You check and sign; you do not read cold. <a class="chip" href="data/walk.json" data-bind="chip.docs">54 documents reviewed in 41 ms</a> <a class="chip" href="data/walk.json" data-bind="chip.cites">70 of 70 citations read back</a></p>
+      <p><b>The COLP and risk partner.</b> A record you can put in front of a court, a regulator or the other side: bundle, brief and engine named by hash, every decision chained, every obligation tied to its primary source. <a class="chip" href="data/walk.json" data-bind="chip.receipt">55 chained entries · re-run clean</a> <a class="chip law" href="#law" data-bind="chip.law">16 of 16 obligations proven</a></p>
+      <p><b>The CTO and CISO.</b> No upload, no processor, no vendor copy. The network record is the proof, and the kernel is the same bytes as the gated product. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">0 off-origin calls · 0 request bodies</a> <a class="chip" href="kernels/defensible/VENDOR-HASHES.json" data-bind="chip.kernel">25 kernel files byte-identical</a></p>
+      <p><b>The CFO.</b> It runs on hardware the firm already owns, so there is no per-seat cloud bill and no per-matter metering to pay. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">0 off-origin calls · 0 request bodies</a></p>
+      <p><b>The disclosure team.</b> The documents a person must still open are listed, never passed over quietly: scans, undecodable pages, privilege in doubt. <a class="chip" href="data/walk.json" data-bind="chip.refusal">live refusal: For a person</a></p>
+      <p><b>The board.</b> AI on real client files with none of those files on anyone else's machine. The proof is not a reference client. It is a gate anyone can run again. <a class="chip" href="data/gates.json" data-bind="chip.gate">mutation gate 97/97</a> <a class="chip" href="data/walk.json" data-bind="chip.walk">18/18 live checks pass</a></p>
     </div></details>
 
     <details class="honest reveal"><summary>Sovereign, versus the cloud tools you pay for now</summary><div class="in">
-      <p>Cloud review tools charge per seat and per matter, and your client's files sit on someone else's machine. Here the kernel runs on the firm's own device: nothing is uploaded, so there is no per-seat subscription to pay and no cloud processing bill to meter against each matter.</p>
+      <p>Cloud review tools charge per seat and per matter, and your client's files sit on someone else's machine. Here the kernel runs on the firm's own device: nothing is uploaded, so there is no per-seat subscription to pay and no cloud processing bill to meter against each matter. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">0 off-origin calls · 0 request bodies</a></p>
       <p>Where a hosted service bills every gigabyte you send it, this sends nothing — the comparison is a one-off against hardware you already own, instead of a recurring charge that grows with every bundle.</p>
-      <p>Provable, not promised: a cloud vendor asks you to trust its logs; the defensibility receipt lets anyone holding the files re-run the review and get the byte-identical answer.</p>
+      <p>Provable, not promised: a cloud vendor asks you to trust its logs; the defensibility receipt lets anyone holding the files re-run the review and get the byte-identical answer. <a class="chip" href="data/walk.json" data-bind="chip.receipt">55 chained entries · re-run clean</a></p>
     </div></details>
 
     <details class="honest reveal"><summary>The suite and its branches</summary><div class="in">
       <p><b>Defensible</b> — disclosure-bundle review, running live in the console above: cite-or-refuse over your own PDFs and emails, with the re-runnable receipt.</p>
       <p><b>Privilege</b> — the matter-reader, embedded live in the matter workflow: ask a question of your own matter and get the exact clause, or a refusal.</p>
-      <p><b>The trust rail</b> — witness and proof-of-play: the mutation gate that proves each kernel's code before it ships, so a green here is earned, not asserted.</p>
+      <p><b>The trust rail</b> — witness and proof-of-play: the mutation gate that proves each kernel's code before it ships, so a green here is earned, not asserted. <a class="chip" href="data/gates.json" data-bind="chip.gate">mutation gate 97/97</a></p>
       <p><b>On the way, shown as such:</b> a meaning reader for the weak key-document class, OCR for scanned pages, and Word and spreadsheet readers — each named here so nothing shipped is dressed up as more than it is.</p>
     </div></details>
 
-    <details class="honest reveal"><summary>Security, compliance and data protection</summary><div class="in">
-      <p><b>Where the data is.</b> On the solicitor's machine. The files are read, reviewed and exported in the browser tab; the page makes zero off-origin calls that carry a client's file, and this is measured in headless Chrome before each release.</p>
+    <details class="honest reveal"><summary>Security and data protection, in three answers</summary><div class="in">
+      <p><b>Where the data is.</b> On the solicitor's machine. The files are read, reviewed and exported in the browser tab, and the live walk records every request the page makes. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">0 off-origin calls · 0 request bodies</a></p>
       <p><b>What the firm keeps.</b> The cited result and the defensibility receipt, saved to the firm's own storage. The firm owns the code (MIT licence) and can host the page itself.</p>
-      <p><b>What a court gets.</b> A receipt that names the bundle, the brief and the engine by hash, chains every decision, and re-runs to the byte — evidence of how the review was done that needs no trust in the firm or its supplier.</p>
+      <p><b>What a court gets.</b> A receipt that names the bundle, the brief and the engine by hash, chains every decision, and re-runs to the byte: evidence of how the review was done that needs no trust in the firm or its supplier. <a class="chip" href="data/walk.json" data-bind="chip.receipt">55 chained entries · re-run clean</a></p>
     </div></details>
 
     <details class="honest reveal"><summary>The case for the board</summary><div class="in">
-      <p>The firm can put AI on real client files without putting those files on anyone else's machine — the one thing that has kept disclosure and privilege work off the cloud tools.</p>
-      <p>Every number this product states is a sealed receipt the board can re-derive, and the two open reds are on the page. The decision is not "do we trust the vendor's demo" but "do we run the gate ourselves" — and the firm can.</p>
+      <p>The firm can put AI on real client files without putting those files on anyone else's machine: the one thing that has kept disclosure and privilege work off the cloud tools. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">0 off-origin calls · 0 request bodies</a></p>
+      <p>Every number this product states is a record the board can re-derive, and the two open reds are on the page. The decision is not whether to trust a supplier's word. It is whether to run the gate yourself, and you can. <a class="chip" href="data/gates.json" data-bind="chip.gate">mutation gate 97/97</a> <a class="chip" href="data/walk.json" data-bind="chip.walk">18/18 live checks pass</a></p>
+      <p>The exposure is already on the record, and so is the answer to it. <a class="chip law" href="#law" data-bind="chip.law">16 of 16 obligations proven</a></p>
       <p>It owns the result: MIT-licensed code, self-hostable, no lock-in, no per-seat meter. The pilot is one matter, run start to finish on the firm's own machine, with the receipt handed to the client.</p>
     </div></details>
 
@@ -383,6 +425,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <p><b>The console</b> wires two gated products into one surface. It reimplements neither; it imports them.</p>
       <p><b>Defensible</b> (the disclosure kernel) is vendored into this repository byte-for-byte and runs in your tab: its PDF reader (docdec), its review seam (the estate's exact 16-part number system, where only doubt means abstain), and its receipt chain. Every vendored file is hash-pinned and checked identical to the live product.</p>
       <p><b>Privilege</b> (the matter-reader) is embedded live from the same origin, on the-weave / vertex-7 in-browser runtime, with LIGHT / Konomi compression for its indexes.</p>
+      <p><b>The compliance matrix</b> is an engine, not a page. Each regime is a data file: obligation, primary source, feature, proof. The gated kernel renders it against the records on file and withholds any row whose citation fails verification. ISO/IEC 42001, ISO/IEC 27001, UK GDPR with ICO guidance and SOC 2 are next on the same base, each as a new data file: no rebuild.</p>
       <p><b>The gate</b> is witness / claudedidy: every kernel's code is mutation-gated and sealed before it ships, and this page is held to the house standard and the page law.</p>
       <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
       <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
@@ -390,7 +433,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   </div>
 </section>
 
-<section class="pad" id="contact">
+<section class="pad alt" id="contact">
   <div class="wrap">
     <p class="kline reveal">Start a conversation</p>
     <h2 class="claim reveal">Talk to us about a pilot.</h2>
@@ -681,12 +724,12 @@ return { reveal, light, count, bindScroll };
 
 // src/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
 const CLAIMS = (() => {
-// claims.mjs — Sovereign Law's five claims (S1–S5), each a verdict worked out from the recorded run (data/run.json) and
+// claims.mjs — Sovereign Law's six claims (S1–S6), each a verdict worked out from the recorded run (data/run.json) and
 // nothing else. A claim with no run behind it is PENDING (pass: null). The bars are written here BEFORE the run and the
 // seal freezes this file. The run records what was MEASURED: the working console driven in headless Chrome (S1), the
-// page's numbers checked against their sources (S2), the open reds read off the page (S3), the contact fields (S4), and
-// the live page held to the page law (S5).
-//   CLAIMS                the five claims, each with its bar in words and the test that rules on a run
+// page's numbers checked against their sources (S2), the open reds read off the page (S3), the contact fields (S4), the
+// live page held to the page law (S5), and the compliance matrix resolved row by row against the records (S6).
+//   CLAIMS                the six claims, each with its bar in words and the test that rules on a run
 //   verdicts(run)         → [{ id, name, bar, pass, result }]
 //   receipts(run)         → the page's receipts: [{ was, now, label }], or [] while nothing is measured
 // Pure and total: hostile input never throws, nothing is asserted that the run does not carry.
@@ -726,6 +769,12 @@ const CLAIMS = [
     test: (run) => { const s = get(run, 's5'); const credits = get(s, 'credits');
       const pass = get(s, 'pageLaw') === 'pass' && credits === 2 && get(s, 'hedging') === 0 && get(s, 'pricing') === 0 && get(s, 'demo') === 0;
       return { pass, result: `page law ${get(s, 'pageLaw') || 'not run'}; credits ${credits === 2 ? 'both verbatim' : credits}, hedging ${get(s, 'hedging')}, pricing ${get(s, 'pricing')}, framing ${get(s, 'demo')}` }; } },
+
+  { id: 'S6', name: 'Every compliance row is proven on the record',
+    bar: 'every obligation shown in the compliance matrix quotes a primary source that was verified against that source, and its proof resolves against a recorded artifact; no row is unbacked and none is withheld',
+    test: (run) => { const s = get(run, 's6'); const shown = get(s, 'shown'), proven = get(s, 'proven'), withheld = get(s, 'withheld');
+      const pass = int(shown) && shown > 0 && proven === shown && withheld === 0;
+      return { pass, result: `${int(proven) ? proven : '?'} of ${int(shown) ? shown : '?'} obligations proven on the record, each quoting a verified primary source; ${int(withheld) ? withheld : '?'} withheld` }; } },
 ];
 
 const whole = (run) => isObj(run) && run.format === 'sovereign-law-run/1' && isObj(run.s1) && isObj(run.s5);
@@ -751,18 +800,148 @@ function receipts(run) {
   if (int(bi) && int(kf)) out.push({ was: 'byte-for-byte', now: `${bi}/${kf}`, label: 'Defensible kernel files identical to the live product' });
   const src = get(s2, 'sourced'), n = get(s2, 'numbers');
   if (int(src) && int(n)) out.push({ was: 'sourced', now: `${src}/${n}`, label: 'numbers on the page that trace to a gated result or cited fact' });
+  const lp = get(get(run, 's6'), 'proven'), ls = get(get(run, 's6'), 'shown');
+  if (int(lp) && int(ls)) out.push({ was: 'obligations', now: `${lp}/${ls}`, label: 'compliance rows proven on the record, each quoting a verified primary source' });
   return out;
 }
 return { CLAIMS, verdicts, receipts };
 })();
 
+// src/matrix.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const MATRIX = (() => {
+// matrix.mjs — the compliance-proof engine. An obligation set is DATA (data/regimes/<id>.json): for each obligation, the
+// regime it belongs to, the words of its primary source, the console feature that answers it, and a proof that must
+// resolve against a RECORDED artifact (the live walk, the gate record, the vendored-kernel hashes). The engine renders
+// that data and nothing else:
+//   - a row whose citation has not been verified against its primary source (data/cites.json) is WITHHELD: it is not
+//     shown, and it is counted as withheld;
+//   - a proof cell shows only what the record holds: its numbers are read from the artifact, and a check the record does
+//     not meet shows the row as not proven, never as a pass.
+// A new regime is a new data file on this base: nothing here names a regulation.
+//   at(o, 'a.b.c')                      the value at a path, or undefined
+//   fill(text, artifacts)               '{walk.findings} documents' with the recorded value, or null when one is missing
+//   fillAll(map, artifacts)             every template of a map, filled or null
+//   check(c, artifacts, cited)          one check against the record: { artifact, path, expect | min } | { artifact, step } | { cite: true }
+//   problems(row, regimeIds)            why a row cannot be shown at all (what it lacks)
+//   verified(x, cites)                  the citation of a row or an exposure item is on record as found, for these exact quotes
+//   resolve(sets, artifacts, cites)     → { sets: [{ set, rows: [{ row, bad, shown, proven, text }] }], summary }
+//   render(resolved), renderExposure(sets, cites), summaryLine(summary)      the HTML the page shows
+// Pure and total: hostile input never throws.
+const str = (x) => (typeof x === 'string' ? x : '');
+const arr = (x) => (Array.isArray(x) ? x : []);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const FORMAT = 'compliance-regime/1';
+
+function at(o, path) {
+  let v = o;
+  for (const k of str(path).split('.')) v = v?.[k];
+  return v;
+}
+
+function fill(text, artifacts) {
+  let whole = true;
+  const out = str(text).replace(/\{(\w+)\.([\w.]+)\}/g, (m, a, p) => {
+    const v = at(artifacts?.[a], p);
+    if (['number', 'string'].includes(typeof v)) return String(v);
+    whole = false;
+    return m;
+  });
+  return whole ? out : null;
+}
+
+function fillAll(map, artifacts) {
+  return Object.fromEntries(Object.entries(Object(map)).map(([k, t]) => [k, fill(t, artifacts)]));
+}
+
+function check(c, artifacts, cited) {
+  if (c?.cite === true) return cited === true;
+  const a = artifacts?.[c?.artifact];
+  if (typeof c?.step === 'string') return arr(a?.steps).some((s) => s?.name === c.step && s?.ok === true);
+  const v = at(a, c?.path);
+  if (typeof c?.min === 'number') return typeof v === 'number' && v >= c.min;
+  return Object.hasOwn(Object(c), 'expect') && v === c.expect;
+}
+
+/** quotesOf(cite) → the quoted words of the primary source: one string or several, empty ones dropped */
+const quotesOf = (cite) => [cite?.quote].flat().filter((q) => str(q) !== '');
+
+const citeProblems = (cite) => {
+  const out = [];
+  if (str(cite?.label) === '') out.push('no cite label');
+  if (!/^https:\/\/\S+$/.test(str(cite?.url))) out.push('the cite url is not https');
+  if (quotesOf(cite).length === 0) out.push('no quote from the primary source');
+  return out;
+};
+
+const NEED = ['id', 'obligation', 'feature'];
+function problems(row, regimeIds) {
+  const out = NEED.filter((k) => str(row?.[k]) === '').map((k) => `no ${k}`);
+  if (!arr(regimeIds).includes(row?.regime)) out.push('no such regime in this set');
+  out.push(...citeProblems(row?.cite));
+  if (str(row?.proof?.text) === '') out.push('no proof text');
+  if (arr(row?.proof?.checks).length === 0) out.push('no proof check');
+  return out;
+}
+
+function verified(x, cites) {
+  const rec = cites?.items?.[x?.id];
+  return rec?.found === true && JSON.stringify(rec.quotes) === JSON.stringify(quotesOf(x?.cite));
+}
+
+function resolve(sets, artifacts, cites) {
+  const out = arr(sets).map((set) => {
+    const ids = arr(set?.regimes).map((g) => g?.id);
+    return { set, rows: arr(set?.rows).map((row) => {
+      const bad = problems(row, ids), shown = bad.length === 0 && verified(row, cites);
+      const text = shown ? fill(row.proof.text, artifacts) : null;
+      const proven = text !== null && arr(row?.proof?.checks).every((c) => check(c, artifacts, true));
+      return { row, bad, shown, proven, text };
+    }) };
+  });
+  const all = out.flatMap((s) => s.rows), shown = all.filter((r) => r.shown), proven = shown.filter((r) => r.proven);
+  return { sets: out, summary: { rows: all.length, shown: shown.length, withheld: all.length - shown.length, proven: proven.length, unbacked: shown.length - proven.length, regimes: new Set(shown.map((r) => r.row.regime)).size } };
+}
+
+const quotesHTML = (cite) => quotesOf(cite).map((q) => `<q>${esc(q)}</q>`).join(' ');
+const citeLinks = (cite) => `<a class="mx-cite" href="${esc(cite.url)}" target="_blank" rel="noopener">${esc(cite.label)} ↗</a>${str(cite.mirror) === '' ? '' : ` <a class="mx-cite" href="${esc(cite.mirror)}" target="_blank" rel="noopener">archived copy ↗</a>`}`;
+
+function rowHTML(r) {
+  const { row } = r;
+  const scope = str(row.scope) === '' ? '' : `<span class="mx-scope">Scope: ${esc(row.scope)}</span>`;
+  const src = str(row.proof.href) === '' ? '' : ` <a class="mx-src" href="${esc(row.proof.href)}">the record ↗</a>`;
+  const proof = r.proven ? `<span class="mx-ok">${esc(r.text)}</span>${src}` : '<span class="mx-wait">not proven on the record: sealing now</span>';
+  return `<tr><td data-h="Obligation"><p>${esc(row.obligation)}</p>${quotesHTML(row.cite)} ${citeLinks(row.cite)}</td><td data-h="How the console answers it"><p>${esc(row.feature)}</p>${scope}</td><td data-h="Proof you can check">${proof}</td></tr>`;
+}
+
+function render(resolved) {
+  return arr(resolved?.sets).map(({ set, rows }) => arr(set?.regimes).map((g) => {
+    const mine = arr(rows).filter((r) => r.shown && r.row.regime === g?.id);
+    if (!mine.length) return '';
+    return `<details class="mx-group"><summary><b>${esc(g.name)}</b><span class="mx-count">${mine.filter((r) => r.proven).length} of ${mine.length} proven on the record</span></summary><table class="mx"><thead><tr><th>Obligation</th><th>How the console answers it</th><th>Proof you can check</th></tr></thead><tbody>${mine.map(rowHTML).join('')}</tbody></table></details>`;
+  }).join('')).join('');
+}
+
+function renderExposure(sets, cites) {
+  const items = arr(sets).flatMap((set) => arr(set?.exposure)).filter((x) => str(x?.claim) !== '' && citeProblems(x?.cite).length === 0 && verified(x, cites));
+  if (!items.length) return '<p class="mx-wait">sealing now</p>';
+  return `<ul class="mx-exposure">${items.map((x) => `<li><p>${esc(x.claim)}</p>${quotesHTML(x.cite)} ${citeLinks(x.cite)}</li>`).join('')}</ul>`;
+}
+
+function summaryLine(s) {
+  return `${s?.shown ?? 0} obligations · ${s?.regimes ?? 0} regimes · ${s?.proven ?? 0} proven on the record · ${s?.unbacked ?? 0} unbacked${s?.withheld ? ` · ${s.withheld} withheld until verified` : ''}`;
+}
+return { FORMAT, at, fill, fillAll, check, quotesOf, problems, verified, resolve, render, renderExposure, summaryLine };
+})();
+
 // app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
-// Every number it writes is worked out here from data/run.json by src/claims.mjs. With no run, it says "sealing now".
+// Every number it writes is worked out here: the claims from data/run.json by src/claims.mjs, and the compliance matrix,
+// the exposure list and every proof chip from the recorded artifacts by src/matrix.mjs. With no record, it says "sealing now".
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
 const SEALING = '<span class="tag gd">sealing now</span>';
-const S = { run: null, verdicts: [], crystal: null };
+const S = { run: null, verdicts: [], crystal: null, law: null };
 
 function render() {
   S.verdicts = CLAIMS.verdicts(S.run);
@@ -777,16 +956,32 @@ function rejudge() {
   const again = CLAIMS.verdicts(S.run);
   $('rejudgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
 }
+// the compliance matrix: every obligation set named in data/regimes/index.json, rendered by the gated engine against
+// the records on file. A new regime is a new data file named there: this function does not change.
+async function law() {
+  const index = await getJSON('data/regimes/index.json');
+  const sets = (await Promise.all(((index && index.sets) || []).map((id) => getJSON(`data/regimes/${id}.json`)))).filter(Boolean);
+  const [cites, walk, gates, vendor, chips] = await Promise.all(['data/cites.json', 'data/walk.json', 'data/gates.json', 'kernels/defensible/VENDOR-HASHES.json', 'data/chips.json'].map(getJSON));
+  const artifacts = { walk, gates, vendor };
+  const R = MATRIX.resolve(sets, artifacts, cites);
+  S.law = R.summary;
+  $('lawline').innerHTML = esc(MATRIX.summaryLine(R.summary));
+  $('matrix').innerHTML = MATRIX.render(R) || SEALING;
+  $('exposure').innerHTML = MATRIX.renderExposure(sets, cites);
+  const filled = MATRIX.fillAll(chips && chips.chips, { ...artifacts, law: R.summary });
+  for (const [k, t] of Object.entries(filled)) for (const el of document.querySelectorAll(`[data-bind="chip.${k}"]`)) el.textContent = t === null ? 'sealing now' : t;
+}
 const ready = (async () => {
   const published = await getJSON('data/published.json');
   S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
   render();
+  await law();
   $('rejudge').addEventListener('click', rejudge);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, render, rejudge };
+window.__build = { ready, S, render, rejudge, law };
 </script>
 </body>
 </html>

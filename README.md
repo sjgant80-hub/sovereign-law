@@ -6,11 +6,13 @@ The AI a law firm can actually use on real client files — sovereign, provable,
 
 One **working console** over the AI-lawyer suite. A solicitor loads their own disclosure bundle
 or their own matter, the gated kernel reviews it **in the browser, on their own machine**, quotes
-the exact page and line or refuses, defers anything genuinely in doubt to a person, and exports
-the cited result and a re-runnable defensibility receipt. **Nothing is uploaded.**
+the exact page and line or refuses, defers anything genuinely in doubt to a person, the solicitor
+signs off each call, and the cited result and a re-runnable defensibility receipt export to their
+own machine. **Nothing is uploaded.**
 
-The working tool is the first screen. The commercial case — the brochure, the sovereign-versus-cloud
-numbers, the branch map, the security answers and the board case — is one click below it.
+The working tool is the first screen. Below it, one click away: the **compliance matrix**
+(obligation → the feature that answers it → the proof you can check) and the **proof-backed case**
+(every claim with its record beside it).
 
 ## It is a console over real products, not a new model
 
@@ -23,24 +25,48 @@ numbers, the branch map, the security answers and the board case — is one clic
   (https://sjgant80-hub.github.io/privilege/), on the-weave / vertex-7 in-browser runtime.
 - The console imports them; it reimplements nothing.
 
-## The five sealed claims (S1–S5)
+## The compliance matrix is an engine; a regime is a data file
+
+`src/matrix.mjs` (mutation-gated) renders **obligation sets that are data** — `data/regimes/<id>.json`,
+each row `{ regime, obligation, cite (the quoted words of the primary source), feature, scope, proof }`.
+Two rules are in the code:
+
+- **A statement that cannot be verified does not go on the page.** `scripts/verify-cites.mjs` reads
+  every primary source (PDFs through the estate's own reader; EUR-Lex through headless Chrome) and
+  looks for the exact quoted words; the result is `data/cites.json`. A row whose quotes are not on
+  record as found is **withheld**.
+- **A proof cell shows only what the record holds.** Its numbers are read from `data/walk.json`
+  (the live headless-Chrome walk), `data/gates.json` or the kernel hashes. A check the record does
+  not meet shows the row as not proven.
+
+Shipped now: the legal set — GDPR, the EU AI Act, the Connecticut and Florida court rules on
+AI-produced citations and evidence, and the SRA / legal professional privilege. **A new regime
+(ISO/IEC 42001, ISO/IEC 27001, UK GDPR with ICO guidance, SOC 2) is a new data file named in
+`data/regimes/index.json`: the engine is not touched.**
+
+## The six sealed claims (S1–S6)
 
 Written down before the run in `CLAIMS.md`, frozen by `SEAL.json`, ruled on by `src/claims.mjs`
 from `data/run.json`, and re-derivable in the browser. S1 the tool is real and sovereign (0
 off-origin calls carry your file, measured in headless Chrome); S2 every number is sourced (0
 invented); S3 the open reds are shown; S4 the contact path takes only name/firm/email; S5 the live
-page passes the page law. The two open reds are on the page, in red.
+page passes the page law; S6 every compliance row is proven on the record. The two open reds are
+on the page, in red.
 
 ## Build and verify
 
 ```
 node scripts/make-page.mjs                                   # build + bake index.html
-node --test test/claims.test.mjs test/page.test.mjs test/light.test.mjs
-node scripts/seal.mjs --check                                # the sealed claims are unchanged
+node --test test/claims.test.mjs test/matrix.test.mjs test/page.test.mjs test/light.test.mjs
+node scripts/seal.mjs --check                                # the sealed claims and kernels are unchanged
 node kernels/defensible/VERIFY-VENDOR.mjs                    # the kernel is byte-for-byte the live product
 node scripts/gates.mjs --witness <witness.mjs> --check       # the mutation gate is CLEAN
+node scripts/verify-cites.mjs                                # every legal quote, read back from its primary source
+node scripts/matrix-check.mjs                                # S6: every row proven, none withheld
+node scripts/sources.mjs                                     # S2: no invented number
 node scripts/serve.mjs . 8817                                # preview on 127.0.0.1
 node scripts/walk.mjs --url <url> --out data/walk.json       # headless-Chrome walk of every control
+node scripts/buyer-walk.mjs --url <url>                      # partner / COLP / CISO / board walkthrough
 node C:/Users/sjgan/.claude/claudedidy/preflight.mjs --page <live url>
 ```
 

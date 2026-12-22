@@ -36,6 +36,11 @@ try {
   await step('a document is sent to a person (the ambiguous case is deferred)', () => c.run('[...document.querySelectorAll("#sl-findings .tag")].some(t => /person/i.test(t.textContent)) || !!document.querySelector("#sl-findings .sl-doubt")'));
   await step('a not-relevant document is refused, not invented', () => c.run('[...document.querySelectorAll("#sl-findings .tag")].some(t => /not relevant/i.test(t.textContent))'));
   result.byCall = await c.run('(() => { const o = {}; for (const t of document.querySelectorAll("#sl-findings .sl-find-head .tag")) { const k = t.textContent.trim(); o[k] = (o[k]||0)+1; } return o; })()');
+  // the firewall, traced on real content: a document stamped privileged, with no lawyer named, is refused the call
+  result.abstainTrace = await c.run('(() => { for (const f of document.querySelectorAll("#sl-findings .sl-find")) { const d = f.querySelector(".sl-doubt"); const m = d && d.textContent.match(/it is marked privileged, but no lawyer is named in its address lines/); if (m) return { doc: f.querySelector(".sl-find-head b").textContent, call: f.querySelector(".sl-find-head .tag").textContent.trim(), reason: m[0] }; } return null; })()');
+  await step('a document stamped privileged with no lawyer named is refused the call and sent to a person', () => !!result.abstainTrace && result.abstainTrace.call === 'For a person');
+  // how long the review itself takes on this machine (the kernel alone, files already read)
+  result.reviewMs = await c.run('(() => { const t = performance.now(); window.__console.runReview(); return Math.max(1, Math.round(performance.now() - t)); })()');
 
   // --- export: cited result + re-runnable receipt, all on the device ---
   // capture what each export writes (a blob the browser downloads), so the exported CONTENT is checked, not just that a file appeared
@@ -45,6 +50,18 @@ try {
   await step('re-run the receipt in the tab: the chain is whole and every citation reads back', async () => { await c.click('sl-verify'); return await c.until('/re-runs clean/.test(document.querySelector("#sl-export-status").textContent)', 20); });
   result.exportStatus = await c.run('document.querySelector("#sl-export-status").textContent');
   result.downloads = readdirSync(c.downloads);
+  // what the page's own re-run said: how many citations it read back from the bundle, and that none failed
+  { const m = /all (\d+) citations read back word for word/.exec(result.exportStatus || ''); result.receiptCheck = { citations: m ? Number(m[1]) : 0, clean: /re-runs clean/.test(result.exportStatus || '') }; }
+  // the human decides: a reviewer overturns one call; it is chained onto the receipt under their name, and the receipt still re-runs
+  await step('a reviewer overturns a call and it is signed onto the receipt chain', async () => {
+    await c.run('(() => { const r = document.querySelector("#sl-reviewer"); r.value = "A. Reviewer"; r.dispatchEvent(new Event("input", { bubbles: true })); const s = document.querySelector("#sl-findings .sl-sign"); s.value = "overturn:responsive"; s.dispatchEvent(new Event("change", { bubbles: true })); })()');
+    await c.click('sl-verify');
+    if (!await c.until('/with 1 reviewer sign-off/.test(document.querySelector("#sl-export-status").textContent) && /re-runs clean/.test(document.querySelector("#sl-export-status").textContent)', 20)) return false;
+    const n0 = await c.run('window.__caps.length');
+    await c.click('sl-export-receipt');
+    if (!await c.until(`window.__caps.length > ${n0}`, 10)) return false;
+    try { const j = JSON.parse(await c.run('window.__caps[window.__caps.length-1]')); const s = (j.signoffs || [])[0] || {}; result.signoff = { signoffs: (j.signoffs || []).length, action: s.action, call: s.call, reviewer: s.reviewer, chained: s.prev === j.machine.head }; return result.signoff.signoffs === 1 && s.action === 'overturn' && s.call === 'responsive' && s.reviewer === 'A. Reviewer' && result.signoff.chained === true; } catch (e) { return false; }
+  });
 
   // --- the sovereign witness: during load + review + export, what did the page send? ---
   const bundleReqs = c.requests.slice(before);
@@ -64,6 +81,7 @@ try {
 
   result.problems = c.problems;
   result.steps = steps;
+  result.passed = steps.filter(s => s.ok).length; result.total = steps.length;
   result.pass = steps.every(s => s.ok);
   console.log(`\nWALK ${result.pass ? 'PASS' : 'FAIL'}  ${steps.filter(s => s.ok).length}/${steps.length} steps  ·  off-origin(bundle) ${result.offOrigin.length}  ·  body calls ${result.bodyCalls.length}  ·  problems ${c.problems.length}`);
   if (OUT) { writeFileSync(OUT, JSON.stringify(result, null, 1)); console.log('wrote ' + OUT); }

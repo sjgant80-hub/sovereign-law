@@ -1,2 +1,5 @@
 node_modules/
 .witness/
+
+# internal build briefs stay on this machine
+*-BRIEF.md

@@ -13,9 +13,11 @@ import { fileURLToPath } from 'node:url';
 export const KERNELS = [
   // the house kit (the crystal and the motion), as vendored, then this repository's own kernels
   ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'], ['CLAIMS', 'src/claims.mjs'],
+  // the compliance-proof engine: renders the obligation sets (data/regimes/) against the recorded artifacts
+  ['MATRIX', 'src/matrix.mjs'],
 ];
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'receipts', 'claimStack'];
+export const BAKED = ['facet', 'receipts', 'claimStack', 'lawline', 'matrix', 'exposure'];
 const LF = (s) => s.split('\r\n').join('\n');
 const nsOf = (spec, from) => {
   const name = spec.split('/').pop();

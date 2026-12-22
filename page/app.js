@@ -1,10 +1,11 @@
 // app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
-// Every number it writes is worked out here from data/run.json by src/claims.mjs. With no run, it says "sealing now".
+// Every number it writes is worked out here: the claims from data/run.json by src/claims.mjs, and the compliance matrix,
+// the exposure list and every proof chip from the recorded artifacts by src/matrix.mjs. With no record, it says "sealing now".
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
 const SEALING = '<span class="tag gd">sealing now</span>';
-const S = { run: null, verdicts: [], crystal: null };
+const S = { run: null, verdicts: [], crystal: null, law: null };
 
 function render() {
   S.verdicts = CLAIMS.verdicts(S.run);
@@ -19,13 +20,29 @@ function rejudge() {
   const again = CLAIMS.verdicts(S.run);
   $('rejudgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
 }
+// the compliance matrix: every obligation set named in data/regimes/index.json, rendered by the gated engine against
+// the records on file. A new regime is a new data file named there: this function does not change.
+async function law() {
+  const index = await getJSON('data/regimes/index.json');
+  const sets = (await Promise.all(((index && index.sets) || []).map((id) => getJSON(`data/regimes/${id}.json`)))).filter(Boolean);
+  const [cites, walk, gates, vendor, chips] = await Promise.all(['data/cites.json', 'data/walk.json', 'data/gates.json', 'kernels/defensible/VENDOR-HASHES.json', 'data/chips.json'].map(getJSON));
+  const artifacts = { walk, gates, vendor };
+  const R = MATRIX.resolve(sets, artifacts, cites);
+  S.law = R.summary;
+  $('lawline').innerHTML = esc(MATRIX.summaryLine(R.summary));
+  $('matrix').innerHTML = MATRIX.render(R) || SEALING;
+  $('exposure').innerHTML = MATRIX.renderExposure(sets, cites);
+  const filled = MATRIX.fillAll(chips && chips.chips, { ...artifacts, law: R.summary });
+  for (const [k, t] of Object.entries(filled)) for (const el of document.querySelectorAll(`[data-bind="chip.${k}"]`)) el.textContent = t === null ? 'sealing now' : t;
+}
 const ready = (async () => {
   const published = await getJSON('data/published.json');
   S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
   render();
+  await law();
   $('rejudge').addEventListener('click', rejudge);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, render, rejudge };
+window.__build = { ready, S, render, rejudge, law };

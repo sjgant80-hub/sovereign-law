@@ -2,7 +2,8 @@
  "v": "sovereign-law-seal/1",
  "note": "every file that can change a result, frozen before the sealed run",
  "files": {
-  "src/claims.mjs": "7029623321bb7b0dce86b3dd0484c6d7b1f667e6aa9511a4c62d7bd55f8682b7",
-  "CLAIMS.md": "f450f59c84726897b733d344797ef8019e9da9d17f29796ea22f3d9a8e61a8e2"
+  "src/claims.mjs": "39922e34ef7a3e5e72ae47b87a4b178c69462d6f45e2f68b690029f9fea08c35",
+  "src/matrix.mjs": "7d8a080a056bed93cf9797d958e1edb31666b0f3a4127ab06b0d5fad4451be0d",
+  "CLAIMS.md": "c28a72931a05a650b68c270ad943c9a9519369307866e1db87209725acb89d14"
  }
 }

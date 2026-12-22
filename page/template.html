@@ -48,6 +48,28 @@
 .sl-layer{border:1px solid var(--line);border-radius:.8rem;background:linear-gradient(180deg,var(--panel),var(--bg2));padding:1.1rem}
 .sl-layer b{display:block;margin:.55rem 0 .3rem;font:600 1.1rem/1.2 var(--sans);color:var(--ink)}
 .sl-layer p{color:var(--muted);font-size:.92rem;margin:0}
+.chip{display:inline-block;font:500 .74rem/1.2 var(--mono);color:var(--cyan);border:1px solid rgba(73,232,200,.45);border-radius:999px;padding:.22rem .6rem;margin:.15rem .2rem .15rem 0;text-decoration:none;white-space:nowrap;background:rgba(73,232,200,.06)}
+.chip:hover{border-color:var(--cyan)}
+.chip.law{color:var(--gold);border-color:rgba(255,207,106,.5);background:rgba(255,207,106,.06)}
+.lawline{font:600 1.02rem/1.5 var(--mono);color:var(--cyan);margin:.2rem 0 .8rem}
+.mx-group{border:1px solid var(--line);border-radius:.8rem;background:var(--bg2);margin:.7rem 0;overflow:hidden}
+.mx-group summary{cursor:pointer;padding:1rem 1.1rem;display:flex;gap:1rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font:600 1.05rem/1.3 var(--sans);color:var(--ink)}
+.mx-group[open] summary{border-bottom:1px solid var(--line)}
+.mx-count{font:500 .78rem/1 var(--mono);color:var(--cyan)}
+table.mx{width:100%;border-collapse:collapse;font-size:.9rem}
+table.mx th{text-align:left;font:600 .7rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.7rem 1.1rem}
+table.mx td{vertical-align:top;padding:.9rem 1.1rem;border-top:1px solid var(--line);width:33.3%}
+table.mx td p{margin:0 0 .45rem;color:var(--ink)}
+table.mx q{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;margin:.3rem 0}
+.mx-cite,.mx-src{font:500 .74rem/1.4 var(--mono);color:var(--cyan-dim)}
+.mx-scope{display:block;font:500 .74rem/1.4 var(--mono);color:var(--gold);margin-top:.3rem}
+.mx-ok{color:var(--cyan);font-weight:600}
+.mx-wait{color:var(--gold)}
+@media(max-width:760px){table.mx thead{display:none}table.mx tr{display:block;border-top:1px solid var(--line);padding:.5rem 0}table.mx td{display:block;width:auto;border-top:0;padding:.45rem 1.1rem}table.mx td::before{content:attr(data-h);display:block;font:600 .66rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}}
+.mx-exposure{list-style:none;padding:0;margin:.4rem 0 0}
+.mx-exposure li{border-left:3px solid var(--red);padding:.1rem 0 .1rem .9rem;margin:1rem 0}
+.mx-exposure p{margin:0 0 .3rem;color:var(--ink);font-weight:600}
+.mx-exposure q{display:block;color:var(--muted);font-size:.86rem;line-height:1.45;margin:.25rem 0}
 .sl-layer.fire{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,207,106,.35)}
 .sl-matter-frame{border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--bg);min-height:72vh}
 .sl-matter-frame iframe{width:100%;height:78vh;border:0;display:block}
@@ -184,43 +206,63 @@
   </div>
 </section>
 
-<section class="pad alt" id="about">
+<section class="pad alt" id="law">
   <div class="wrap">
-    <p class="kline reveal">The case, for the people who have to buy it</p>
-    <h2 class="claim reveal">Everything a buyer needs is <b>one click away.</b></h2>
-    <p class="reveal sl-lead">The working tool is above. The brochure, the sovereign-versus-cloud numbers, the branch map, the security answers and the board case are here — opened when you want them, never a wall of text in front of the tool.</p>
+    <p class="kline reveal">The law it answers</p>
+    <h2 class="claim reveal">Every obligation. The feature that answers it. <b>The proof you can check.</b></h2>
+    <p class="lawline reveal" id="lawline">Sealing now.</p>
+    <p class="sl-lead reveal">GDPR, the EU AI Act, the Connecticut and Florida court rules, the SRA and privilege. Each row quotes its primary source, and a row whose citation fails that check is withheld from this page.</p>
+    <div id="matrix">Sealing now.</div>
+    <p class="sl-note reveal">Every quotation was read back from its source: <a href="data/cites.json">the verification record ↗</a> · <a href="data/regimes/legal.json">the obligation set, as data ↗</a></p>
+  </div>
+</section>
 
-    <details class="honest reveal"><summary>What it does, and the benefit for each role</summary><div class="in">
-      <p><b>What it is.</b> One console over the AI-lawyer suite. A solicitor loads a disclosure bundle or a matter, the gated kernel calls each document — privileged, key, responsive, not relevant, or one for a person — and quotes the exact page and line, or refuses. The result and a re-runnable receipt export to the solicitor's own machine.</p>
-      <p><b>The partner.</b> First-pass review of a bundle in minutes, with every call quoted to the source, so the fee-earner checks and signs rather than reads cold.</p>
-      <p><b>The COLP and risk partner.</b> A receipt a court, a regulator or the other side can re-run without trusting the firm — the brief, the bundle and the engine are all hashed in, and a tampered entry breaks the chain.</p>
-      <p><b>The CFO.</b> The work runs on hardware the firm already owns; there is no per-seat cloud bill and no per-matter metering.</p>
-      <p><b>The CTO and CISO.</b> No upload, no off-origin call carrying client data, no model to leak into — the kernel runs in the browser and the page proves it.</p>
-      <p><b>The disclosure team.</b> The documents a person must still open — scans, undecodable pages, privilege in doubt — are listed, never passed over quietly.</p>
+<section class="pad" id="about">
+  <div class="wrap">
+    <p class="kline reveal">The case — every claim with its proof beside it</p>
+    <h2 class="claim reveal">Their AI can invent a citation and vouch for it. <b>This one cannot quote what is not there.</b></h2>
+    <p class="reveal">In <i>Mata v Avianca</i> the lawyers asked the chatbot whether its cases were real. It answered that they were. The court fined them. <a class="chip law" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_4.pdf" target="_blank" rel="noopener">the court's own findings ↗</a></p>
+    <p class="reveal">Here a call stands only on lines read back from your own files, or it is refused. <a class="chip" href="data/walk.json" data-bind="chip.cites">sealing now</a> <a class="chip" href="data/walk.json" data-bind="chip.receipt">sealing now</a></p>
+    <p class="reveal">It can miss: the reds are on this page. It cannot invent, and the court can run every citation again. <a class="chip" href="data/walk.json" data-bind="chip.refusal">sealing now</a> <a class="chip law" href="#law" data-bind="chip.law">sealing now</a></p>
+
+    <details class="honest reveal"><summary>What unverified AI already costs — the sanctions, in the courts' own words</summary><div class="in">
+      <p>None of this is a forecast. Each line is a ruling, a court rule or a regulator's notice, quoted from its source and checked against it.</p>
+      <div id="exposure">Sealing now.</div>
+    </div></details>
+
+    <details class="honest reveal"><summary>What it does for each role — each with its proof</summary><div class="in">
+      <p><b>What it is.</b> One console over the AI-lawyer suite. A solicitor loads a disclosure bundle or a matter; the gated kernel calls each document privileged, key, responsive, not relevant, or one for a person, and quotes the exact page and line or refuses. The result and a re-runnable receipt export to the solicitor's own machine.</p>
+      <p><b>The partner.</b> First-pass review at machine speed, every call quoted to the page and line. You check and sign; you do not read cold. <a class="chip" href="data/walk.json" data-bind="chip.docs">sealing now</a> <a class="chip" href="data/walk.json" data-bind="chip.cites">sealing now</a></p>
+      <p><b>The COLP and risk partner.</b> A record you can put in front of a court, a regulator or the other side: bundle, brief and engine named by hash, every decision chained, every obligation tied to its primary source. <a class="chip" href="data/walk.json" data-bind="chip.receipt">sealing now</a> <a class="chip law" href="#law" data-bind="chip.law">sealing now</a></p>
+      <p><b>The CTO and CISO.</b> No upload, no processor, no vendor copy. The network record is the proof, and the kernel is the same bytes as the gated product. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">sealing now</a> <a class="chip" href="kernels/defensible/VENDOR-HASHES.json" data-bind="chip.kernel">sealing now</a></p>
+      <p><b>The CFO.</b> It runs on hardware the firm already owns, so there is no per-seat cloud bill and no per-matter metering to pay. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">sealing now</a></p>
+      <p><b>The disclosure team.</b> The documents a person must still open are listed, never passed over quietly: scans, undecodable pages, privilege in doubt. <a class="chip" href="data/walk.json" data-bind="chip.refusal">sealing now</a></p>
+      <p><b>The board.</b> AI on real client files with none of those files on anyone else's machine. The proof is not a reference client. It is a gate anyone can run again. <a class="chip" href="data/gates.json" data-bind="chip.gate">sealing now</a> <a class="chip" href="data/walk.json" data-bind="chip.walk">sealing now</a></p>
     </div></details>
 
     <details class="honest reveal"><summary>Sovereign, versus the cloud tools you pay for now</summary><div class="in">
-      <p>Cloud review tools charge per seat and per matter, and your client's files sit on someone else's machine. Here the kernel runs on the firm's own device: nothing is uploaded, so there is no per-seat subscription to pay and no cloud processing bill to meter against each matter.</p>
+      <p>Cloud review tools charge per seat and per matter, and your client's files sit on someone else's machine. Here the kernel runs on the firm's own device: nothing is uploaded, so there is no per-seat subscription to pay and no cloud processing bill to meter against each matter. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">sealing now</a></p>
       <p>Where a hosted service bills every gigabyte you send it, this sends nothing — the comparison is a one-off against hardware you already own, instead of a recurring charge that grows with every bundle.</p>
-      <p>Provable, not promised: a cloud vendor asks you to trust its logs; the defensibility receipt lets anyone holding the files re-run the review and get the byte-identical answer.</p>
+      <p>Provable, not promised: a cloud vendor asks you to trust its logs; the defensibility receipt lets anyone holding the files re-run the review and get the byte-identical answer. <a class="chip" href="data/walk.json" data-bind="chip.receipt">sealing now</a></p>
     </div></details>
 
     <details class="honest reveal"><summary>The suite and its branches</summary><div class="in">
       <p><b>Defensible</b> — disclosure-bundle review, running live in the console above: cite-or-refuse over your own PDFs and emails, with the re-runnable receipt.</p>
       <p><b>Privilege</b> — the matter-reader, embedded live in the matter workflow: ask a question of your own matter and get the exact clause, or a refusal.</p>
-      <p><b>The trust rail</b> — witness and proof-of-play: the mutation gate that proves each kernel's code before it ships, so a green here is earned, not asserted.</p>
+      <p><b>The trust rail</b> — witness and proof-of-play: the mutation gate that proves each kernel's code before it ships, so a green here is earned, not asserted. <a class="chip" href="data/gates.json" data-bind="chip.gate">sealing now</a></p>
       <p><b>On the way, shown as such:</b> a meaning reader for the weak key-document class, OCR for scanned pages, and Word and spreadsheet readers — each named here so nothing shipped is dressed up as more than it is.</p>
     </div></details>
 
-    <details class="honest reveal"><summary>Security, compliance and data protection</summary><div class="in">
-      <p><b>Where the data is.</b> On the solicitor's machine. The files are read, reviewed and exported in the browser tab; the page makes zero off-origin calls that carry a client's file, and this is measured in headless Chrome before each release.</p>
+    <details class="honest reveal"><summary>Security and data protection, in three answers</summary><div class="in">
+      <p><b>Where the data is.</b> On the solicitor's machine. The files are read, reviewed and exported in the browser tab, and the live walk records every request the page makes. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">sealing now</a></p>
       <p><b>What the firm keeps.</b> The cited result and the defensibility receipt, saved to the firm's own storage. The firm owns the code (MIT licence) and can host the page itself.</p>
-      <p><b>What a court gets.</b> A receipt that names the bundle, the brief and the engine by hash, chains every decision, and re-runs to the byte — evidence of how the review was done that needs no trust in the firm or its supplier.</p>
+      <p><b>What a court gets.</b> A receipt that names the bundle, the brief and the engine by hash, chains every decision, and re-runs to the byte: evidence of how the review was done that needs no trust in the firm or its supplier. <a class="chip" href="data/walk.json" data-bind="chip.receipt">sealing now</a></p>
     </div></details>
 
     <details class="honest reveal"><summary>The case for the board</summary><div class="in">
-      <p>The firm can put AI on real client files without putting those files on anyone else's machine — the one thing that has kept disclosure and privilege work off the cloud tools.</p>
-      <p>Every number this product states is a sealed receipt the board can re-derive, and the two open reds are on the page. The decision is not "do we trust the vendor's demo" but "do we run the gate ourselves" — and the firm can.</p>
+      <p>The firm can put AI on real client files without putting those files on anyone else's machine: the one thing that has kept disclosure and privilege work off the cloud tools. <a class="chip" href="data/walk.json" data-bind="chip.offorigin">sealing now</a></p>
+      <p>Every number this product states is a record the board can re-derive, and the two open reds are on the page. The decision is not whether to trust a supplier's word. It is whether to run the gate yourself, and you can. <a class="chip" href="data/gates.json" data-bind="chip.gate">sealing now</a> <a class="chip" href="data/walk.json" data-bind="chip.walk">sealing now</a></p>
+      <p>The exposure is already on the record, and so is the answer to it. <a class="chip law" href="#law" data-bind="chip.law">sealing now</a></p>
       <p>It owns the result: MIT-licensed code, self-hostable, no lock-in, no per-seat meter. The pilot is one matter, run start to finish on the firm's own machine, with the receipt handed to the client.</p>
     </div></details>
 
@@ -228,6 +270,7 @@
       <p><b>The console</b> wires two gated products into one surface. It reimplements neither; it imports them.</p>
       <p><b>Defensible</b> (the disclosure kernel) is vendored into this repository byte-for-byte and runs in your tab: its PDF reader (docdec), its review seam (the estate's exact 16-part number system, where only doubt means abstain), and its receipt chain. Every vendored file is hash-pinned and checked identical to the live product.</p>
       <p><b>Privilege</b> (the matter-reader) is embedded live from the same origin, on the-weave / vertex-7 in-browser runtime, with LIGHT / Konomi compression for its indexes.</p>
+      <p><b>The compliance matrix</b> is an engine, not a page. Each regime is a data file: obligation, primary source, feature, proof. The gated kernel renders it against the records on file and withholds any row whose citation fails verification. ISO/IEC 42001, ISO/IEC 27001, UK GDPR with ICO guidance and SOC 2 are next on the same base, each as a new data file: no rebuild.</p>
       <p><b>The gate</b> is witness / claudedidy: every kernel's code is mutation-gated and sealed before it ships, and this page is held to the house standard and the page law.</p>
       <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p>
       <p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
@@ -235,7 +278,7 @@
   </div>
 </section>
 
-<section class="pad" id="contact">
+<section class="pad alt" id="contact">
   <div class="wrap">
     <p class="kline reveal">Start a conversation</p>
     <h2 class="claim reveal">Talk to us about a pilot.</h2>

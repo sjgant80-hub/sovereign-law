@@ -1,27 +1,38 @@
 {
- "note": "Every substantive number on the page and where it comes from. S2 (scripts/sources.mjs) asserts that no number on the page is outside this table, and that there are no invented logos or testimonials.",
+ "note": "Every substantive number the page AUTHORS, and where it comes from. Numbers the engine renders (the compliance matrix, the exposure list, the proof chips) are sourced by construction — a verified primary citation or a recorded artifact — and are checked by S6. S2 (scripts/sources.mjs) asserts that no authored number is outside this table, and that there are no invented logos or testimonials.",
  "sourced": {
-  "48": "privilege sealed run r5: the reader answered 48 of 98 fresh questions correctly (RESULT.md, data/run-r5-verifier.json)",
-  "98": "privilege sealed run r5: 58 + 40 fresh questions",
-  "50": "privilege P1 bar: 50 correct answers required (claims, data/run-r5-verifier.json)",
-  "25": "defensible sealed run D5: 25 of 35 planted key documents reached a person (data/run.json, holdout-misses.json)",
-  "35": "defensible sealed run D5: 35 planted key documents",
-  "3": "defensible sealed run D5: 3 of 35 planted key documents were called key",
-  "591": "defensible sealed run D2: 591 of 591 citations read back word for word, 0 invented (data/run.json)",
   "0": "measured: invented citations (defensible D2); off-origin calls carrying the file (this run, data/run.json)",
   "1": "defensible sealed run D4: the receipt re-ran identical across 1, 4 and 8 workers",
+  "3": "defensible sealed run D5: 3 of 35 planted key documents were called key",
   "4": "defensible sealed run D4: 4 workers",
-  "8": "defensible sealed run D4: 8 workers",
-  "25": "this build: 25 Defensible kernel files vendored and checked byte-for-byte against the committed live product (VENDOR-HASHES.json)",
-  "54": "this build: the sample disclosure bundle holds 54 documents (sample/manifest.json)",
-  "16": "defensible design: the review seam is the estate's exact 16-part number system (kernels/defensible/src/review.mjs)",
-  "70": "this run: citations produced reviewing the 54-document sample (data/run.json, data/walk.json)",
-  "12": "this run: responsive documents in the sample review (data/run.json)",
   "7": "this run: documents sent to a person in the sample review (data/run.json)",
-  "30": "this run: not-relevant documents in the sample review (data/run.json)"
+  "8": "defensible sealed run D4: 8 workers",
+  "12": "this run: responsive documents in the sample review (data/run.json)",
+  "16": "defensible design: the review seam is the estate's exact 16-part number system (kernels/defensible/src/review.mjs)",
+  "25": "this build: 25 Defensible kernel files vendored and checked byte-for-byte against the committed live product (VENDOR-HASHES.json)",
+  "30": "this run: not-relevant documents in the sample review (data/run.json)",
+  "35": "defensible sealed run D5: 35 planted key documents",
+  "48": "privilege sealed run r5: the reader answered 48 of 98 fresh questions correctly (RESULT.md, data/run-r5-verifier.json)",
+  "50": "privilege P1 bar: 50 correct answers required (claims, data/run-r5-verifier.json)",
+  "54": "this build: the sample disclosure bundle holds 54 documents (sample/manifest.json)",
+  "70": "this run: citations produced reviewing the 54-document sample (data/run.json, data/walk.json)",
+  "98": "privilege sealed run r5: 58 + 40 fresh questions",
+  "591": "defensible sealed run D2: 591 of 591 citations read back word for word, 0 invented (data/run.json)"
  },
  "structural": {
-  "note": "UI ordinals, counts of on-page elements, dates and version numbers — not statistics",
-  "allow": ["1", "2", "3", "4", "5", "32", "2026", "2021"]
+  "note": "UI ordinals and claim numbers (S1-S6), counts of on-page elements, dates, version numbers and the designations of named standards (ISO/IEC 42001, ISO/IEC 27001) — not statistics",
+  "allow": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "32",
+   "2026",
+   "2021",
+   "6",
+   "42001",
+   "27001"
+  ]
  }
 }

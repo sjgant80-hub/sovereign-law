@@ -86,6 +86,49 @@ try {
   const links = await c.run('[...document.querySelectorAll("a[href^=\\"http\\"]")].map(a=>a.href)');
   result.links = links;
 
+  // ---------- the compliance matrix and the proof-backed case: read as each buyer would ----------
+  console.log('\n— the law it answers: COLP reads the matrix row by row —');
+  const mx = await c.run(`(() => {
+    const groups = [...document.querySelectorAll('#matrix details.mx-group')];
+    for (const g of groups) g.open = true;
+    const rows = [...document.querySelectorAll('#matrix table.mx tbody tr')];
+    const bad = { noCite: 0, noQuote: 0, unproven: 0, noRecord: 0, notHttps: 0 };
+    for (const r of rows) {
+      const cite = r.querySelector('a.mx-cite');
+      if (!cite) bad.noCite++; else if (!/^https:\\/\\//.test(cite.href)) bad.notHttps++;
+      if (!r.querySelector('q')) bad.noQuote++;
+      if (r.querySelector('.mx-wait') || !r.querySelector('.mx-ok')) bad.unproven++;
+    }
+    return { groups: groups.length, rows: rows.length, bad, line: document.querySelector('#lawline').textContent, scoped: [...document.querySelectorAll('#matrix .mx-scope')].map((s) => s.textContent) };
+  })()`);
+  result.matrix = mx;
+  if (mx.groups < 4) gap('colp', `the matrix shows ${mx.groups} regimes, not the four it names`); else ok('colp', `${mx.groups} regimes, ${mx.rows} obligations in the matrix`);
+  if (mx.bad.noCite || mx.bad.notHttps) gap('colp', `${mx.bad.noCite + mx.bad.notHttps} matrix rows have no primary-source link`); else ok('colp', 'every row links to its primary source');
+  if (mx.bad.noQuote) gap('colp', `${mx.bad.noQuote} matrix rows quote nothing from their source`); else ok('colp', 'every row quotes the words of its source');
+  if (mx.bad.unproven) gap('colp', `${mx.bad.unproven} matrix rows are not proven on the record`); else ok('colp', 'every row shows a proof read from the record');
+  if (!/0 unbacked/.test(mx.line)) gap('colp', `the matrix summary does not say 0 unbacked: "${mx.line}"`); else ok('colp', `summary: ${mx.line}`);
+  if (mx.scoped.length < 2 || !mx.scoped.some((s) => /legal authorities/.test(s))) gap('colp', 'the court-rule rows do not state their scope (the console cites the record, not legal authorities)'); else ok('colp', 'the court-rule rows state their scope plainly');
+
+  console.log('\n— the case: partner and board read the claims and their proofs —');
+  const chips = await c.run(`[...document.querySelectorAll('[data-bind^="chip."]')].map((e) => ({ k: e.getAttribute('data-bind'), t: e.textContent, href: e.getAttribute('href') }))`);
+  result.chips = chips;
+  const unsealed = chips.filter((x) => /sealing now/i.test(x.t));
+  if (unsealed.length) gap('partner', `${unsealed.length} proof chips have no record behind them (${[...new Set(unsealed.map((x) => x.k))].join(', ')})`); else ok('partner', `${chips.length} proof chips, each filled from a record`);
+  if (chips.some((x) => !x.href)) gap('partner', 'a proof chip leads nowhere'); else ok('partner', 'every chip links to its record');
+  if (!chips.some((x) => /^0 off-origin calls · 0 request bodies$/.test(x.t))) gap('ciso', 'no chip states the network record (0 off-origin calls, 0 request bodies)'); else ok('ciso', 'the network record is stated beside the claim');
+  const ex = await c.run(`(() => { const li = [...document.querySelectorAll('#exposure li')]; return { n: li.length, cited: li.filter((x) => x.querySelector('a.mx-cite') && x.querySelector('q')).length }; })()`);
+  result.exposure = ex;
+  if (ex.n < 5 || ex.cited !== ex.n) gap('board', `the exposure list has ${ex.n} items, ${ex.cited} with a quoted primary source`); else ok('board', `${ex.n} real exposures, each quoted from its primary source`);
+  if (!await c.run('/cannot quote what is not there/.test(document.querySelector("#about h2").textContent)')) gap('partner', 'the case does not lead with the wedge'); else ok('partner', 'the case leads with the wedge');
+  if (!await c.run('/RED|open red/.test(document.querySelector("#reds").textContent) && /48/.test(document.querySelector("#reds").textContent) && /35/.test(document.querySelector("#reds").textContent)')) gap('board', 'the open reds are not visible'); else ok('board', 'the open reds are still on the page (48 of 98; 3 of 35)');
+
+  // a phone: nothing in the matrix may push the page sideways
+  await c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await new Promise(r => setTimeout(r, 700));
+  const over = await c.run('document.documentElement.scrollWidth - window.innerWidth');
+  result.mobileOverflow = over;
+  if (over > 4) gap('all', `on a phone the page is ${over}px wider than the screen`); else ok('all', 'on a phone nothing pushes the page sideways');
+
   result.gaps = gaps;
   result.offOrigin = off.length; result.offData = offData.length; result.problems = c.problems;
   console.log(`\nBUYER WALKTHROUGH: ${gaps.length} gap(s) found.`);

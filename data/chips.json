@@ -1,0 +1,14 @@
+{
+ "note": "The proof chips beside each claim on the page. Each is a template the engine fills from a recorded artifact (walk = data/walk.json, gates = data/gates.json, vendor = kernels/defensible/VENDOR-HASHES.json, law = the matrix summary). A chip whose record is missing reads 'sealing now': no number here is typed by hand.",
+ "chips": {
+  "cites": "{walk.receiptCheck.citations} of {walk.receiptCheck.citations} citations read back",
+  "offorigin": "{walk.offOrigin.length} off-origin calls · {walk.bodyCalls.length} request bodies",
+  "receipt": "{walk.receiptExport.entries} chained entries · re-run clean",
+  "docs": "{walk.findings} documents reviewed in {walk.reviewMs} ms",
+  "walk": "{walk.passed}/{walk.total} live checks pass",
+  "gate": "mutation gate {gates.killed}/{gates.total}",
+  "kernel": "{vendor.count} kernel files byte-identical",
+  "law": "{law.proven} of {law.shown} obligations proven",
+  "refusal": "live refusal: {walk.abstainTrace.call}"
+ }
+}

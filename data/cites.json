@@ -1,0 +1,342 @@
+{
+ "format": "cites/1",
+ "at": "2026-12-22",
+ "note": "Each citation on the page, checked against its primary source: found is true only when every quoted phrase is in the text of the source as read on that date. sha256 is of the bytes read (a page that changes on every request has a different one each time).",
+ "items": {
+  "gdpr-5-1-c": {
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "via": "chrome",
+   "quotes": [
+    "adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 354864,
+    "sha256": "3ff06289b3e0215065ecab036ee87046c09f5d7d1f9caec71cb8ae340523059c"
+   }
+  },
+  "gdpr-5-1-f": {
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "via": "chrome",
+   "quotes": [
+    "processed in a manner that ensures appropriate security of the personal data, including protection against unauthorised or unlawful processing"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 354864,
+    "sha256": "3ff06289b3e0215065ecab036ee87046c09f5d7d1f9caec71cb8ae340523059c"
+   }
+  },
+  "gdpr-28-1": {
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "via": "chrome",
+   "quotes": [
+    "the controller shall use only processors providing sufficient guarantees to implement appropriate technical and organisational measures"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 354864,
+    "sha256": "3ff06289b3e0215065ecab036ee87046c09f5d7d1f9caec71cb8ae340523059c"
+   }
+  },
+  "gdpr-32-1": {
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "via": "chrome",
+   "quotes": [
+    "implement appropriate technical and organisational measures to ensure a level of security appropriate to the risk"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 354864,
+    "sha256": "3ff06289b3e0215065ecab036ee87046c09f5d7d1f9caec71cb8ae340523059c"
+   }
+  },
+  "gdpr-44": {
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "via": "chrome",
+   "quotes": [
+    "Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 354864,
+    "sha256": "3ff06289b3e0215065ecab036ee87046c09f5d7d1f9caec71cb8ae340523059c"
+   }
+  },
+  "aiact-annex-3-8": {
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
+   "via": "chrome",
+   "quotes": [
+    "AI systems intended to be used by a judicial authority or on their behalf to assist a judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 588616,
+    "sha256": "90250b7b32dec892822f4a2ccdc7c8de3f4294a2233a46ae0e4fc46641a0a83f"
+   }
+  },
+  "aiact-12-1": {
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
+   "via": "chrome",
+   "quotes": [
+    "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system."
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 588616,
+    "sha256": "90250b7b32dec892822f4a2ccdc7c8de3f4294a2233a46ae0e4fc46641a0a83f"
+   }
+  },
+  "aiact-14-1": {
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
+   "via": "chrome",
+   "quotes": [
+    "can be effectively overseen by natural persons during the period in which they are in use"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 588616,
+    "sha256": "90250b7b32dec892822f4a2ccdc7c8de3f4294a2233a46ae0e4fc46641a0a83f"
+   }
+  },
+  "aiact-14-4-d": {
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
+   "via": "chrome",
+   "quotes": [
+    "to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 588616,
+    "sha256": "90250b7b32dec892822f4a2ccdc7c8de3f4294a2233a46ae0e4fc46641a0a83f"
+   }
+  },
+  "ct-4-9": {
+   "url": "https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf",
+   "read": "https://web.archive.org/web/20261022120742id_/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf",
+   "via": "curl",
+   "quotes": [
+    "shall independently verify all citations, legal authorities or evidence produced by generative AI",
+    "may result in court-imposed sanctions, including, without limitation, the entry of a nonsuit or default judgment",
+    "become effective upon publication in this Connecticut Law Journal on June 23, 2026"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 309079,
+    "sha256": "abedee45c50bb9eaad291714b52af240a6feae9b999a10a439e4666b042a7a00",
+    "pages": 33
+   }
+  },
+  "fl-2-515": {
+   "url": "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf",
+   "read": "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf",
+   "via": "fetch",
+   "quotes": [
+    "the legal authorities identified exist and are accurately cited",
+    "impose sanctions for any filing inconsistent with this representation",
+    "The amendments shall become effective June 15, 2026"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 130597,
+    "sha256": "4548dc0d089c65934f01270e230a9e3643edad528174514512db4fb834515df5",
+    "pages": 6
+   }
+  },
+  "uk-sra-safeguards": {
+   "url": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+   "read": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+   "via": "fetch",
+   "quotes": [
+    "client data remains within a secure environment, is not accessed by unauthorised third parties, is not used to train AI models"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 130646,
+    "sha256": "e90b50171351637db20ccb90ae31946eeb682e987817043e1d7e0ab42c7b2a28"
+   }
+  },
+  "uk-privilege": {
+   "url": "https://caselaw.nationalarchives.gov.uk/ukut/iac/2026/81",
+   "read": "https://caselaw.nationalarchives.gov.uk/ukut/iac/2026/81",
+   "via": "fetch",
+   "quotes": [
+    "Uploading confidential documents into an open-source AI tool, such as ChatGPT, is to place this information on the internet in the public domain, and thus to breach client confidentiality and waive legal privilege"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 82293,
+    "sha256": "3d7d08dd4f53167c74064030ba644f62d015c00f0df07363477426c579ef87ba"
+   }
+  },
+  "uk-accountable": {
+   "url": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+   "read": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+   "via": "fetch",
+   "quotes": [
+    "You remain accountable for all work and advice delivered to clients, whether or not AI has been used in its preparation.",
+    "Appropriate human oversight, informed professional judgement"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 130646,
+    "sha256": "e90b50171351637db20ccb90ae31946eeb682e987817043e1d7e0ab42c7b2a28"
+   }
+  },
+  "uk-sra-7-2": {
+   "url": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/",
+   "read": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/",
+   "via": "fetch",
+   "quotes": [
+    "You are able to justify your decisions and actions in order to demonstrate compliance with your obligations under the SRA's regulatory arrangements."
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 215476,
+    "sha256": "7766a333f6cf94bf99525ff526bef22affdeb0bcd9ba5927c89dffe40f831c95"
+   }
+  },
+  "uk-ayinde": {
+   "url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+   "read": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+   "via": "fetch",
+   "quotes": [
+    "They may purport to quote passages from a genuine source that do not appear in that source."
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 127828,
+    "sha256": "a599a139987af606a6503dfdc8b724a6aeced28a3192b14e8d6f02fa62bcbe46"
+   }
+  },
+  "x-mata": {
+   "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_4.pdf",
+   "read": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_4.pdf",
+   "via": "fetch",
+   "quotes": [
+    "Is Varghese a real case",
+    "ChatGPT responded that it had supplied",
+    "A penalty of $5,000 is jointly and severally imposed on Respondents"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 2341033,
+    "sha256": "c78a8b79115245a1cb8fbdedcf11134f0d1d056d5a642284d4cb431b8997b477",
+    "pages": 43
+   }
+  },
+  "x-nodefence": {
+   "url": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+   "read": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+   "via": "fetch",
+   "quotes": [
+    "Reliance on an output of AI would not be a suitable defence in this scenario."
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 130646,
+    "sha256": "e90b50171351637db20ccb90ae31946eeb682e987817043e1d7e0ab42c7b2a28"
+   }
+  },
+  "x-ayinde": {
+   "url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+   "read": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+   "via": "fetch",
+   "quotes": [
+    "the court's powers include public admonition of the lawyer, the imposition of a costs order, the imposition of a wasted costs order, striking out a case, referral to a regulator, the initiation of contempt proceedings, and referral to the police"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 127828,
+    "sha256": "a599a139987af606a6503dfdc8b724a6aeced28a3192b14e8d6f02fa62bcbe46"
+   }
+  },
+  "x-unsend": {
+   "url": "https://www.judiciary.uk/wp-content/uploads/2025/10/Artificial-Intelligence-AI-Guidance-for-Judicial-Office-Holders-1.pdf",
+   "read": "https://www.judiciary.uk/wp-content/uploads/2025/10/Artificial-Intelligence-AI-Guidance-for-Judicial-Office-Holders-1.pdf",
+   "via": "fetch",
+   "quotes": [
+    "Any information that you input into a public AI chatbot should be seen as being published to all the world."
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 331819,
+    "sha256": "adf9ee78fd5fb5052e1db45474120a5af5d66b3f68344be25f21bb460337c108",
+    "pages": 8
+   }
+  },
+  "x-privilege": {
+   "url": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+   "read": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+   "via": "fetch",
+   "quotes": [
+    "legal professional privilege may be permanently waived and unable to be recovered"
+   ],
+   "found": true,
+   "source": {
+    "kind": "html",
+    "bytes": 130646,
+    "sha256": "e90b50171351637db20ccb90ae31946eeb682e987817043e1d7e0ab42c7b2a28"
+   }
+  },
+  "x-ct": {
+   "url": "https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf",
+   "read": "https://web.archive.org/web/20261022120742id_/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf",
+   "via": "curl",
+   "quotes": [
+    "may result in court-imposed sanctions, including, without limitation, the entry of a nonsuit or default judgment"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 309079,
+    "sha256": "abedee45c50bb9eaad291714b52af240a6feae9b999a10a439e4666b042a7a00",
+    "pages": 33
+   }
+  },
+  "x-fl": {
+   "url": "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf",
+   "read": "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf",
+   "via": "fetch",
+   "quotes": [
+    "sanctions may include reprimand, contempt, striking of the document, dismissal of proceedings, costs, attorneys' fees, or other sanctions"
+   ],
+   "found": true,
+   "source": {
+    "kind": "pdf",
+    "bytes": 130597,
+    "sha256": "4548dc0d089c65934f01270e230a9e3643edad528174514512db4fb834515df5",
+    "pages": 6
+   }
+  }
+ }
+}

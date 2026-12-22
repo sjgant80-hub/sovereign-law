@@ -1,0 +1,4 @@
+{
+ "note": "The obligation sets the compliance matrix renders. A new regime is a new data file in this folder, named here: the engine (src/matrix.mjs) is not touched.",
+ "sets": ["legal"]
+}

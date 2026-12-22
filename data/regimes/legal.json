@@ -1,0 +1,166 @@
+{
+ "format": "compliance-regime/1",
+ "id": "legal",
+ "title": "Legal practice: EU and UK data and AI law, the US court rules on AI output, and the SRA",
+ "note": "Each row: the obligation, the words of its primary source (cite.quote, verified by scripts/verify-cites.mjs into data/cites.json), the console feature that answers it, and a proof that resolves against a recorded artifact. cite.url is the official source shown on the page; cite.read is where the verifier reads it when the official host refuses automated or non-US requests.",
+ "regimes": [
+  { "id": "gdpr", "name": "GDPR — Regulation (EU) 2016/679" },
+  { "id": "aiact", "name": "EU AI Act — Regulation (EU) 2024/1689" },
+  { "id": "courts", "name": "Court rules on AI-produced citations and evidence — Connecticut and Florida" },
+  { "id": "uk", "name": "UK — the SRA, the courts and legal professional privilege" }
+ ],
+ "rows": [
+  {
+   "id": "gdpr-5-1-c", "regime": "gdpr",
+   "obligation": "Hold no more personal data than the purpose needs.",
+   "cite": { "label": "GDPR Art 5(1)(c) — data minimisation", "quote": "adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj", "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679", "via": "chrome" },
+   "feature": "The console takes nothing. No account, no upload, no telemetry: your files are read in the tab's memory and never sent.",
+   "proof": { "text": "{walk.bodyCalls.length} request bodies left the page on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "gdpr-5-1-f", "regime": "gdpr",
+   "obligation": "Process personal data securely, shut to anyone unauthorised.",
+   "cite": { "label": "GDPR Art 5(1)(f) — integrity and confidentiality", "quote": "processed in a manner that ensures appropriate security of the personal data, including protection against unauthorised or unlawful processing", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj", "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679", "via": "chrome" },
+   "feature": "There is no transit and no vendor copy to secure. The bundle is reviewed on the firm's own device, behind the firm's own controls.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }] }
+  },
+  {
+   "id": "gdpr-28-1", "regime": "gdpr",
+   "obligation": "Hand personal data only to processors that give sufficient guarantees.",
+   "cite": { "label": "GDPR Art 28(1) — processor", "quote": "the controller shall use only processors providing sufficient guarantees to implement appropriate technical and organisational measures", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj", "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679", "via": "chrome" },
+   "feature": "No one processes your files for you. The kernel runs on your device and no document ever reaches us, so the review engages no processor.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies: no third party received a file", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "gdpr-32-1", "regime": "gdpr",
+   "obligation": "Put technical measures in place that match the risk.",
+   "cite": { "label": "GDPR Art 32(1) — security of processing", "quote": "implement appropriate technical and organisational measures to ensure a level of security appropriate to the risk", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj", "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679", "via": "chrome" },
+   "feature": "Two measures, built in: processing that never leaves the device, and a hash-chained receipt in which a changed entry breaks every hash after it.",
+   "proof": { "text": "the receipt's hash chain was re-verified in the tab on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "step": "re-run the receipt in the tab: the chain is whole and every citation reads back" }] }
+  },
+  {
+   "id": "gdpr-44", "regime": "gdpr",
+   "obligation": "Send personal data outside the EU only under Chapter V's conditions.",
+   "cite": { "label": "GDPR Art 44 — transfers (Chapter V)", "quote": "Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj", "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679", "via": "chrome" },
+   "feature": "No transfer happens. The data stays on the device it is already on, so the review never reaches Chapter V.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls: nothing left the device", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }] }
+  },
+  {
+   "id": "aiact-annex-3-8", "regime": "aiact",
+   "obligation": "Know which side of the high-risk line you stand on. In justice, the Act's list covers AI used by, or on behalf of, a judicial authority.",
+   "cite": { "label": "AI Act Annex III, point 8(a)", "quote": "AI systems intended to be used by a judicial authority or on their behalf to assist a judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689", "via": "chrome" },
+   "feature": "No certificate is claimed. The quoted line is the test, and you place your own deployment against it. On either side of it, the console already carries the controls the Act asks of high-risk systems: the rows below.",
+   "proof": { "text": "the Regulation's own words, read back from EUR-Lex", "checks": [{ "cite": true }] }
+  },
+  {
+   "id": "aiact-12-1", "regime": "aiact",
+   "obligation": "A high-risk system must record its own events.",
+   "cite": { "label": "AI Act Art 12(1) — record-keeping", "quote": "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system.", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689", "via": "chrome" },
+   "feature": "The receipt is that record, and the kernel writes it, not a person: every decision an entry, in order, hash-chained, with the bundle, the brief and the engine named by hash.",
+   "proof": { "text": "{walk.receiptExport.entries} chained entries in the live receipt, and it re-ran clean", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptExport.entries", "min": 1 }, { "artifact": "walk", "step": "re-run the receipt in the tab: the chain is whole and every citation reads back" }] }
+  },
+  {
+   "id": "aiact-14-1", "regime": "aiact",
+   "obligation": "A high-risk system must be built so that people can oversee it while it runs.",
+   "cite": { "label": "AI Act Art 14(1) — human oversight", "quote": "can be effectively overseen by natural persons during the period in which they are in use", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689", "via": "chrome" },
+   "feature": "Every call is laid out with the exact lines it stands on. Where the evidence is only doubt, the kernel refuses to make the call and the document goes to a person.",
+   "proof": { "text": "live trace: “{walk.abstainTrace.reason}” — {walk.abstainTrace.call}", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "abstainTrace.reason", "expect": "it is marked privileged, but no lawyer is named in its address lines" }, { "artifact": "walk", "path": "abstainTrace.call", "expect": "For a person" }] }
+  },
+  {
+   "id": "aiact-14-4-d", "regime": "aiact",
+   "obligation": "The person overseeing it must be able to disregard, override or reverse its output.",
+   "cite": { "label": "AI Act Art 14(4)(d)", "quote": "to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", "read": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689", "via": "chrome" },
+   "feature": "Agree, send to a person, or overturn, on every document. The decision is chained onto the receipt under your name.",
+   "proof": { "text": "a reviewer's overturn was signed onto the live receipt, which still re-ran clean", "href": "data/walk.json", "checks": [{ "artifact": "walk", "step": "a reviewer overturns a call and it is signed onto the receipt chain" }] }
+  },
+  {
+   "id": "ct-4-9", "regime": "courts",
+   "obligation": "Connecticut Superior Court, in force 23 June 2026: whoever uses generative AI in a filed document must independently verify every citation, authority and piece of evidence it produced. The sanction can be nonsuit or default judgment.",
+   "cite": { "label": "Conn. Practice Book § 4-9(b), Connecticut Law Journal, June 23, 2026", "quote": ["shall independently verify all citations, legal authorities or evidence produced by generative AI", "may result in court-imposed sanctions, including, without limitation, the entry of a nonsuit or default judgment", "become effective upon publication in this Connecticut Law Journal on June 23, 2026"], "url": "https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf", "mirror": "https://web.archive.org/web/20261022120742/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf", "read": "https://web.archive.org/web/20261022120742id_/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf", "via": "curl" },
+   "feature": "The bundle kernel generates nothing. It quotes lines that exist in your documents, or it refuses. Every citation it shows is read back word for word, and the receipt lets you, or the court, run that check again.",
+   "scope": "evidence and document citations; legal authorities are checked outside this console",
+   "proof": { "text": "{walk.receiptCheck.citations} of {walk.receiptCheck.citations} citations read back word for word on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptCheck.clean", "expect": true }, { "artifact": "walk", "path": "receiptCheck.citations", "min": 1 }] }
+  },
+  {
+   "id": "fl-2-515", "regime": "courts",
+   "obligation": "Florida's courts, in force 15 June 2026: whoever signs a filing represents that its authorities exist and are accurately cited. Sanctions follow any filing that breaks that representation.",
+   "cite": { "label": "Fla. R. Gen. Prac. & Jud. Admin. 2.515(d)(2); In re Amendments, No. SC2026-0673 (Fla. May 28, 2026)", "quote": ["the legal authorities identified exist and are accurately cited", "impose sanctions for any filing inconsistent with this representation", "The amendments shall become effective June 15, 2026"], "url": "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf" },
+   "feature": "The same two tests, enforced by code on every citation the console makes: the cited lines must exist in your bundle and must read back exactly, or the call is refused. It quotes your documents and outputs no legal authorities, so nothing it produces can break that representation.",
+   "scope": "citations to the record; it outputs no legal authorities",
+   "proof": { "text": "{walk.receiptCheck.citations} of {walk.receiptCheck.citations} citations exist in the bundle and read back exactly on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptCheck.clean", "expect": true }, { "artifact": "walk", "path": "receiptCheck.citations", "min": 1 }] }
+  },
+  {
+   "id": "uk-sra-safeguards", "regime": "uk",
+   "obligation": "The SRA, 17 August 2026: client data put through AI must stay in a secure environment, away from unauthorised third parties and out of model training (Code of Conduct, paragraph 6.3).",
+   "cite": { "label": "SRA Warning notice: Misuse of AI (17 August 2026)", "quote": "client data remains within a secure environment, is not accessed by unauthorised third parties, is not used to train AI models", "url": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/" },
+   "feature": "The secure environment is your own machine. No third party receives the files, and nothing is sent that a model could be trained on.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls, {walk.bodyCalls.length} request bodies on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }, { "artifact": "walk", "path": "bodyCalls.length", "expect": 0 }] }
+  },
+  {
+   "id": "uk-privilege", "regime": "uk",
+   "obligation": "The Upper Tribunal: uploading confidential documents to an open AI tool puts them in the public domain, breaching confidentiality and waiving privilege.",
+   "cite": { "label": "UK v Secretary of State for the Home Department [2026] UKUT 81 (IAC), headnote 4", "quote": "Uploading confidential documents into an open-source AI tool, such as ChatGPT, is to place this information on the internet in the public domain, and thus to breach client confidentiality and waive legal privilege", "url": "https://caselaw.nationalarchives.gov.uk/ukut/iac/2026/81" },
+   "feature": "Privileged material is reviewed where it already sits. Nothing is transmitted, so there is no disclosure for privilege to be lost on.",
+   "proof": { "text": "{walk.offOrigin.length} off-origin calls: the privileged files never left the device", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "offOrigin.length", "expect": 0 }] }
+  },
+  {
+   "id": "uk-accountable", "regime": "uk",
+   "obligation": "You stay accountable for everything delivered to a client, AI or not, with human oversight and professional judgement in the loop.",
+   "cite": { "label": "SRA Warning notice: Misuse of AI (17 August 2026), summary", "quote": ["You remain accountable for all work and advice delivered to clients, whether or not AI has been used in its preparation.", "Appropriate human oversight, informed professional judgement"], "url": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/" },
+   "feature": "The console decides nothing for you. Each call arrives with its citation for you to check, doubt is sent to a person, and your agree, overturn or defer is recorded under your name.",
+   "proof": { "text": "a reviewer's overturn was signed onto the live receipt under the reviewer's name", "href": "data/walk.json", "checks": [{ "artifact": "walk", "step": "a reviewer overturns a call and it is signed onto the receipt chain" }] }
+  },
+  {
+   "id": "uk-sra-7-2", "regime": "uk",
+   "obligation": "Be able to justify your decisions and show your compliance.",
+   "cite": { "label": "SRA Code of Conduct for Solicitors, RELs, RFLs and RSLs, paragraph 7.2", "quote": "You are able to justify your decisions and actions in order to demonstrate compliance with your obligations under the SRA's regulatory arrangements.", "url": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/" },
+   "feature": "The receipt is the justification: which document, which call, which lines, under which brief, by which engine. It is chained, and anyone who holds the files can run it again.",
+   "proof": { "text": "{walk.receiptExport.entries} chained entries in the live receipt, and it re-ran clean", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptExport.entries", "min": 1 }, { "artifact": "walk", "step": "re-run the receipt in the tab: the chain is whole and every citation reads back" }] }
+  },
+  {
+   "id": "uk-ayinde", "regime": "uk",
+   "obligation": "The Divisional Court: generative tools may quote passages that are not in the source. Whoever relies on them must check, and answers to the court.",
+   "cite": { "label": "R (Ayinde) v London Borough of Haringey [2025] EWHC 1383 (Admin), paragraph 6", "quote": "They may purport to quote passages from a genuine source that do not appear in that source.", "url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383" },
+   "feature": "A quote that is not in the source cannot appear. Every quotation is lifted from your document by its address (document, page, line), and the receipt check reads each one back word for word.",
+   "scope": "citations to the documents you load",
+   "proof": { "text": "{walk.receiptCheck.citations} of {walk.receiptCheck.citations} citations read back word for word on the live walk", "href": "data/walk.json", "checks": [{ "artifact": "walk", "path": "receiptCheck.clean", "expect": true }, { "artifact": "walk", "path": "receiptCheck.citations", "min": 1 }] }
+  }
+ ],
+ "exposure": [
+  {
+   "id": "x-mata",
+   "claim": "The lawyers asked the chatbot whether its case was real. It told them its authorities were real. The court fined them $5,000.",
+   "cite": { "label": "Mata v. Avianca, Inc., No. 22-cv-1461 (S.D.N.Y. June 22, 2023), finding 45 and the order", "quote": ["Is Varghese a real case", "ChatGPT responded that it had supplied", "A penalty of $5,000 is jointly and severally imposed on Respondents"], "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_4.pdf" }
+  },
+  {
+   "id": "x-nodefence",
+   "claim": "“The AI said so” is no defence. The SRA says it in terms.",
+   "cite": { "label": "SRA Warning notice: Misuse of AI (17 August 2026)", "quote": "Reliance on an output of AI would not be a suitable defence in this scenario.", "url": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/" }
+  },
+  {
+   "id": "x-ayinde",
+   "claim": "In England the court's answer to false material runs from costs orders to contempt proceedings, referral to the regulator, and referral to the police.",
+   "cite": { "label": "R (Ayinde) v London Borough of Haringey [2025] EWHC 1383 (Admin), paragraph 23", "quote": "the court's powers include public admonition of the lawyer, the imposition of a costs order, the imposition of a wasted costs order, striking out a case, referral to a regulator, the initiation of contempt proceedings, and referral to the police", "url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383" }
+  },
+  {
+   "id": "x-unsend",
+   "claim": "A file that has been sent cannot be un-sent. The judiciary's own AI guidance tells judges to treat anything entered into a public AI chatbot as published to all the world.",
+   "cite": { "label": "Courts and Tribunals Judiciary, AI Guidance for Judicial Office Holders (October 2025)", "quote": "Any information that you input into a public AI chatbot should be seen as being published to all the world.", "url": "https://www.judiciary.uk/wp-content/uploads/2025/10/Artificial-Intelligence-AI-Guidance-for-Judicial-Office-Holders-1.pdf" }
+  },
+  {
+   "id": "x-privilege",
+   "claim": "Privilege does not come back. The SRA warns that once client material is shared this way, privilege may be permanently waived.",
+   "cite": { "label": "SRA Warning notice: Misuse of AI (17 August 2026)", "quote": "legal professional privilege may be permanently waived and unable to be recovered", "url": "https://www.sra.org.uk/solicitors/guidance/misuse-ai/" }
+  },
+  {
+   "id": "x-ct",
+   "claim": "Connecticut: skip the verification and the sanction can be the case itself, by nonsuit or default judgment.",
+   "cite": { "label": "Conn. Practice Book § 4-9(b), Connecticut Law Journal, June 23, 2026", "quote": "may result in court-imposed sanctions, including, without limitation, the entry of a nonsuit or default judgment", "url": "https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf", "mirror": "https://web.archive.org/web/20261022120742/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf", "read": "https://web.archive.org/web/20261022120742id_/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf", "via": "curl" }
+  },
+  {
+   "id": "x-fl",
+   "claim": "Florida: reprimand, contempt, striking of the document, dismissal, costs and fees, for any filing that breaks the signer's representation.",
+   "cite": { "label": "In re Amendments to Fla. R. Gen. Prac. & Jud. Admin. 2.515, No. SC2026-0673 (Fla. May 28, 2026)", "quote": "sanctions may include reprimand, contempt, striking of the document, dismissal of proceedings, costs, attorneys' fees, or other sanctions", "url": "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf" }
+  }
+ ]
+}

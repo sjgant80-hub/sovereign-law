@@ -10,6 +10,7 @@ const PASS = () => ({
   s3: { shownOnPage: true, reds: [{ id: 'privilege-P1' }, { id: 'defensible-key' }] },
   s4: { contactFields: ['name', 'firm', 'email'], clientDataFields: 0 },
   s5: { pageLaw: 'pass', credits: 2, hedging: 0, pricing: 0, demo: 0 },
+  s6: { rows: 16, shown: 16, proven: 16, unbacked: 0, withheld: 0 },
   kernel: { files: 26, byteIdentical: 26 },
   sample: { docs: 54, citations: 70, invented: 0 },
 });
@@ -20,16 +21,16 @@ const idPass = (run) => Object.fromEntries(K.verdicts(run).map((v) => [v.id, v.p
 test('with no run every claim is pending and there are no receipts', () => {
   for (const bad of [null, undefined, 7, 'x', {}, [], { s1: {}, s5: {} }, { format: 'x', s1: {}, s5: {} }, { format: 'sovereign-law-run/1', s5: {} }, { format: 'sovereign-law-run/1', s1: {} }, { format: 'sovereign-law-run/1', s1: [], s5: {} }, { format: 'sovereign-law-run/1', s1: 7, s5: {} }]) {
     const v = K.verdicts(bad);
-    assert.deepEqual(v.map((x) => x.pass), [null, null, null, null, null], JSON.stringify(bad));
+    assert.deepEqual(v.map((x) => x.pass), [null, null, null, null, null, null], JSON.stringify(bad));
     for (const x of v) assert.equal(x.result, 'the run has not been made');
     assert.deepEqual(K.receipts(bad), [], JSON.stringify(bad));
   }
   assert.deepEqual(K.verdicts(null).map((v) => [v.id, v.name, v.bar]), K.CLAIMS.map((c) => [c.id, c.name, c.bar]));
-  assert.deepEqual(K.verdicts(null).map((v) => v.id), ['S1', 'S2', 'S3', 'S4', 'S5']);
+  assert.deepEqual(K.verdicts(null).map((v) => v.id), ['S1', 'S2', 'S3', 'S4', 'S5', 'S6']);
 });
 
-test('a fully-passing run passes all five', () => {
-  assert.deepEqual(idPass(PASS()), { S1: true, S2: true, S3: true, S4: true, S5: true });
+test('a fully-passing run passes all six', () => {
+  assert.deepEqual(idPass(PASS()), { S1: true, S2: true, S3: true, S4: true, S5: true, S6: true });
 });
 
 test('S1 the working tool is real and sovereign', () => {
@@ -86,13 +87,29 @@ test('S5 the page passes the page law', () => {
   assert.equal(V(with_('s5', { pageLaw: 'x' })).S5.result.startsWith('page law x;'), true);
 });
 
+test('S6 every compliance row is proven on the record', () => {
+  assert.equal(idPass(with_('s6', { proven: 15 })).S6, false, 'one unproven row fails');
+  assert.equal(idPass(with_('s6', { withheld: 1 })).S6, false, 'a withheld row fails');
+  assert.equal(idPass(with_('s6', { shown: 0, proven: 0 })).S6, false, 'an empty matrix is not a pass');
+  assert.equal(idPass(with_('s6', { shown: 2.5, proven: 2.5 })).S6, false, 'a count is a whole number');
+  assert.equal(idPass(with_('s6', { shown: 17, proven: 16 })).S6, false);
+  const noS6 = PASS(); delete noS6.s6;
+  assert.equal(idPass(noS6).S6, false, 'a run that never measured the matrix does not pass it');
+  assert.equal(V(PASS()).S6.result, '16 of 16 obligations proven on the record, each quoting a verified primary source; 0 withheld');
+  assert.equal(V(with_('s6', { proven: 15, withheld: 2 })).S6.result, '15 of 16 obligations proven on the record, each quoting a verified primary source; 2 withheld');
+  assert.equal(V(noS6).S6.result, '? of ? obligations proven on the record, each quoting a verified primary source; ? withheld');
+});
+
 test('receipts are the page\'s headline numbers, each from the run', () => {
   assert.deepEqual(K.receipts(PASS()), [
     { was: 'off-origin', now: '0', label: 'calls carrying your file, measured in headless Chrome' },
     { was: 'quoted or refused', now: '70', label: 'citations in the sample review, each read back from the page and line, 0 invented' },
     { was: 'byte-for-byte', now: '26/26', label: 'Defensible kernel files identical to the live product' },
     { was: 'sourced', now: '12/12', label: 'numbers on the page that trace to a gated result or cited fact' },
+    { was: 'obligations', now: '16/16', label: 'compliance rows proven on the record, each quoting a verified primary source' },
   ]);
+  assert.equal(K.receipts(with_('s6', { proven: undefined })).some((r) => r.was === 'obligations'), false, 'the matrix row needs both proven and shown');
+  assert.equal(K.receipts(with_('s6', { shown: undefined })).some((r) => r.was === 'obligations'), false);
   assert.equal(K.receipts(with_('sample', { invented: 2 }))[1].label.endsWith(', 2 invented'), true);
   // every receipt row is guarded: a missing half of a pair drops that row (no "26/undefined")
   assert.equal(K.receipts(with_('kernel', { files: undefined })).some((r) => r.was === 'byte-for-byte'), false, 'kernel needs both files and byteIdentical');

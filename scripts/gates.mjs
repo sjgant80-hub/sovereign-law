@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 export const GATED = [
   ['src/claims.mjs', ['test/claims.test.mjs']],
+  ['src/matrix.mjs', ['test/matrix.test.mjs']],
   ['genome/cell.mjs', ['test/page.test.mjs']],
 ];
 export const NOTHING_TO_MUTATE = {

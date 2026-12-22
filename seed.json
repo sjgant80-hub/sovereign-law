@@ -5,7 +5,7 @@
  "purpose": "The AI a law firm can actually use on real client files — sovereign, provable, never invents. Built from the house standard: its claims are registered before the run, its page re-derives every number, and a failed claim stays on the page.",
  "lane": {
   "id": "sovereign-law-claims",
-  "accepts": "a recorded run of the console: the measured result for each of the five claims (S1-S5)",
+  "accepts": "a recorded run of the console: the measured result for each of the six claims (S1-S6)",
   "refuses": "anything that is not a sovereign-law run"
  },
  "interface": {
@@ -13,7 +13,7 @@
   "out": "verified when every claim passes on the run; unverified when any fails; refused when what is given is not a run"
  },
  "judge": {
-  "what": "a run is verified only when every one of the five claims (S1-S5) passes on it",
+  "what": "a run is verified only when every one of the six claims (S1-S6) passes on it",
   "run": "node genome/judge.mjs",
   "cases": {
    "good": {
@@ -63,6 +63,13 @@
      "docs": 54,
      "citations": 9,
      "invented": 0
+    },
+    "s6": {
+     "rows": 16,
+     "shown": 16,
+     "proven": 16,
+     "unbacked": 0,
+     "withheld": 0
     }
    },
    "bad": {
@@ -112,6 +119,13 @@
      "docs": 54,
      "citations": 9,
      "invented": 0
+    },
+    "s6": {
+     "rows": 16,
+     "shown": 16,
+     "proven": 16,
+     "unbacked": 0,
+     "withheld": 0
     }
    }
   }
@@ -165,6 +179,13 @@
     "docs": 54,
     "citations": 9,
     "invented": 0
+   },
+   "s6": {
+    "rows": 16,
+    "shown": 16,
+    "proven": 16,
+    "unbacked": 0,
+    "withheld": 0
    }
   },
   "outOfLane": {

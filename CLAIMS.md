@@ -12,7 +12,7 @@ The engine is not new. The **Defensible** disclosure kernel is vendored into thi
 in the tab. The **privilege** matter-reader is embedded live from the same origin. The console
 imports them; it reimplements nothing.
 
-The five claims and their pass marks, fixed before the run and frozen by `SEAL.json`:
+The six claims and their pass marks, fixed before the run and frozen by `SEAL.json`:
 
 | | Claim | Passes when |
 | --- | --- | --- |
@@ -21,10 +21,31 @@ The five claims and their pass marks, fixed before the run and frozen by `SEAL.j
 | **S3** | The open reds are shown, not hidden | The products' open reds — the privilege reader's P1 near-miss and Defensible's weak key-document class — appear on the page, in red. |
 | **S4** | No client data is captured | The contact path collects only name, firm and email to start a conversation; no field takes a client's file or matter detail. |
 | **S5** | The page passes the page law | The live page passes `preflight --page`: both credits verbatim, no pricing, no hedging, no demo framing, the working tool is the first screen. |
+| **S6** | Every compliance row is proven on the record | Every obligation shown in the compliance matrix quotes a primary source that was **verified against that source** (`data/cites.json`), and its proof resolves against a **recorded artifact** (the live walk, the gate record, the kernel hashes). No row is unbacked; none is withheld. |
 
 Each claim is ruled on by `src/claims.mjs` from the recorded run in `data/run.json`, with the
 same gated code the page runs in the browser. A claim with no run behind it reads "sealing now",
 never a pass. A failed claim is kept on the page, in red.
+
+## The compliance matrix is an engine, and its data is checked
+
+The matrix is rendered by `src/matrix.mjs` (mutation-gated) from obligation sets that are **data**
+(`data/regimes/<id>.json`): for each obligation, its regime, the quoted words of its primary source,
+the console feature that answers it, and a proof. Two rules are in the code, not in the copy:
+
+- **A statement that cannot be verified does not go on the page.** `scripts/verify-cites.mjs` reads
+  every primary source (PDFs through the estate's own reader, EUR-Lex through headless Chrome) and
+  looks for the exact quoted words. A row whose quotes are not on record as found is withheld.
+- **A proof cell shows only what the record holds.** Its numbers are read from the artifact; a check
+  the record does not meet shows the row as not proven, never as a pass.
+
+A new regime is a new data file named in `data/regimes/index.json`. The engine is not touched.
+
+What the matrix does not say: it does not certify a firm's compliance, and it claims no
+classification under the EU AI Act. Each row states one obligation, the feature that answers it, the
+scope of that answer, and where to check it. The court rules on AI output concern legal authorities
+(Florida) and citations, authorities and evidence (Connecticut); the console cites the record, the
+documents the solicitor loads, and outputs no legal authorities. Each of those rows says so.
 
 ## The open reds, stated plainly
 
