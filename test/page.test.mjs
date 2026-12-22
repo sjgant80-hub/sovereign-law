@@ -23,6 +23,15 @@ test('the page meets the house standard: the ship gate', () => {
   assert.equal(r.pass, true, r.rules.filter((x) => !x.pass).map((x) => `${x.id} ${x.name}: ${x.why}`).join(' | '));
 });
 
+test('the privilege red is counted on the questions the matter files answer, with the numbers of privilege\'s own record', () => {
+  const reds = (html.match(/<section[^>]*\sid="reds"[\s\S]*?<\/section>/) || [''])[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.ok(reds.includes('fresh questions the matter files answer'), 'the red does not say which questions it is counted on');
+  assert.ok(!/\bof 98\b/.test(reds), 'the red is counted on all 98 questions, 40 of which the files do not answer');
+  // once a run has read privilege's own record, the sentence must carry exactly its numbers
+  const src = ((((JSON.parse(read('data/run.json')).s3 || {}).reds || []).find((r) => r.id === 'privilege-P1')) || {}).source;
+  if (src) assert.ok(reds.includes(`was right on ${src.right} of the ${src.of} fresh questions the matter files answer, against a ${src.bar} bar`), 'the red does not carry the numbers the run read from privilege\'s record');
+});
+
 test('nothing on the page is dead: every button is wired, every link on the page has somewhere to go', () => {
   // every button is wired in the baked page script (app.js) or in the working console's own module (console.mjs)
   const template = read('page/template.html'), app = read('page/app.js'), consoleJs = read('page/console.mjs'), wired = `${app}\n${consoleJs}`, ids = [...template.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);

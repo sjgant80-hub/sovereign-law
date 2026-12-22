@@ -12,11 +12,11 @@
   "25": "this build: 25 Defensible kernel files vendored and checked byte-for-byte against the committed live product (VENDOR-HASHES.json)",
   "30": "this run: not-relevant documents in the sample review (data/run.json)",
   "35": "defensible sealed run D5: 35 planted key documents",
-  "48": "privilege sealed run r5: the reader answered 48 of 98 fresh questions correctly (RESULT.md, data/run-r5-verifier.json)",
-  "50": "privilege P1 bar: 50 correct answers required (claims, data/run-r5-verifier.json)",
+  "48": "privilege sealed run r5: the reader was right (the right clause, with the key fact) on 48 of the 58 fresh questions the matter files answer (privilege data/run-r5-verifier.json p1.rightAnswer; RESULT.md)",
+  "50": "privilege P1 bar: at least 85% of the 58 questions the files answer, which is 50 (privilege src/claims.mjs BARS.rightClause; RESULT.md)",
   "54": "this build: the sample disclosure bundle holds 54 documents (sample/manifest.json)",
+  "58": "privilege sealed run r5: 58 of its 98 fresh questions are ones the matter files answer; the other 40 they do not (privilege data/run-r5-verifier.json p1.n, p2.n)",
   "70": "this run: citations produced reviewing the 54-document sample (data/run.json, data/walk.json)",
-  "98": "privilege sealed run r5: 58 + 40 fresh questions",
   "591": "defensible sealed run D2: 591 of 591 citations read back word for word, 0 invented (data/run.json)"
  },
  "structural": {

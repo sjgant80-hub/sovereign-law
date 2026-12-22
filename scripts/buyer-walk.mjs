@@ -3,7 +3,7 @@
 // defect a real buyer would hit; it is listed, not hidden. (Personas: managing partner, COLP / risk partner, CTO / CISO.)
 //   node scripts/buyer-walk.mjs --url <url> [--out <file.json>]
 import { chrome } from './chrome.mjs';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
 const URL_ = arg('--url', 'https://sjgant80-hub.github.io/sovereign-law/index.html');
@@ -120,7 +120,9 @@ try {
   result.exposure = ex;
   if (ex.n < 5 || ex.cited !== ex.n) gap('board', `the exposure list has ${ex.n} items, ${ex.cited} with a quoted primary source`); else ok('board', `${ex.n} real exposures, each quoted from its primary source`);
   if (!await c.run('/cannot quote what is not there/.test(document.querySelector("#about h2").textContent)')) gap('partner', 'the case does not lead with the wedge'); else ok('partner', 'the case leads with the wedge');
-  if (!await c.run('/RED|open red/.test(document.querySelector("#reds").textContent) && /48/.test(document.querySelector("#reds").textContent) && /35/.test(document.querySelector("#reds").textContent)')) gap('board', 'the open reds are not visible'); else ok('board', 'the open reds are still on the page (48 of 98; 3 of 35)');
+  // the privilege red must carry the numbers the run recorded from privilege's own record (how many the files answer, how many right, the bar)
+  const pr = ((JSON.parse(readFileSync('data/run.json', 'utf8')).s3.reds || []).find((r) => r.id === 'privilege-P1') || {}).source;
+  if (!pr || !await c.run(`(() => { const t = document.querySelector("#reds").textContent.replace(/\\s+/g, " "); return /RED|open red/.test(t) && t.includes("was right on ${pr.right} of the ${pr.of} fresh questions the matter files answer, against a ${pr.bar} bar") && /3 of 35/.test(t); })()`)) gap('board', 'the open reds are not visible, or the privilege red does not carry the numbers of its own record'); else ok('board', `the open reds are still on the page (${pr.right} of the ${pr.of} questions the files answer, bar ${pr.bar}; 3 of 35)`);
 
   // a phone: nothing in the matrix may push the page sideways
   await c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });

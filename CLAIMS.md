@@ -49,14 +49,23 @@ documents the solicitor loads, and outputs no legal authorities. Each of those r
 
 ## The open reds, stated plainly
 
-- The privilege reader answered **48 of 98** fresh questions correctly against a **50** bar — a
-  RED. The rule-based reader ships today, and it quotes the clause or refuses rather than guess.
+- The privilege reader was right on **48 of the 58** fresh questions the matter files answer,
+  against a **50** bar — a RED. The rule-based reader ships today, and it quotes the clause or
+  refuses rather than guess.
 - On Defensible's planted key documents, **25 of 35** reached a person but only **3 of 35** were
   named "key" — the key-document class is the weak one, shown in red while a meaning reader is
   built for it.
 
 Everything else in the sealed runs passed: 591 of 591 citations read back word for word, 0
 invented, and the receipt re-ran byte-for-byte across 1, 4 and 8 workers.
+
+**Corrected on 22 December 2026.** The first red above read "48 of 98". Privilege's sealed set is
+98 fresh questions: 58 the matter files answer and 40 they do not. The reader was right on 48 of
+the 58, and the 50 bar is set on those 58 (at least 85% of them); of the other 40 it refused 37,
+which passes its own bar. The numbers are privilege's own record
+(`data/run-r5-verifier.json` and `src/claims.mjs` in that repository), and
+`scripts/record-run.mjs` now reads them from there instead of from a typed sentence. No claim and
+no pass mark of this build changed; `SEAL.json` was re-made for this one sentence.
 
 ## What this is not
 
