@@ -43,6 +43,12 @@
 .sl-sign{font:0.85rem/1 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.4rem;padding:.35rem .5rem}
 .sl-reviewer-lab{font:600 .85rem/1.4 var(--sans);color:var(--muted);display:flex;gap:.5rem;align-items:center}
 #sl-reviewer{font:0.95rem/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .7rem;min-width:14rem}
+.sl-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.3rem 0}
+@media(max-width:760px){.sl-layers{grid-template-columns:1fr}}
+.sl-layer{border:1px solid var(--line);border-radius:.8rem;background:linear-gradient(180deg,var(--panel),var(--bg2));padding:1.1rem}
+.sl-layer b{display:block;margin:.55rem 0 .3rem;font:600 1.1rem/1.2 var(--sans);color:var(--ink)}
+.sl-layer p{color:var(--muted);font-size:.92rem;margin:0}
+.sl-layer.fire{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,207,106,.35)}
 .sl-matter-frame{border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--bg);min-height:72vh}
 .sl-matter-frame iframe{width:100%;height:78vh;border:0;display:block}
 .sl-note{color:var(--muted);font-size:.86rem}
@@ -164,7 +170,21 @@
   </div>
 </section>
 
-<section class="pad" id="about">
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works — why a cleverer model still can't leak or fabricate here</p>
+    <h2 class="claim reveal">Three separate authorities. <b>The intelligence never writes the verdict.</b></h2>
+    <div class="sl-layers reveal">
+      <div class="sl-layer"><span class="tag cy">1 · proposes</span><b>Intelligence</b><p>A model reads for meaning and suggests what is relevant or privileged — it can be clever, it can be wrong. Live in the privilege reader; for bundles today it proposes from your brief's terms, with a meaning reader on the way.</p></div>
+      <div class="sl-layer fire"><span class="tag gd">2 · verifies — the firewall</span><b>Evidence</b><p>The gated kernel checks that every citation exists and holds the term it stands on, and refuses the unsupported. The intelligence layer never writes the verdict.</p></div>
+      <div class="sl-layer"><span class="tag cy">3 · decides</span><b>Authority</b><p>The solicitor signs the call or defers it. The receipt records who decided.</p></div>
+    </div>
+    <p class="reveal">Traced on one real document: an email in the sample is stamped "Privileged and confidential" but names no lawyer in its address lines.</p>
+    <p class="reveal">The surface proposes privileged; the kernel refuses to let that stand and abstains — "marked privileged, but no lawyer is named" — and sends it to a person. A stamp alone never makes it privileged here.</p>
+  </div>
+</section>
+
+<section class="pad alt" id="about">
   <div class="wrap">
     <p class="kline reveal">The case, for the people who have to buy it</p>
     <h2 class="claim reveal">Everything a buyer needs is <b>one click away.</b></h2>
@@ -215,7 +235,7 @@
   </div>
 </section>
 
-<section class="pad alt" id="contact">
+<section class="pad" id="contact">
   <div class="wrap">
     <p class="kline reveal">Start a conversation</p>
     <h2 class="claim reveal">Talk to us about a pilot.</h2>
