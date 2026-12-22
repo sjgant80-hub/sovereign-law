@@ -20,7 +20,14 @@
   "reds": [
    {
     "id": "privilege-P1",
-    "text": "the privilege reader answered 48 of 98 fresh questions correctly against a 50 bar"
+    "text": "the privilege reader was right on 48 of the 58 fresh questions the matter files answer, against a 50 bar",
+    "source": {
+     "right": 48,
+     "of": 58,
+     "bar": 50,
+     "record": "https://sjgant80-hub.github.io/privilege/data/run-r5-verifier.json",
+     "passMark": "https://sjgant80-hub.github.io/privilege/src/claims.mjs"
+    }
    },
    {
     "id": "defensible-key",
@@ -64,7 +71,7 @@
   "reviewed": 54,
   "citations": 70,
   "invented": 0,
-  "reviewMs": 38,
+  "reviewMs": 26,
   "by": {
    "Privileged": 4,
    "Key document": 1,

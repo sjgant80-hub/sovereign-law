@@ -16,7 +16,7 @@
   "call": "For a person",
   "reason": "it is marked privileged, but no lawyer is named in its address lines"
  },
- "reviewMs": 38,
+ "reviewMs": 26,
  "resultExport": {
   "format": "sovereign-law-result/1",
   "matter": "Westbrook Marine Engineering Ltd v Corvane Offshore plc",
@@ -30,10 +30,7 @@
   "bundleHash": true
  },
  "exportStatus": "Receipt re-runs clean on this device: the hash chain is whole and all 70 citations read back word for word from your bundle.",
- "downloads": [
-  "downloads.htm",
-  "downloads.htm.crdownload"
- ],
+ "downloads": [],
  "receiptCheck": {
   "citations": 70,
   "clean": true
@@ -45,7 +42,7 @@
   "reviewer": "A. Reviewer",
   "chained": true
  },
- "bundleRequests": 68,
+ "bundleRequests": 67,
  "offOrigin": [],
  "bodyCalls": [],
  "matterIframeSrc": "https://sjgant80-hub.github.io/privilege/",
