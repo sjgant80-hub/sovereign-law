@@ -11,8 +11,8 @@
   "walkSteps": "18/18"
  },
  "s2": {
-  "numbers": 48,
-  "sourced": 48,
+  "numbers": 53,
+  "sourced": 53,
   "invented": 0
  },
  "s3": {
@@ -47,12 +47,12 @@
   "measuredOn": "https://sjgant80-hub.github.io/sovereign-law/"
  },
  "s6": {
-  "rows": 16,
-  "shown": 16,
+  "rows": 27,
+  "shown": 27,
   "withheld": 0,
-  "proven": 16,
+  "proven": 27,
   "unbacked": 0,
-  "regimes": 4
+  "regimes": 6
  },
  "kernel": {
   "files": 25,
@@ -64,7 +64,7 @@
   "reviewed": 54,
   "citations": 70,
   "invented": 0,
-  "reviewMs": 104,
+  "reviewMs": 34,
   "by": {
    "Privileged": 4,
    "Key document": 1,
