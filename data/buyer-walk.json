@@ -2,8 +2,173 @@
  "url": "https://sjgant80-hub.github.io/sovereign-law/index.html",
  "links": [
   "https://sjgant80-hub.github.io/privilege/",
+  "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+  "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+  "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+  "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+  "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+  "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+  "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+  "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+  "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+  "https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf",
+  "https://web.archive.org/web/20261022120742/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf",
+  "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf",
+  "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+  "https://caselaw.nationalarchives.gov.uk/ukut/iac/2026/81",
+  "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+  "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/",
+  "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+  "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_4.pdf",
+  "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_4.pdf",
+  "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+  "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+  "https://www.judiciary.uk/wp-content/uploads/2025/10/Artificial-Intelligence-AI-Guidance-for-Judicial-Office-Holders-1.pdf",
+  "https://www.sra.org.uk/solicitors/guidance/misuse-ai/",
+  "https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf",
+  "https://web.archive.org/web/20261022120742/https://www.jud.ct.gov/legalresources/Docs/LJDocs/Misc/2026/26/pblj_8752.pdf",
+  "https://flcourts-media.flcourts.gov/content/download/2489374/opinion/Opinion_SC2026-0673.pdf",
   "https://www.ai-nativesolutions.com/"
  ],
+ "matrix": {
+  "groups": 4,
+  "rows": 16,
+  "bad": {
+   "noCite": 0,
+   "noQuote": 0,
+   "unproven": 0,
+   "noRecord": 0,
+   "notHttps": 0
+  },
+  "line": "16 obligations · 4 regimes · 16 proven on the record · 0 unbacked",
+  "scoped": [
+   "Scope: evidence and document citations; legal authorities are checked outside this console",
+   "Scope: citations to the record; it outputs no legal authorities",
+   "Scope: citations to the documents you load"
+  ]
+ },
+ "chips": [
+  {
+   "k": "chip.cites",
+   "t": "70 of 70 citations read back",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.receipt",
+   "t": "55 chained entries · re-run clean",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.refusal",
+   "t": "live refusal: For a person",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.law",
+   "t": "16 of 16 obligations proven",
+   "href": "#law"
+  },
+  {
+   "k": "chip.docs",
+   "t": "54 documents reviewed in 104 ms",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.cites",
+   "t": "70 of 70 citations read back",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.receipt",
+   "t": "55 chained entries · re-run clean",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.law",
+   "t": "16 of 16 obligations proven",
+   "href": "#law"
+  },
+  {
+   "k": "chip.offorigin",
+   "t": "0 off-origin calls · 0 request bodies",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.kernel",
+   "t": "25 kernel files byte-identical",
+   "href": "kernels/defensible/VENDOR-HASHES.json"
+  },
+  {
+   "k": "chip.offorigin",
+   "t": "0 off-origin calls · 0 request bodies",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.refusal",
+   "t": "live refusal: For a person",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.gate",
+   "t": "mutation gate 97/97",
+   "href": "data/gates.json"
+  },
+  {
+   "k": "chip.walk",
+   "t": "18/18 live checks pass",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.offorigin",
+   "t": "0 off-origin calls · 0 request bodies",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.receipt",
+   "t": "55 chained entries · re-run clean",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.gate",
+   "t": "mutation gate 97/97",
+   "href": "data/gates.json"
+  },
+  {
+   "k": "chip.offorigin",
+   "t": "0 off-origin calls · 0 request bodies",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.receipt",
+   "t": "55 chained entries · re-run clean",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.offorigin",
+   "t": "0 off-origin calls · 0 request bodies",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.gate",
+   "t": "mutation gate 97/97",
+   "href": "data/gates.json"
+  },
+  {
+   "k": "chip.walk",
+   "t": "18/18 live checks pass",
+   "href": "data/walk.json"
+  },
+  {
+   "k": "chip.law",
+   "t": "16 of 16 obligations proven",
+   "href": "#law"
+  }
+ ],
+ "exposure": {
+  "n": 7,
+  "cited": 7
+ },
+ "mobileOverflow": 0,
  "gaps": [],
  "offOrigin": 0,
  "offData": 0,

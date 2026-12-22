@@ -966,7 +966,9 @@ async function law() {
   const R = MATRIX.resolve(sets, artifacts, cites);
   S.law = R.summary;
   $('lawline').innerHTML = esc(MATRIX.summaryLine(R.summary));
+  const wasOpen = [...document.querySelectorAll('#matrix details')].map((d) => d.open);   // a group the reader has already opened stays open
   $('matrix').innerHTML = MATRIX.render(R) || SEALING;
+  [...document.querySelectorAll('#matrix details')].forEach((d, i) => { if (wasOpen[i]) d.open = true; });
   $('exposure').innerHTML = MATRIX.renderExposure(sets, cites);
   const filled = MATRIX.fillAll(chips && chips.chips, { ...artifacts, law: R.summary });
   for (const [k, t] of Object.entries(filled)) for (const el of document.querySelectorAll(`[data-bind="chip.${k}"]`)) el.textContent = t === null ? 'sealing now' : t;
