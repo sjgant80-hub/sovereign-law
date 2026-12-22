@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { page, KERNELS, body } from '../scripts/make-page.mjs';
 import STANDARD from '../vendor/house/standard.mjs';
 import { judge, inLane } from '../genome/cell.mjs';
+import CLAIMS_KERNEL from '../src/claims.mjs';
 
 const root = new URL('..', import.meta.url), ROOT = fileURLToPath(root).replace(/[\\/]$/, '');
 const read = (p) => readFileSync(new URL(p, root), 'utf8').split('\r\n').join('\n');
@@ -30,6 +31,14 @@ test('the privilege red is counted on the questions the matter files answer, wit
   // once a run has read privilege's own record, the sentence must carry exactly its numbers
   const src = ((((JSON.parse(read('data/run.json')).s3 || {}).reds || []).find((r) => r.id === 'privilege-P1')) || {}).source;
   if (src) assert.ok(reds.includes(`was right on ${src.right} of the ${src.of} fresh questions the matter files answer, against a ${src.bar} bar`), 'the red does not carry the numbers the run read from privilege\'s record');
+});
+
+test('the page states as many claims as the kernel rules on', () => {
+  const W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], n = W[CLAIMS_KERNEL.CLAIMS.length], cap = n[0].toUpperCase() + n.slice(1);
+  const text = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.ok(text.includes(`${cap} claims, their pass marks fixed before the run.`), `the heading over the claims does not say ${n}`);
+  assert.ok(text.includes(`rules on every one of the ${n} claims`), `the glass does not say ${n} claims`);
+  for (const w of W) if (w !== n) assert.ok(!new RegExp(`\\b${w} claims\\b`, 'i').test(text), `the page says "${w} claims"; the kernel rules on ${n}`);
 });
 
 test('nothing on the page is dead: every button is wired, every link on the page has somewhere to go', () => {
