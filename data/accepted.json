@@ -1,7 +1,12 @@
 [
- {
-  "path": ".github/workflows/gate.yml",
-  "primitive": "git-sha1",
-  "why": "GitHub can pin an Action only by its commit id: git's hash, hardened against collisions, the strongest pin GitHub offers. The pin is one exact commit of the gate, never a moving tag. Move to a content-hash pin when GitHub supports one."
- }
+  {
+    "path": ".github/workflows/gate.yml",
+    "primitive": "git-sha1",
+    "why": "GitHub can pin an Action only by its commit id: git's hash, hardened against collisions, the strongest pin GitHub offers. The pin is one exact commit of the gate, never a moving tag. Move to a content-hash pin when GitHub supports one."
+  },
+  {
+    "path": "kernels/store/vendor/seam/crossing.mjs",
+    "primitive": "ed25519",
+    "why": "Not used here. This file is the sending half of the seam, vendored whole for its quote check and its seal. It can also check an Ed25519 signature on a far end's receipt, and nothing in this product calls that: the record sends nothing, receives nothing and signs nothing, and each line is held by SHA-256. When the seam moves to ML-DSA-65 in dsi-bridge, the new file comes here with it."
+  }
 ]
