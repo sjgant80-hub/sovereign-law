@@ -10,6 +10,7 @@ import { reviewBundle } from '../kernels/defensible/src/review.mjs';
 import { makeReceipt, verifyReceipt, verifyAgainst, sign } from '../kernels/defensible/src/receipt.mjs';
 import { normalize } from '../kernels/defensible/src/protocol.mjs';
 import { sha256, hex } from '../kernels/defensible/vendor/light/sha256.mjs';
+import { mountRecord } from '../kernels/store/record/panel.mjs';
 
 const $ = (id) => document.getElementById(id);
 const te = new TextEncoder();
@@ -108,6 +109,7 @@ function onSign(e) {
   if (!v) delete S.signoffs[doc];
   else { const [action, call] = v.split(':'); S.signoffs[doc] = { action, call: call || null }; }
   signStatus();
+  if (S.record) S.record.refresh();
 }
 function signoffList() { return Object.entries(S.signoffs).filter(([, v]) => v && v.action); }
 function signStatus() {
@@ -135,6 +137,7 @@ function download(name, text, type) {
 function setExportState() {
   const on = !!(S.result && S.result.ok);
   for (const id of ['sl-export-results', 'sl-export-receipt', 'sl-copy', 'sl-verify', 'sl-save']) { const el = $(id); if (el) el.disabled = !on; }
+  if (S.record) S.record.refresh();
 }
 async function buildReceipt() {
   if (S.receipt) return S.receipt;
@@ -170,6 +173,17 @@ function saveLocal() {
   if (!S.result) return;
   try { localStorage.setItem('sovereign-law:last', JSON.stringify({ at: Date.now(), matter: readBrief().matter, summary: S.result.summary })); exportStatus('Saved a record of this review in this browser only.'); } catch { exportStatus('This browser would not save locally.', true); }
 }
+
+// ---- the shared record: the lines a key or responsive call stands on, unless the solicitor overturned it or sent it to a person. A privileged
+// document is never put in it: a record can be downloaded and passed on ----
+const pageText = (doc, page) => { const d = S.bundle && S.bundle.docs.find((x) => x.id === doc), p = d && d.pages[page - 1]; return p ? p.lines.join('\n') : ''; };
+function provedLines() {
+  if (!S.result || !S.result.ok) return [];
+  const matter = readBrief().matter;
+  return S.result.findings.filter((f) => ['key', 'responsive'].includes(f.call) && !['overturn', 'defer'].includes((S.signoffs[f.doc] || {}).action))
+    .flatMap((f) => (f.basis || []).map((c) => ({ product: 'Sovereign Law', about: `${matter}: ${(f.name || f.doc).split('/').pop()}`, says: `was called ${CALL[f.call].lab.toLowerCase()} on the line`, quote: c.text, source: pageText(c.doc, c.page), where: `${f.name || f.doc}, page ${c.page}` })));
+}
+const loadedPages = () => (S.bundle ? S.bundle.docs : []).flatMap((d) => d.pages.map((p) => ({ where: `${d.name}, page ${p.n}`, text: p.lines.join('\n') })));
 
 // ---- the sample: one click, the real kernel on a real (synthetic) bundle, so a cold visitor sees it work ----
 async function loadSample() {
@@ -236,6 +250,7 @@ function init() {
   if ($('sl-findings')) $('sl-findings').addEventListener('change', onSign);
   if ($('sl-reviewer')) $('sl-reviewer').addEventListener('input', signStatus);
   renderFileList(); setExportState(); showBrief();
+  S.record = mountRecord({ el: $('sl-record'), product: 'Sovereign Law', lines: provedLines, pages: loadedPages, owner: () => readBrief().matter || '' });
   window.__console = { S, runReview, loadSample, showTab, readBrief };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

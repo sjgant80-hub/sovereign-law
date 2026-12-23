@@ -14,6 +14,8 @@ The working tool is the first screen. Below it, one click away: the **compliance
 (obligation → the feature that answers it → the proof you can check) and the **proof-backed case**
 (every claim with its record beside it).
 
+**Keep what you proved.** Save the proved lines to one record per client or company, shared by Sovereign Compliance and Sovereign Law in your own browser. Look a line up later, check it against the files again, download it or delete it. The record is `kernels/store/`, byte for byte from [assertion-store](https://github.com/sjgant80-hub/assertion-store).
+
 ## It is a console over real products, not a new model
 
 - **Defensible** (disclosure-bundle review) is vendored into this repository **byte-for-byte** from

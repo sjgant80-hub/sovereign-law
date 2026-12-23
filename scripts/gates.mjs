@@ -11,6 +11,7 @@ export const GATED = [
   ['genome/cell.mjs', ['test/page.test.mjs']],
 ];
 export const NOTHING_TO_MUTATE = {
+  'kernels/store/**': 'the shared record, byte for byte from assertion-store at its pinned commit (kernels/store/VERIFY-VENDOR.mjs); its rules (record/record.mjs) and the seam kernels are gated there',
   'genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs': "the estate genome's hook template, byte for byte; gated in estate-genome",
   'vendor/house/**': 'the house kit and its ship gate, byte for byte; gated in house-standard',
   'vendor/light/**': 'LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/light.test.mjs) and its store shim, byte for byte; the shim is mutation-gated in house-standard, the codec in konomi-tongue',

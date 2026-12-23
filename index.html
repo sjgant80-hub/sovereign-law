@@ -299,6 +299,12 @@ table.mx q{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;ma
         </div>
         <p class="sl-note" id="sl-export-status">The machine record is clock-free: the same files and brief give the byte-identical receipt, so anyone holding the bundle can run the review again and compare.</p>
       </div>
+      <div class="sl-box" style="margin-top:1rem">
+        <h3>4 · Keep what you proved</h3>
+        <p class="sl-note">One record per matter, shared with <a href="https://sjgant80-hub.github.io/sovereign-compliance/">Sovereign Compliance</a>. Saved only when you press Save.</p>
+        <details class="sl-how"><summary>How it works</summary><p>A line goes in only if its words read back from its page. A question is answered with those lines, or not at all. If a page changes, its line stops being an answer until you save it again. Privileged documents are never put in it.</p><p>The record stays in this browser, on this computer. Download it to move it; a line from a file has to be checked against its page before it counts.</p></details>
+        <div id="sl-record"></div>
+      </div>
     </div>
 
     <div class="sl-panel reveal" id="sl-panel-matter" role="tabpanel" aria-labelledby="sl-tab-matter" hidden>
@@ -453,6 +459,7 @@ table.mx q{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;ma
     <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Quoted to the line, or refused.</div>
   </div>
 </footer>
+<script type="importmap">{"imports":{"node:crypto":"./kernels/store/page/nodecrypto.mjs"}}</script>
 <script type="module" src="./page/console.mjs"></script>
 <script type="module">
 // vendor/house/crystal.js, inlined byte for byte (imports read the scopes above; export removed)
