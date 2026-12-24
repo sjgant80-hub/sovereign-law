@@ -1,7 +1,7 @@
 {
  "note": "The shared record and its coordinator, vendored byte for byte from the committed assertion-store. kernels/store/VERIFY-VENDOR.mjs checks it against that commit.",
  "source": "sjgant80-hub/assertion-store",
- "commit": "27650d7a9affd7239182f59eb83beca9a8c23137",
+ "commit": "bf98aa36d4d966eb7914c9c87fbbec3bc2589d73",
  "files": {
   "record/record.mjs": "4cc62e8d392f79b6ea712904b63f09737659e92a080c034c2bfd3a0ef52d5d44",
   "record/shelf.mjs": "aa5b083b45864446b6a0a76379700129567176a7b9c831a5279e15299b955bf2",
@@ -10,12 +10,13 @@
   "vendor/seam/crossing.mjs": "ff056964c9b1da55dbef0b510dd1cab67b7dbf1d2305d19d6cbccbfe5b4d259b",
   "page/nodecrypto.mjs": "c444b764918403833bf443db274eff8fb9612b6f94be8265fffed538702bb413",
   "kernel/sha256.mjs": "14a021c92ef5cf97cb8096bed5230e96c4f58cfe7877e2ad9b50f3d4f1cc23e9",
-  "coordinator/box.mjs": "db318456e8d5041f350bc409f2419260bfcfcc9e9f965a7b071316d691445cc3",
-  "coordinator/cards.mjs": "f6c8f8125f07b0a167530c6f9778568714079e29031574526ce0623704f31930",
-  "coordinator/ladder.mjs": "838cd61fbd1abc0abfa979c29617ce1328241baa35d1024cf39ceda6c89da790",
+  "coordinator/box.mjs": "4b0761942c5f45fa32305f198d2dfe02e2b5636981334bb3cb1002321444ee00",
+  "coordinator/cards.mjs": "0a5f1e80a8917af87bea1fc8fcbddb51c65cae087fedcaa6d38ec3ecb20012cf",
+  "coordinator/kind.mjs": "5a0693d60ec4cdf2cf033c6523f2517234463a72c34ebc8199e2a60015957fb0",
+  "coordinator/ladder.mjs": "57762ba53546c85b63f6005e45e60bfb770c2c5ce0a09da1555641dfaa244f5b",
   "coordinator/desk.mjs": "778e2e5e8e2cf88486a92c3fe6364449a462bb84c805843a4439ffaa15fdff8d",
-  "coordinator/measured.mjs": "4cf444e0caf8517193503696249349818268e5d1e969d99283e5f1896c4355d7",
+  "coordinator/measured.mjs": "b391622e520fb1ca2cb57d1224168418edcfc26e3e4cf90ae9bda4388a18a606",
   "coordinator/vendor/femto-cube/law.mjs": "0ba0421f0c242197115a12a2680c0da17bbbbc231a371f3d8549351a2122a55b",
-  "coordinator/readers.js": "134331a6e1b453818955dc3ebe2a8d4541d36f45119c69eee54e2b204d2918f9"
+  "coordinator/readers.js": "26a4e650c9f7d1246c365063407601807c99a7d0bbf2d3c5abf5a63cb4e08e4f"
  }
 }
