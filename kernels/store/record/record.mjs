@@ -10,6 +10,8 @@
 //   ask(book, question)       → { words, found, waiting }             found: proved lines that hold every word asked for
 //   recheck(book, pages)      → { book, same, changed, absent }       pages: [{ where, text }] as they read now
 //   forget(book, sha256), tally(book), placeOf(entry)
+//   settle(box, names, books, unnamed) → whose record is open, now that these companies' files are in hand      box: { from, name, typedFor }
+//   named(name, from, names)  → the box after a person typed a name
 //   exportBook(book)          → the book as a file
 //   importBook(text)          → { ok, book } | { ok: false, why }     every line arrives as a proposal until it is read back here
 // It checks that the words are on the page, not that they are true: a person reads the line.
@@ -18,7 +20,7 @@ import { seal, intact, crossIn, STATUS } from '../vendor/seam/assertion.mjs';
 import { witness, cite, whole, canon, sha } from '../vendor/seam/crossing.mjs';
 
 export const BOOK = 'proved-record/1';
-export const LIMIT = Object.freeze({ entries: 5000, owner: 120, file: 20000000 });
+export const LIMIT = Object.freeze({ entries: 5000, owner: 120, file: 20000000, word: 2000 });   // word: as long as the longest quote the seam takes
 const SMALL = new Set('the and for are was were has have had does did done what which who whom whose when where why how that this these those with from into about your our their its any all can could should would will may might not but'.split(' '));
 
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -80,8 +82,9 @@ export function add(book, entries) {
 export const wordsOf = (q) => [...new Set((tidy(q).toLowerCase().match(/[\p{L}\p{N}]+(?:[.\-/'’][\p{L}\p{N}]+)*/gu) ?? []).filter((w) => /\p{N}/u.test(w) || (w.length > 2 && !SMALL.has(w))))];
 
 export function ask(book, question) {
-  const words = wordsOf(question), tests = words.map(whole);
-  const hits = words.length === 0 ? [] : bookOf(book).entries.filter((e) => {
+  // a word longer than any quoted line can be is on no line, so it is not looked for
+  const words = wordsOf(question), able = words.length > 0 && words.every((w) => w.length <= LIMIT.word), tests = able ? words.map(whole) : [];
+  const hits = !able ? [] : bookOf(book).entries.filter((e) => {
     const text = tidy([e.claim.s, e.claim.p, e.claim.o, e.provenance].join(' ')).toLowerCase();
     return tests.every((t) => t.test(text));
   });
@@ -89,12 +92,13 @@ export function ask(book, question) {
 }
 
 export function recheck(book, pages) {
-  const b = bookOf(book), now = new Map(arr(pages).filter(isObj).map((p) => [tidy(p.where), p.text]));
+  // a page's text is read only when a saved line names that page: a bundle may hold a hundred thousand of them
+  const b = bookOf(book), now = new Map(arr(pages).filter(isObj).map((p) => [tidy(p.where), p]));
   let same = 0, changed = 0, absent = 0;
   const entries = b.entries.map((e) => {
     const { where } = placeOf(e);
     if (!now.has(where)) { absent++; return e; }
-    const ok = readBack(e, now.get(where)).ok;
+    const ok = readBack(e, now.get(where).text).ok;
     if (ok) same++; else changed++;
     return { ...e, status: ok ? 'retained' : 'outstanding' };
   });
@@ -116,6 +120,21 @@ export function tally(book) {
   return out;
 }
 
+/** Whose record is open. from: whose files the lines come from; name: the record they go to; typedFor: whose files were in
+ *  hand when a person typed that name, or null when nobody did. A name typed for one company's files is dropped as soon as
+ *  another's are in hand, so lines are never saved under the last company's name. unnamed: there are files in hand that
+ *  say no name. They open nobody's record, not even the only one there is, until a person names them. */
+export function settle(box, names, books, unnamed = false) {
+  const from = names.includes(box.from) ? box.from : (names[0] ?? '');
+  if (box.typedFor === from) return { ...box, from };
+  return { from, name: from || (unnamed ? '' : books.length === 1 ? books[0].owner : box.name), typedFor: null };
+}
+/** A name typed that is one of those in hand brings its own lines with it. */
+export function named(name, from, names) {
+  const own = names.find((v) => ownerKey(v) === ownerKey(name)) ?? from;
+  return { from: own, name, typedFor: own };
+}
+
 const hashOf = (b) => sha(canon({ v: b.v, owner: b.owner, entries: b.entries }));
 export function exportBook(book) {
   const b = bookOf(book);
@@ -132,4 +151,4 @@ export function importBook(text) {
   return { ok: true, book: { ...newBook(f.owner), entries: f.entries.map((e) => crossIn(e, 'cousins').record) } };
 }
 
-export default { BOOK, LIMIT, prove, readBack, placeOf, ownerKey, newBook, add, wordsOf, ask, recheck, forget, tally, exportBook, importBook };
+export default { BOOK, LIMIT, prove, readBack, placeOf, ownerKey, newBook, add, wordsOf, ask, recheck, forget, tally, settle, named, exportBook, importBook };

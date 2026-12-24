@@ -11,6 +11,7 @@ import { makeReceipt, verifyReceipt, verifyAgainst, sign } from '../kernels/defe
 import { normalize } from '../kernels/defensible/src/protocol.mjs';
 import { sha256, hex } from '../kernels/defensible/vendor/light/sha256.mjs';
 import { mountRecord } from '../kernels/store/record/panel.mjs';
+import { matterFor, linesOf, pagesOf } from '../kernels/keep/keep.mjs';
 
 const $ = (id) => document.getElementById(id);
 const te = new TextEncoder();
@@ -22,7 +23,7 @@ const CALL = {
 };
 const PAGES_NOTE = 'quoted to the page and line below, or refused';
 
-const S = { docs: [], bundle: null, result: null, receipt: null, engine: null, matterLoaded: false, signoffs: {} };
+const S = { docs: [], sample: false, sampleMatter: '', bundle: null, result: null, receipt: null, engine: null, matterLoaded: false, signoffs: {} };
 
 // ---- engine identity: the hash of the vendored kernel, so a receipt names the exact code that ran ----
 async function engineId() {
@@ -59,6 +60,7 @@ function renderFileList() {
 async function addFiles(fileList) {
   const files = [...fileList].filter((f) => f && f.name);
   if (!files.length) return;
+  if (S.sample) resetFiles();   // a person's own files are never read beside the made-up ones
   setBusy(`Reading ${files.length} file${files.length === 1 ? '' : 's'} on this device…`);
   for (const f of files) {
     try { const bytes = new Uint8Array(await f.arrayBuffer()); const name = f.webkitRelativePath || f.name; S.docs.push(readDoc(name, bytes)); }
@@ -67,7 +69,9 @@ async function addFiles(fileList) {
   S.bundle = buildBundle(S.docs); S.result = null; S.receipt = null;
   renderFileList(); setBusy(''); setExportState();
 }
-function resetFiles() { S.docs = []; S.bundle = null; S.result = null; S.receipt = null; renderFileList(); if ($('sl-findings')) $('sl-findings').innerHTML = ''; if ($('sl-summary')) $('sl-summary').innerHTML = ''; setExportState(); }
+function resetFiles() { S.docs = []; S.sample = false; S.bundle = null; S.result = null; S.receipt = null; renderFileList(); if ($('sl-findings')) $('sl-findings').innerHTML = ''; if ($('sl-summary')) $('sl-summary').innerHTML = ''; setExportState();
+  if (S.record) S.record.fresh();   // a name typed for the last matter's record is not kept for the next one's files
+}
 
 // ---- the review ----
 function setBusy(msg) { const el = $('sl-summary'); if (el && msg) el.innerHTML = `<span class="hint">${esc(msg)}</span>`; }
@@ -176,14 +180,10 @@ function saveLocal() {
 
 // ---- the shared record: the lines a key or responsive call stands on, unless the solicitor overturned it or sent it to a person. A privileged
 // document is never put in it: a record can be downloaded and passed on ----
-const pageText = (doc, page) => { const d = S.bundle && S.bundle.docs.find((x) => x.id === doc), p = d && d.pages[page - 1]; return p ? p.lines.join('\n') : ''; };
-function provedLines() {
-  if (!S.result || !S.result.ok) return [];
-  const matter = readBrief().matter;
-  return S.result.findings.filter((f) => ['key', 'responsive'].includes(f.call) && !['overturn', 'defer'].includes((S.signoffs[f.doc] || {}).action))
-    .flatMap((f) => (f.basis || []).map((c) => ({ product: 'Sovereign Law', about: `${matter}: ${(f.name || f.doc).split('/').pop()}`, says: `was called ${CALL[f.call].lab.toLowerCase()} on the line`, quote: c.text, source: pageText(c.doc, c.page), where: `${f.name || f.doc}, page ${c.page}` })));
-}
-const loadedPages = () => (S.bundle ? S.bundle.docs : []).flatMap((d) => d.pages.map((p) => ({ where: `${d.name}, page ${p.n}`, text: p.lines.join('\n') })));
+// (kernels/keep/keep.mjs holds the rules). The matter is the one the brief names; a brief with no matter in it, or the sample's brief over a
+// person's own files, opens nobody's record until they type a name.
+const matterOnBrief = () => matterFor((readBrief().protocol || {}).matter, S.sampleMatter, S.sample);
+const provedLines = () => (S.result && S.result.ok ? linesOf({ product: 'Sovereign Law', matter: matterOnBrief(), findings: S.result.findings, actions: S.signoffs, bundle: S.bundle }) : []);
 
 // ---- the sample: one click, the real kernel on a real (synthetic) bundle, so a cold visitor sees it work ----
 async function loadSample() {
@@ -196,6 +196,7 @@ async function loadSample() {
     for (const rel of man.files) {
       try { const bytes = new Uint8Array(await (await fetch('sample/bundle/' + rel)).arrayBuffer()); S.docs.push(readDoc(rel, bytes)); } catch { /* skip */ }
     }
+    S.sample = true; S.sampleMatter = JSON.parse(brief).matter;
     S.bundle = buildBundle(S.docs); renderFileList(); showBrief();
     runReview();
   } catch (e) { if ($('sl-summary')) $('sl-summary').innerHTML = `<span class="fail">The sample could not be loaded: ${esc(e.message)}</span>`; }
@@ -238,7 +239,7 @@ function init() {
   if ($('sl-review')) $('sl-review').addEventListener('click', runReview);
   if ($('sl-reset')) $('sl-reset').addEventListener('click', resetFiles);
   if ($('sl-sample')) $('sl-sample').addEventListener('click', loadSample);
-  if ($('sl-brief')) $('sl-brief').addEventListener('input', () => { clearTimeout(S.t); S.t = setTimeout(showBrief, 300); });
+  if ($('sl-brief')) $('sl-brief').addEventListener('input', () => { clearTimeout(S.t); S.t = setTimeout(() => { showBrief(); if (S.record) S.record.refresh(); }, 300); });   // the matter named here is the record's
   if ($('sl-export-results')) $('sl-export-results').addEventListener('click', exportResults);
   if ($('sl-export-receipt')) $('sl-export-receipt').addEventListener('click', exportReceipt);
   if ($('sl-copy')) $('sl-copy').addEventListener('click', copySummary);
@@ -250,7 +251,7 @@ function init() {
   if ($('sl-findings')) $('sl-findings').addEventListener('change', onSign);
   if ($('sl-reviewer')) $('sl-reviewer').addEventListener('input', signStatus);
   renderFileList(); setExportState(); showBrief();
-  S.record = mountRecord({ el: $('sl-record'), product: 'Sovereign Law', lines: provedLines, pages: loadedPages, owner: () => readBrief().matter || '' });
+  S.record = mountRecord({ el: $('sl-record'), product: 'Sovereign Law', lines: provedLines, pages: () => pagesOf(S.bundle), owner: matterOnBrief });
   window.__console = { S, runReview, loadSample, showTab, readBrief };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
