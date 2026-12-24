@@ -1,14 +1,21 @@
 {
- "note": "The shared record of proved lines, vendored byte for byte from the committed assertion-store. kernels/store/VERIFY-VENDOR.mjs checks it against that commit.",
+ "note": "The shared record and its coordinator, vendored byte for byte from the committed assertion-store. kernels/store/VERIFY-VENDOR.mjs checks it against that commit.",
  "source": "sjgant80-hub/assertion-store",
- "commit": "b3647f1dd14e062ee92f7f2adc0838744393631b",
+ "commit": "27650d7a9affd7239182f59eb83beca9a8c23137",
  "files": {
-  "record/record.mjs": "c6b4ae1a52bfc4fb9dbc319dc59448cfe5bc812a0f5df554d1475ab5a106057f",
+  "record/record.mjs": "4cc62e8d392f79b6ea712904b63f09737659e92a080c034c2bfd3a0ef52d5d44",
   "record/shelf.mjs": "aa5b083b45864446b6a0a76379700129567176a7b9c831a5279e15299b955bf2",
-  "record/panel.mjs": "d6c0b53b5ef03f5f620487684f090d31f809d3a98a283035bf87551aca6a3d96",
+  "record/panel.mjs": "3a773a00c7538ce9da86db010e7fc168007ff570b0bc0f2e2ae4480dfae5eb3b",
   "vendor/seam/assertion.mjs": "9e95145009312e3a9b6e3473e1e7845d11532c6d58f60e261c8416913c3a1201",
   "vendor/seam/crossing.mjs": "ff056964c9b1da55dbef0b510dd1cab67b7dbf1d2305d19d6cbccbfe5b4d259b",
   "page/nodecrypto.mjs": "c444b764918403833bf443db274eff8fb9612b6f94be8265fffed538702bb413",
-  "kernel/sha256.mjs": "14a021c92ef5cf97cb8096bed5230e96c4f58cfe7877e2ad9b50f3d4f1cc23e9"
+  "kernel/sha256.mjs": "14a021c92ef5cf97cb8096bed5230e96c4f58cfe7877e2ad9b50f3d4f1cc23e9",
+  "coordinator/box.mjs": "db318456e8d5041f350bc409f2419260bfcfcc9e9f965a7b071316d691445cc3",
+  "coordinator/cards.mjs": "f6c8f8125f07b0a167530c6f9778568714079e29031574526ce0623704f31930",
+  "coordinator/ladder.mjs": "838cd61fbd1abc0abfa979c29617ce1328241baa35d1024cf39ceda6c89da790",
+  "coordinator/desk.mjs": "778e2e5e8e2cf88486a92c3fe6364449a462bb84c805843a4439ffaa15fdff8d",
+  "coordinator/measured.mjs": "4cf444e0caf8517193503696249349818268e5d1e969d99283e5f1896c4355d7",
+  "coordinator/vendor/femto-cube/law.mjs": "0ba0421f0c242197115a12a2680c0da17bbbbc231a371f3d8549351a2122a55b",
+  "coordinator/readers.js": "134331a6e1b453818955dc3ebe2a8d4541d36f45119c69eee54e2b204d2918f9"
  }
 }

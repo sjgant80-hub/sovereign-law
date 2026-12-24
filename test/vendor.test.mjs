@@ -9,13 +9,13 @@ const sha = (p) => createHash('sha256').update(readFileSync(new URL(`../${p}`, i
 test('the shared record is the bytes its record pins', () => {
   const rec = JSON.parse(readFileSync(new URL('../kernels/store/VENDOR.json', import.meta.url), 'utf8'));
   assert.equal(rec.source, 'sjgant80-hub/assertion-store');
-  assert.equal(rec.commit, 'b3647f1dd14e062ee92f7f2adc0838744393631b');
-  assert.equal(Object.keys(rec.files).length, 7);
+  assert.equal(rec.commit, '27650d7a9affd7239182f59eb83beca9a8c23137');
+  assert.equal(Object.keys(rec.files).length, 14);
   for (const [f, h] of Object.entries(rec.files)) assert.equal(sha(`kernels/store/${f}`), h, `${f} is not the vendored file`);
 });
 test('the rules of the record are the bytes their pin names', () => {
   const rec = JSON.parse(readFileSync(new URL('../kernels/keep/VENDOR.json', import.meta.url), 'utf8'));
   assert.equal(rec.source, 'sjgant80-hub/defensible-review');
-  assert.equal(rec.commit, 'dd7eb6ed251679ae5d5fdf705ea2e3e4dbfe7f65');
+  assert.equal(rec.commit, 'f2949ad97284f1f0085b7f4083a187c2930e6e85');
   assert.equal(sha('kernels/keep/keep.mjs'), rec.sha256);
 });

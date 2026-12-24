@@ -11,7 +11,7 @@ import { makeReceipt, verifyReceipt, verifyAgainst, sign } from '../kernels/defe
 import { normalize } from '../kernels/defensible/src/protocol.mjs';
 import { sha256, hex } from '../kernels/defensible/vendor/light/sha256.mjs';
 import { mountRecord } from '../kernels/store/record/panel.mjs';
-import { matterFor, linesOf, pagesOf } from '../kernels/keep/keep.mjs';
+import { matterFor, linesOf, pagesOf, askable } from '../kernels/keep/keep.mjs';
 
 const $ = (id) => document.getElementById(id);
 const te = new TextEncoder();
@@ -254,7 +254,10 @@ function init() {
   if ($('sl-findings')) $('sl-findings').addEventListener('change', onSign);
   if ($('sl-reviewer')) $('sl-reviewer').addEventListener('input', signStatus);
   renderFileList(); setExportState(); showBrief();
-  S.record = mountRecord({ el: $('sl-record'), product: 'Sovereign Law', lines: provedLines, pages: () => pagesOf(S.bundle), owner: matterOnBrief });
+  // a question goes only to documents that are clear of privilege, as the calls and the solicitor's own decisions stand now
+  const askNow = () => askable({ bundle: S.bundle, findings: S.result && S.result.ok ? S.result.findings : [], actions: S.signoffs }), reviewed = () => !!(S.result && S.result.ok);
+  const apart = () => { if (S.bundle && !reviewed()) return 'Run the review first: a question goes only to documents it has found clear of privilege.'; const n = askNow().apart; return n ? `${n} document${n === 1 ? ' is' : 's are'} left out: called privileged, in doubt, or sent up. No question reads ${n === 1 ? 'it' : 'them'}.` : ''; };
+  S.record = mountRecord({ el: $('sl-record'), product: 'Sovereign Law', lines: provedLines, pages: () => pagesOf(S.bundle), readers: { start: () => new Worker(new URL('../kernels/store/coordinator/readers.js', import.meta.url), { type: 'module' }), pages: () => askNow().pages, apart }, owner: matterOnBrief });
   window.__console = { S, runReview, loadSample, showTab, readBrief };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

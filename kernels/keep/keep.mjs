@@ -4,6 +4,8 @@
 //   linesOf(review)                     → the lines for the record's prove()     review: { matter, findings, actions, bundle, product }     product: whose run it is, this page's when it is not said
 //        findings: what the review called, each with the lines it stands on; actions: what a person did with a call, by document (receipt.mjs status)
 //   pagesOf(bundle)                     → [{ where, text }] every page the review read
+//   askable(review)                     → { pages, apart }     the pages a question may be put to, and how many documents are left out     review: { bundle, findings, actions }
+//        left out: a document called privileged, one where privilege is in doubt, one a person sent up, and one with no call yet. A person's own call, by name, settles it either way
 // What never goes in, whatever is on the screen: a document called privileged, any call but key and responsive, a call a person overturned or sent up, and a line whose page is not in the bundle.
 // A page's words are put together when they are asked for: a bundle may hold a hundred thousand pages.
 // Pure and total: hostile input never throws.
@@ -13,6 +15,7 @@ const prop = (o, k) => { try { return o == null ? undefined : o[k]; } catch { re
 const tidy = (x) => str(x).replace(/\s+/g, ' ').trim();
 const CALLED = new Map([['key', 'key'], ['responsive', 'responsive']]);
 const TAKEN_BACK = new Set(['overturn', 'defer']);
+const CLEAR = new Set(['key', 'responsive', 'not-relevant']);
 const wordsOf = (page) => arr(prop(page, 'lines')).map(str).join('\n');
 const placeOf = (doc, page) => `${str(prop(doc, 'name'))}, page ${Number(prop(page, 'n'))}`;
 
@@ -36,4 +39,15 @@ export function linesOf(review) {
 
 export const pagesOf = (bundle) => arr(prop(bundle, 'docs')).flatMap((d) => arr(prop(d, 'pages')).map((p) => ({ where: placeOf(d, p), get text() { return wordsOf(p); } })));
 
-export default { matterFor, linesOf, pagesOf };
+const mayAsk = (f, a) => {
+  const did = prop(a, 'action'), flags = prop(f, 'flags');
+  if (did === 'overturn') return CLEAR.has(prop(a, 'call'));
+  return did !== 'defer' && (CLEAR.has(prop(f, 'call')) || prop(f, 'call') === 'abstain') && prop(flags, 'privileged') === false && prop(flags, 'privilegeInDoubt') === false;
+};
+export function askable(review) {
+  const called = new Map(arr(prop(review, 'findings')).map((f) => [prop(f, 'doc'), f])), actions = prop(review, 'actions'), docs = arr(prop(prop(review, 'bundle'), 'docs'));
+  const open = docs.filter((d) => mayAsk(called.get(prop(d, 'id')), prop(actions, prop(d, 'id'))));
+  return { pages: pagesOf({ docs: open }), apart: docs.length - open.length };
+}
+
+export default { matterFor, linesOf, pagesOf, askable };
