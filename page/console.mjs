@@ -23,7 +23,7 @@ const CALL = {
 };
 const PAGES_NOTE = 'quoted to the page and line below, or refused';
 
-const S = { docs: [], sample: false, sampleMatter: '', bundle: null, result: null, receipt: null, engine: null, matterLoaded: false, signoffs: {} };
+const S = { docs: [], shut: [], sample: false, sampleMatter: '', bundle: null, result: null, receipt: null, engine: null, matterLoaded: false, signoffs: {} };
 
 // ---- engine identity: the hash of the vendored kernel, so a receipt names the exact code that ran ----
 async function engineId() {
@@ -50,12 +50,15 @@ function showBrief() {
 }
 
 // ---- files ----
+// a file held by another program, or not fully on this computer yet, cannot be opened by the page: it is named, never dropped in silence
+const notOpened = (names) => (names.length ? `Not opened, so not read: ${names.join(', ')}. Close ${names.length === 1 ? 'it' : 'them'} in other programs, or finish the download, then add ${names.length === 1 ? 'it' : 'them'} again.` : '');
 function renderFileList() {
   const el = $('sl-filelist'); if (!el) return;
-  if (!S.docs.length) { el.innerHTML = '<span class="hint">No files chosen yet. Drop a disclosure bundle here, choose files, or load the sample.</span>'; return; }
+  const not = S.shut.length ? `<p class="fail">${esc(notOpened(S.shut))}</p>` : '';
+  if (!S.docs.length) { el.innerHTML = not || '<span class="hint">No files chosen yet. Drop a disclosure bundle here, choose files, or load the sample.</span>'; return; }
   const read = S.docs.filter((d) => d.state === 'read').length, part = S.docs.filter((d) => d.state === 'partial').length, un = S.docs.filter((d) => d.state === 'unread').length;
   el.innerHTML = `<b>${S.docs.length}</b> file${S.docs.length === 1 ? '' : 's'} read on this device · ${read} read, ${part} part-read, ${un} a person must open` +
-    `<div class="sl-chips">${S.docs.slice(0, 40).map((d) => `<span class="sl-chip ${d.state}">${esc((d.name || '').split('/').pop())}</span>`).join('')}${S.docs.length > 40 ? `<span class="sl-chip">+${S.docs.length - 40} more</span>` : ''}</div>`;
+    `<div class="sl-chips">${S.docs.slice(0, 40).map((d) => `<span class="sl-chip ${d.state}">${esc((d.name || '').split('/').pop())}</span>`).join('')}${S.docs.length > 40 ? `<span class="sl-chip">+${S.docs.length - 40} more</span>` : ''}</div>` + not;
 }
 async function addFiles(fileList) {
   const files = [...fileList].filter((f) => f && f.name);
@@ -63,13 +66,13 @@ async function addFiles(fileList) {
   if (S.sample) resetFiles();   // a person's own files are never read beside the made-up ones
   setBusy(`Reading ${files.length} file${files.length === 1 ? '' : 's'} on this device…`);
   for (const f of files) {
-    try { const bytes = new Uint8Array(await f.arrayBuffer()); const name = f.webkitRelativePath || f.name; S.docs.push(readDoc(name, bytes)); }
-    catch { /* a file that cannot be read is simply not added; nothing is uploaded to find out */ }
+    const name = f.webkitRelativePath || f.name, was = S.shut.indexOf(name);
+    try { S.docs.push(readDoc(name, new Uint8Array(await f.arrayBuffer()))); if (was >= 0) S.shut.splice(was, 1); } catch { if (was < 0) S.shut.push(name); }
   }
-  S.bundle = buildBundle(S.docs); S.result = null; S.receipt = null;
+  S.bundle = S.docs.length ? buildBundle(S.docs) : null; S.result = null; S.receipt = null;
   renderFileList(); setBusy(''); setExportState();
 }
-function resetFiles() { S.docs = []; S.sample = false; S.bundle = null; S.result = null; S.receipt = null; renderFileList(); if ($('sl-findings')) $('sl-findings').innerHTML = ''; if ($('sl-summary')) $('sl-summary').innerHTML = ''; setExportState();
+function resetFiles() { S.docs = []; S.shut = []; S.sample = false; S.bundle = null; S.result = null; S.receipt = null; renderFileList(); if ($('sl-findings')) $('sl-findings').innerHTML = ''; if ($('sl-summary')) $('sl-summary').innerHTML = ''; setExportState();
   if (S.record) S.record.fresh();   // a name typed for the last matter's record is not kept for the next one's files
 }
 

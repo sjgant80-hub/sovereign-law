@@ -1,11 +1,11 @@
 {
  "note": "The shared record of proved lines, vendored byte for byte from the committed assertion-store. kernels/store/VERIFY-VENDOR.mjs checks it against that commit.",
  "source": "sjgant80-hub/assertion-store",
- "commit": "417bff8496f3178f0b75b154c4bf80704a230a8a",
+ "commit": "b3647f1dd14e062ee92f7f2adc0838744393631b",
  "files": {
   "record/record.mjs": "c6b4ae1a52bfc4fb9dbc319dc59448cfe5bc812a0f5df554d1475ab5a106057f",
-  "record/shelf.mjs": "40dca24f74e9c1f380feafeb3ba2276b0935151f2d31653ce4c5ab046012c6e4",
-  "record/panel.mjs": "d535441f410b3bfd893235d380f2d99f20fc56d0d8b4b69c53d93e0435084822",
+  "record/shelf.mjs": "aa5b083b45864446b6a0a76379700129567176a7b9c831a5279e15299b955bf2",
+  "record/panel.mjs": "d6c0b53b5ef03f5f620487684f090d31f809d3a98a283035bf87551aca6a3d96",
   "vendor/seam/assertion.mjs": "9e95145009312e3a9b6e3473e1e7845d11532c6d58f60e261c8416913c3a1201",
   "vendor/seam/crossing.mjs": "ff056964c9b1da55dbef0b510dd1cab67b7dbf1d2305d19d6cbccbfe5b4d259b",
   "page/nodecrypto.mjs": "c444b764918403833bf443db274eff8fb9612b6f94be8265fffed538702bb413",
