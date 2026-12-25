@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { scriptsOf, seal } from '../kernels/store/page/lock.mjs';
 import { readFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { LIMIT } from '../kernels/store/record/record.mjs';
 import { fileURLToPath } from 'node:url';
 import { page, KERNELS, body } from '../scripts/make-page.mjs';
 import STANDARD from '../vendor/house/standard.mjs';
@@ -62,4 +64,11 @@ test('the page carries its lock: no outside address, no script but its own, and 
   assert.equal(html.split('Content-Security-Policy').length, 2); assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<script')); assert.equal(own.length, 2); for (const s of own) assert.ok(rule.includes(seal(s)));
   assert.match(rule, /connect-src 'self' blob:;/); assert.match(rule, /form-action 'none'/); assert.doesNotMatch(rule.match(/script-src [^;]*/)[0], /unsafe-inline|unsafe-eval' 'unsafe|https?:/); assert.doesNotMatch(html, /<[a-z]+\b[^>]*\son[a-z]+=/i);
   assert.match(code, /start: \(\) => bound\(/); assert.doesNotMatch(code, /new Worker\(/);
+});
+
+test('every number on the page has its source, checked on every push, and the record’s two are what the code says', () => {
+  const run = (f) => execFileSync(process.execPath, [f], { cwd: ROOT, encoding: 'utf8' });
+  assert.match(run('scripts/sources.mjs'), /invented 0\)[\s\S]*verdict: PASS/); assert.match(run('scripts/matrix-check.mjs'), /0 unbacked[\s\S]*verdict: PASS/);
+  const files = [...read('kernels/store/coordinator/readers.js').matchAll(/"url":"([^"]+)","bytes":(\d+)/g)].filter(([, url]) => !url.endsWith('reader_int8.onnx')), bytes = files.reduce((n, [, , b]) => n + Number(b), 0);
+  assert.equal(files.length, 8); assert.ok(html.includes(`The readers are downloaded once from this site, ${Math.round(bytes / 1e6)} MB, and run on this computer`)); assert.ok(html.includes(`It holds ${LIMIT.entries.toLocaleString('en-GB')} lines`));
 });

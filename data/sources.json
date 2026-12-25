@@ -17,7 +17,9 @@
   "54": "this build: the sample disclosure bundle holds 54 documents (sample/manifest.json)",
   "58": "privilege sealed run r5: 58 of its 98 fresh questions are ones the matter files answer; the other 40 they do not (privilege data/run-r5-verifier.json p1.n, p2.n)",
   "70": "this run: citations produced reviewing the 54-document sample (data/run.json, data/walk.json)",
-  "591": "defensible sealed run D2: 591 of 591 citations read back word for word, 0 invented (data/run.json)"
+  "591": "defensible sealed run D2: 591 of 591 citations read back word for word, 0 invented (data/run.json)",
+  "152": "the two readers' whole download, in megabytes: the bytes of the files they fetch, each pinned in the shared question box (kernels/store/coordinator/readers.js), add up to it (test/page.test.mjs adds them up)",
+  "5,000": "the most lines the shared record holds: its own limit (kernels/store/record/record.mjs, LIMIT.entries)"
  },
  "structural": {
   "note": "UI ordinals and claim numbers (S1-S6), counts of on-page elements, dates, version numbers and the designations of named standards (ISO/IEC 42001, ISO/IEC 27001) — not statistics",

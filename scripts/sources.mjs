@@ -19,7 +19,7 @@ const src = JSON.parse(readFileSync('data/sources.json', 'utf8'));
 const run = existsSync('data/run.json') ? JSON.parse(readFileSync('data/run.json', 'utf8')) : null;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const textOf = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
-const nums = (t) => [...new Set(t.match(/\d+(?:\.\d+)?/g) || [])];
+const nums = (t) => [...new Set(t.match(/\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?/g) || [])];   // 5,000 is one number
 
 // visible body, footer removed (the credit lines carry names, not statistics)
 let body = html.slice(html.search(/<body[\s>]/i)).replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<footer[\s\S]*?<\/footer>/gi, ' ').replace(/<svg[\s\S]*?<\/svg>/gi, ' ');
@@ -39,8 +39,9 @@ const engineNums = nums(textOf(engine.join(' ')) + ' ' + chipText.join(' '));
 const tokens = nums(textOf(body));
 const structural = new Set(src.structural.allow), sourced = new Set(Object.keys(src.sourced));
 const runNums = new Set(run ? JSON.stringify(run).match(/\d+(?:\.\d+)?/g) || [] : []);
-const invented = tokens.filter((t) => !(structural.has(t) || sourced.has(t) || runNums.has(t)));
-const substantive = tokens.filter((t) => sourced.has(t) || runNums.has(t));
+const ran = (t) => runNums.has(t.replaceAll(',', ''));
+const invented = tokens.filter((t) => !(structural.has(t) || sourced.has(t) || ran(t)));
+const substantive = tokens.filter((t) => sourced.has(t) || ran(t));
 
 // no invented logos or testimonials
 const imgs = [...body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => m[1]).filter((s) => !/icon\.svg/.test(s));

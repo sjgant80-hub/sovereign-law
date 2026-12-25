@@ -1,6 +1,6 @@
 {
  "format": "sovereign-law-run/1",
- "at": "2026-12-22",
+ "at": "2026-12-25",
  "live": "https://sjgant80-hub.github.io/sovereign-law/",
  "s1": {
   "toolLoaded": true,
@@ -71,7 +71,7 @@
   "reviewed": 54,
   "citations": 70,
   "invented": 0,
-  "reviewMs": 30,
+  "reviewMs": 12,
   "by": {
    "Privileged": 4,
    "Key document": 1,
