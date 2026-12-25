@@ -9,8 +9,8 @@ const sha = (p) => createHash('sha256').update(readFileSync(new URL(`../${p}`, i
 test('the shared record is the bytes its record pins', () => {
   const rec = JSON.parse(readFileSync(new URL('../kernels/store/VENDOR.json', import.meta.url), 'utf8'));
   assert.equal(rec.source, 'sjgant80-hub/assertion-store');
-  assert.equal(rec.commit, '6cc9490e4f4a15b47047f100dfc8706c49b1631f');
-  assert.equal(Object.keys(rec.files).length, 15);
+  assert.equal(rec.commit, 'a95fefbd6dfce69233db14f6f8999733b2795ce3');
+  assert.equal(Object.keys(rec.files).length, 16);
   for (const [f, h] of Object.entries(rec.files)) assert.equal(sha(`kernels/store/${f}`), h, `${f} is not the vendored file`);
 });
 test('the rules of the record are the bytes their pin names', () => {

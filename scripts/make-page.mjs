@@ -8,6 +8,7 @@
 //   node scripts/make-page.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { locked } from '../kernels/store/page/lock.mjs';
 
 // [namespace, file] in dependency order; each module may import only from the ones above it
 export const KERNELS = [
@@ -94,7 +95,8 @@ export async function bake(html, root = '.') {
   for (const [key, e] of binds) if (e._html !== null) put('data-bind', key, e._html);
   return out;
 }
-export async function page(root = '.') { return bake(build(root), root); }
+// the lock goes on last: it names every script as it now stands in the page. The one page shown inside this one is the matter-reader, on the same site
+export async function page(root = '.') { return locked(await bake(build(root), root), { frames: ['https://sjgant80-hub.github.io'] }); }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync('index.html', await page());

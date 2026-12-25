@@ -1,7 +1,7 @@
 {
  "note": "The shared record and its coordinator, vendored byte for byte from the committed assertion-store. kernels/store/VERIFY-VENDOR.mjs checks it against that commit.",
  "source": "sjgant80-hub/assertion-store",
- "commit": "6cc9490e4f4a15b47047f100dfc8706c49b1631f",
+ "commit": "a95fefbd6dfce69233db14f6f8999733b2795ce3",
  "files": {
   "record/record.mjs": "4cc62e8d392f79b6ea712904b63f09737659e92a080c034c2bfd3a0ef52d5d44",
   "record/shelf.mjs": "aa5b083b45864446b6a0a76379700129567176a7b9c831a5279e15299b955bf2",
@@ -11,12 +11,13 @@
   "page/nodecrypto.mjs": "c444b764918403833bf443db274eff8fb9612b6f94be8265fffed538702bb413",
   "kernel/sha256.mjs": "14a021c92ef5cf97cb8096bed5230e96c4f58cfe7877e2ad9b50f3d4f1cc23e9",
   "coordinator/box.mjs": "4b0761942c5f45fa32305f198d2dfe02e2b5636981334bb3cb1002321444ee00",
-  "coordinator/cards.mjs": "9d0d1e3e939439c4d256d18f069b50186584942ed7f00afe2f57e3bd1a249830",
-  "coordinator/kind.mjs": "5a0693d60ec4cdf2cf033c6523f2517234463a72c34ebc8199e2a60015957fb0",
-  "coordinator/ladder.mjs": "57762ba53546c85b63f6005e45e60bfb770c2c5ce0a09da1555641dfaa244f5b",
-  "coordinator/desk.mjs": "778e2e5e8e2cf88486a92c3fe6364449a462bb84c805843a4439ffaa15fdff8d",
-  "coordinator/measured.mjs": "b391622e520fb1ca2cb57d1224168418edcfc26e3e4cf90ae9bda4388a18a606",
+  "coordinator/cards.mjs": "797a3a3b51b496522850aeb199761e0efefc4496bd1146906388d26653eae67c",
+  "coordinator/kind.mjs": "2eba62cd14e56c8cf48d4edd22c924c75df6c87877eb4cc53aad4ff8de064a68",
+  "coordinator/ladder.mjs": "5d88ab2dfcecc8c8882892e3e1c4ceae888c9d3e2dcd8a31c37aae5d40513750",
+  "coordinator/desk.mjs": "a2d6d25e72ba9f39bbe7b1431dab115ea2f48767ac3fb603dec324e9c0c7584f",
+  "coordinator/measured.mjs": "d68b930f07244bd28bc30a86fd4f83b486a10c66f42db7a89ad8bdbab979d567",
   "coordinator/vendor/femto-cube/law.mjs": "0ba0421f0c242197115a12a2680c0da17bbbbc231a371f3d8549351a2122a55b",
-  "coordinator/readers.js": "26a4e650c9f7d1246c365063407601807c99a7d0bbf2d3c5abf5a63cb4e08e4f"
+  "coordinator/readers.js": "cd6210f3732ef259c4d41bb6026798f2942816c33103ebadfc2c2f624550f29f",
+  "page/lock.mjs": "76478deed0929b7bc0e3ddfe3468c79d2361d06e53e4129e26fab9611d98c599"
  }
 }

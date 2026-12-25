@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { scriptsOf, seal } from '../kernels/store/page/lock.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { page, KERNELS, body } from '../scripts/make-page.mjs';
@@ -54,4 +55,11 @@ test('the genome cell tells the seed\'s good run from its bad one', async () => 
   assert.equal(await judge(seed.judge.cases.good), 'verified'); assert.equal(await judge(seed.judge.cases.bad), 'unverified');
   assert.equal(await judge(null), 'refused'); assert.equal(await inLane(seed.boundary.inLane), true); assert.equal(await inLane(seed.boundary.outOfLane), false);
   assert.ok(seed.purpose.length >= 20 && seed.purpose.length <= 400);
+});
+
+test('the page carries its lock: no outside address, no script but its own, and readers that start inside it', () => {
+  const rule = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/)[1], own = scriptsOf(html), code = read('page/console.mjs');
+  assert.equal(html.split('Content-Security-Policy').length, 2); assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<script')); assert.equal(own.length, 2); for (const s of own) assert.ok(rule.includes(seal(s)));
+  assert.match(rule, /connect-src 'self' blob:;/); assert.match(rule, /form-action 'none'/); assert.doesNotMatch(rule.match(/script-src [^;]*/)[0], /unsafe-inline|unsafe-eval' 'unsafe|https?:/); assert.doesNotMatch(html, /<[a-z]+\b[^>]*\son[a-z]+=/i);
+  assert.match(code, /start: \(\) => bound\(/); assert.doesNotMatch(code, /new Worker\(/);
 });
