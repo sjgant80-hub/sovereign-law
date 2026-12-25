@@ -1,7 +1,7 @@
 {
  "note": "The shared record and its coordinator, vendored byte for byte from the committed assertion-store. kernels/store/VERIFY-VENDOR.mjs checks it against that commit.",
  "source": "sjgant80-hub/assertion-store",
- "commit": "a95fefbd6dfce69233db14f6f8999733b2795ce3",
+ "commit": "890dd17a0bcf6824014fa72b093fc49484e43398",
  "files": {
   "record/record.mjs": "4cc62e8d392f79b6ea712904b63f09737659e92a080c034c2bfd3a0ef52d5d44",
   "record/shelf.mjs": "aa5b083b45864446b6a0a76379700129567176a7b9c831a5279e15299b955bf2",
@@ -11,7 +11,7 @@
   "page/nodecrypto.mjs": "c444b764918403833bf443db274eff8fb9612b6f94be8265fffed538702bb413",
   "kernel/sha256.mjs": "14a021c92ef5cf97cb8096bed5230e96c4f58cfe7877e2ad9b50f3d4f1cc23e9",
   "coordinator/box.mjs": "4b0761942c5f45fa32305f198d2dfe02e2b5636981334bb3cb1002321444ee00",
-  "coordinator/cards.mjs": "797a3a3b51b496522850aeb199761e0efefc4496bd1146906388d26653eae67c",
+  "coordinator/cards.mjs": "96ee1fd1d4dd2e4be4f9d9fc9564a016ec51aaac7bf3f998028d5f0ea81b2497",
   "coordinator/kind.mjs": "2eba62cd14e56c8cf48d4edd22c924c75df6c87877eb4cc53aad4ff8de064a68",
   "coordinator/ladder.mjs": "5d88ab2dfcecc8c8882892e3e1c4ceae888c9d3e2dcd8a31c37aae5d40513750",
   "coordinator/desk.mjs": "a2d6d25e72ba9f39bbe7b1431dab115ea2f48767ac3fb603dec324e9c0c7584f",
