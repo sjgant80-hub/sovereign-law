@@ -88,13 +88,19 @@ function runReview() {
   S.result = r; S.receipt = null; S.signoffs = {};
   renderFindings(r); setExportState(); signStatus();
 }
-function citeHTML(c) {
-  return `<div class="sl-cite"><span class="sl-at">${esc(c.doc)} · p${c.page} · line ${c.from}${c.to !== c.from ? '–' + c.to : ''}</span><blockquote>${esc(c.text)}</blockquote><span class="hint">stands on: ${esc(c.rule)}${c.term ? ' — “' + esc(c.term) + '”' : ''}</span></div>`;
+// a quoted line can be taken to FallState, on this device, to be said to a client, a partner or anyone. A privileged document's never is
+const HANDED = 'fallstate-clauses-1', SAY = 'https://sjgant80-hub.github.io/fallstate/#law';
+function onSay(e) {
+  const a = e.target.closest ? e.target.closest('.sl-say') : null; if (!a) return;
+  try { localStorage.setItem(HANDED, JSON.stringify({ from: 'Sovereign Law', text: a.closest('.sl-cite').querySelector('blockquote').textContent })); } catch { /* it opens empty, and the line can be pasted */ }
+}
+function citeHTML(c, say) {
+  return `<div class="sl-cite"><span class="sl-at">${esc(c.doc)} · p${c.page} · line ${c.from}${c.to !== c.from ? '–' + c.to : ''}</span><blockquote>${esc(c.text)}</blockquote><span class="hint">stands on: ${esc(c.rule)}${c.term ? ' — “' + esc(c.term) + '”' : ''}</span>${say === true ? ` <a class="sl-say" href="${SAY}" target="_blank" rel="noopener">Say it three ways →</a>` : ''}</div>`;
 }
 function findingHTML(f) {
   const call = CALL[f.call] || { lab: f.call, cls: '' };
-  const basis = (f.basis || []).map(citeHTML).join('');
-  const doubt = (f.doubt || []).map((d) => `<div class="sl-doubt"><b>For a person:</b> ${esc(d.reason)}${(d.cites || []).map(citeHTML).join('')}</div>`).join('');
+  const basis = (f.basis || []).map((c) => citeHTML(c, f.call === 'key' || f.call === 'responsive')).join('');
+  const doubt = (f.doubt || []).map((d) => `<div class="sl-doubt"><b>For a person:</b> ${esc(d.reason)}${(d.cites || []).map((c) => citeHTML(c)).join('')}</div>`).join('');
   const refused = f.call === 'not-relevant' ? `<p class="hint">A whole read of this document found nothing of the brief — it is not quoted because there is nothing to quote.</p>` : '';
   const signoff = `<div class="sl-sign-wrap"><span class="hint">Your decision:</span> <select class="sl-sign" data-doc="${esc(f.doc)}" aria-label="Your decision on ${esc(f.doc)}"><option value="">— rely on the machine's call</option><option value="agree">Agree with it</option><option value="defer">Send to a person</option><option value="overturn:privileged">Overturn → privileged</option><option value="overturn:key">Overturn → key document</option><option value="overturn:responsive">Overturn → responsive</option><option value="overturn:not-relevant">Overturn → not relevant</option></select></div>`;
   return `<div class="sl-find ${call.cls}"><div class="sl-find-head"><span class="tag ${call.cls}">${esc(call.lab)}</span><b>${esc((f.name || f.doc).split('/').pop())}</b><span class="hint">${f.pages || 0} page${f.pages === 1 ? '' : 's'}${f.issues && f.issues.length ? ' · issues ' + esc(f.issues.join(', ')) : ''}</span></div>${basis}${doubt}${refused}${signoff}</div>`;
@@ -254,6 +260,7 @@ function init() {
   if ($('c-send')) $('c-send').addEventListener('click', prepareEmail);
   if ($('sl-contact')) $('sl-contact').addEventListener('submit', (e) => e.preventDefault());
   if ($('sl-findings')) $('sl-findings').addEventListener('change', onSign);
+  if ($('sl-findings')) $('sl-findings').addEventListener('click', onSay);
   if ($('sl-reviewer')) $('sl-reviewer').addEventListener('input', signStatus);
   renderFileList(); setExportState(); showBrief();
   // a question goes only to documents that are clear of privilege, as the calls and the solicitor's own decisions stand now
