@@ -12,6 +12,7 @@ import { normalize } from '../kernels/defensible/src/protocol.mjs';
 import { sha256, hex } from '../kernels/defensible/vendor/light/sha256.mjs';
 import { mountRecord } from '../kernels/store/record/panel.mjs';
 import { bound } from '../kernels/store/page/lock.mjs';
+import { sentence } from '../src/sentence.mjs';
 import { matterFor, linesOf, pagesOf, askable } from '../kernels/keep/keep.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -92,10 +93,11 @@ function runReview() {
 const HANDED = 'fallstate-clauses-1', SAY = 'https://sjgant80-hub.github.io/fallstate/#law';
 function onSay(e) {
   const a = e.target.closest ? e.target.closest('.sl-say') : null; if (!a) return;
-  try { localStorage.setItem(HANDED, JSON.stringify({ from: 'Sovereign Law', text: a.closest('.sl-cite').querySelector('blockquote').textContent })); } catch { /* it opens empty, and the line can be pasted */ }
+  try { localStorage.setItem(HANDED, JSON.stringify({ from: 'Sovereign Law', text: a.dataset.say })); } catch { /* it opens empty, and the line can be pasted */ }
 }
+const wholeOf = (c) => sentence((((((S.bundle.docs.find((d) => d.id === c.doc) || {}).pages || [])[c.page - 1]) || {}).lines), c.from, c.to) || c.text;   // the whole sentence the quoted line belongs to
 function citeHTML(c, say) {
-  return `<div class="sl-cite"><span class="sl-at">${esc(c.doc)} · p${c.page} · line ${c.from}${c.to !== c.from ? '–' + c.to : ''}</span><blockquote>${esc(c.text)}</blockquote><span class="hint">stands on: ${esc(c.rule)}${c.term ? ' — “' + esc(c.term) + '”' : ''}</span>${say === true ? ` <a class="sl-say" href="${SAY}" target="_blank" rel="noopener">Say it three ways →</a>` : ''}</div>`;
+  return `<div class="sl-cite"><span class="sl-at">${esc(c.doc)} · p${c.page} · line ${c.from}${c.to !== c.from ? '–' + c.to : ''}</span><blockquote>${esc(c.text)}</blockquote><span class="hint">stands on: ${esc(c.rule)}${c.term ? ' — “' + esc(c.term) + '”' : ''}</span>${say === true ? ` <a class="sl-say" data-say="${esc(wholeOf(c))}" href="${SAY}" target="_blank" rel="noopener">Say it three ways →</a>` : ''}</div>`;
 }
 function findingHTML(f) {
   const call = CALL[f.call] || { lab: f.call, cls: '' };

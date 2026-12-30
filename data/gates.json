@@ -1,7 +1,7 @@
 {
  "witness": "v0.6",
- "total": 97,
- "killed": 97,
+ "total": 126,
+ "killed": 126,
  "clean": true,
  "files": {
   "src/claims.mjs": {
@@ -19,6 +19,12 @@
   "src/matrix.mjs": {
    "total": 35,
    "killed": 35,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/sentence.mjs": {
+   "total": 29,
+   "killed": 29,
    "ignored": 0,
    "clean": true
   }
