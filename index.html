@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-h1U5929os5perN8X71t1gemckyYOj2KLRThdRxYlMkk=' 'sha256-l/h13MNpsd2rymMgOESbnH5do/NaX+Vi1e0kqzwzRVI='; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src https://sjgant80-hub.github.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval' 'sha256-h1U5929os5perN8X71t1gemckyYOj2KLRThdRxYlMkk=' 'sha256-V2o0B1lLO9IRcl+4X/7b2v2Ywh7UPwn0A4gnHRoqivQ='; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src https://sjgant80-hub.github.io; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sovereign Law</title>
 <meta name="description" content="The AI a law firm can actually use on real client files — sovereign, provable, never invents. Review your own disclosure bundle or matter in the browser, offline; every finding is quoted to the page and line or refused; export the cited result and a receipt a court can re-run. Nothing leaves your device.">
@@ -245,10 +245,11 @@ table.mx q{display:block;color:var(--muted);font-size:.84rem;line-height:1.45;ma
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · Sovereign Law</p>
     <h1>The AI a law firm can <em>actually use</em> on real client files.</h1>
-    <p class="sub">Review your own disclosure bundle or your own matter in this tab — offline, on your own machine. Every finding is quoted to the page and line, or refused. Nothing leaves your device.</p>
+    <p class="sub">Review a disclosure bundle on your own machine, offline. Every finding quoted to page and line, or refused.</p>
+    <div id="frontWins" style="display:flex;flex-wrap:wrap;gap:14px 36px;margin:20px 0 6px"><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">70 of 70</b><span>quotes read back from their page and line</span></div><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">0</b><span>calls carrying your file</span></div></div>
     <div class="cta"><a class="btn primary" href="#console">Review your files →</a><a class="btn ghost" href="#result">See the sealed proof</a></div>
   </div>
-  <p class="facet" id="facet" aria-live="polite">6 claims passed · 0 failed and kept · point at a face</p>
+  <p class="facet" id="facet" aria-live="polite">Each lit face is a tested claim · point at one</p>
 </header>
 
 <section class="pad" id="console">
@@ -958,7 +959,7 @@ function render() {
   $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
   $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
-  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
+  $('facet').innerHTML = S.run ? 'Each lit face is a tested claim · point at one' : 'Sealing now · the gold faces are its claims';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
 }
 function rejudge() {
